@@ -1,1 +1,1 @@
-# The `Soql` Class
+# `Soql`
