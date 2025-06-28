@@ -1,1 +1,1 @@
-# The `MockSoql` Class
+# `MockSoql`
