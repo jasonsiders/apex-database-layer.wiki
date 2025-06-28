@@ -36,6 +36,6 @@
 - ⚠️ [MockSoql](./The-MockSoql-Class)
   - ⚠️ [MockSoql.AggregateResult](./The-MockSoql.AggregateResult Class)
   - ⚠️ [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
-  - ⚠️ Add inner types
+  - ⚠️ [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class)
 - ⚠️ [Soql](./The-Soql-Class)
   - ⚠️ Add inner types
