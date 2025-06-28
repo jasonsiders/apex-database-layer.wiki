@@ -3,6 +3,8 @@
 ## Getting Started
 - ⚠️ [Overview](./Home)
 - ⚠️ [Why Mock Database Operations?](todo!)
+- ⚠️ [Installation](todo!)
+- ⚠️ [Migration Guides](todo!)
 
 ## Core Concepts
 - ⚠️ [Database Mocking Basics](todo!)
@@ -29,6 +31,3 @@
   - ⚠️ Add inner types
 - ⚠️ [Soql](./The-Soql-Class)
   - ⚠️ Add inner types
-
-## Migration Guides
-- ⚠️ [Upgrading to >v3.0.0](todo!)
