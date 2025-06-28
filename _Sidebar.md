@@ -2,8 +2,6 @@
 - ⚠️ [Overview](./Home)
 - ⚠️ [Why Mock Database Operations?](todo!)
 
----
-
 ## Core Concepts
 - ⚠️ [Database Mocking Basics](todo!)
 - ⚠️ [Generating Test Records](todo!)
@@ -16,8 +14,6 @@
 - Plugins
   - ⚠️ [Plugin Framework](todo!)
   - ⚠️ [The Dml.PreAndPostProcessor Plugin](todo!)
-
----
 
 ## Class Documentation
 - ⚠️ [DatabaseLayer](./The-DatabaseLayer-Class)
