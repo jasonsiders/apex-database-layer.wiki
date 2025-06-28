@@ -34,6 +34,7 @@
   - ⚠️ [MockDml.Savepoint](./The-MockDml.Savepoint-Class)
 - ⚠️ [MockRecord](./The-MockRecord-Class)
 - ⚠️ [MockSoql](./The-MockSoql-Class)
+  - ⚠️ [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
   - ⚠️ Add inner types
 - ⚠️ [Soql](./The-Soql-Class)
   - ⚠️ Add inner types
