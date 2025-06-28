@@ -1,1 +1,1 @@
-# The `DatabaseLayer` Class
+# `DatabaseLayer`
