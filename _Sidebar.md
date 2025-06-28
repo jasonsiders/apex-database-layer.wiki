@@ -22,13 +22,17 @@
 ## Class Documentation
 - ⚠️ [DatabaseLayer](./The-DatabaseLayer-Class)
 - ⚠️ [Dml](./The-Dml-Class)
-  - ⚠️ [Dml.Operation](./The-Dml-Operation-Enum)
+  - ⚠️ [Dml.Operation](./The-Dml.Operation-Enum)
   - ⚠️ [Dml.PreAndPostProcessor](./The-Dml.PreAndPostProcessor-Interface)
-  - ⚠️ [Dml.Request](./The-Dml-Request-Class)
+  - ⚠️ [Dml.Request](./The-Dml.Request-Class)
 - ⚠️ [MockDml](./The-MockDml-Class)
+  - ⚠️ [MockDml.ConditionalFailure](./The-MockDml.ConditionalFailure-Interface)
+  - ⚠️ [MockDml.Database](./The-MockDml.Database-Class)
   - ⚠️ [MockDml.History](./The-MockDml.History-Class)
-  - ⚠️ Add more inner types
-- ⚠️ [MockRecord](./The-MockdRecord-Class)
+  - ⚠️ [MockDml.Operation](./The-MockDml.Operation-Enum)
+  - ⚠️ [MockDml.SavepointHistory](./The-MockDml.SavepointHistory-Class)
+  - ⚠️ [MockDml.Savepoint](./The-MockDml.Savepoint-Class)
+- ⚠️ [MockRecord](./The-MockRecord-Class)
 - ⚠️ [MockSoql](./The-MockSoql-Class)
   - ⚠️ Add inner types
 - ⚠️ [Soql](./The-Soql-Class)
