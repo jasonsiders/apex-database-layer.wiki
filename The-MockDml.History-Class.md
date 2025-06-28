@@ -1,1 +1,1 @@
-# The `MockDml.History` Class
+# `MockDml.History`
