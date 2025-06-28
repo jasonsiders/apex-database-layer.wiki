@@ -1,4 +1,4 @@
-## `apex-database-layer`
+# `apex-database-layer`
 
 ## Getting Started
 - ⚠️ [Overview](./Home)
