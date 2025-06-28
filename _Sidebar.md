@@ -22,10 +22,12 @@
 ## Class Documentation
 - ⚠️ [DatabaseLayer](./The-DatabaseLayer-Class)
 - ⚠️ [Dml](./The-Dml-Class)
-  - ⚠️ [Dml.History](./The-Dml.History-Class)
-  - ⚠️ Add more inner types
+  - ⚠️ [Dml.Operation](./The-Dml-Operation-Enum)
+  - ⚠️ [Dml.PreAndPostProcessor](./The-Dml.PreAndPostProcessor-Interface)
+  - ⚠️ [Dml.Request](./The-Dml-Request-Class)
 - ⚠️ [MockDml](./The-MockDml-Class)
-  - ⚠️ Add inner types
+  - ⚠️ [MockDml.History](./The-MockDml.History-Class)
+  - ⚠️ Add more inner types
 - ⚠️ [MockRecord](./The-MockdRecord-Class)
 - ⚠️ [MockSoql](./The-MockSoql-Class)
   - ⚠️ Add inner types
