@@ -28,7 +28,7 @@ Soql query = DatabaseLayer.Soql.newQuery(Opportunity.SObjectType)
   ?.toSoql();
 ```
 
-To use `OR` logic instead, use the [`setOuterWhereLogic`](./The-Soql-Class#setOuterWhereLogic) SOQL method. To use complex or nested logic, use the [Soql.ConditionalLogic](./The-Soql.ConditionalLogic-Class) class.
+To use `OR` logic instead, use the [`setOuterWhereLogic`](./The-Soql.Builder-Class#setOuterWhereLogic) builder method. To use complex or nested logic, use the [Soql.ConditionalLogic](./The-Soql.ConditionalLogic-Class) class.
 
 Like `Soql.ConditionalLogic`, the `Soql.Conditional` class implements a base [`Soql.Criteria`](./The-Soql.Criteria-Interface) interface, which the framework uses internally to keep things tidy.
 
