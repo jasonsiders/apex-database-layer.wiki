@@ -1,6 +1,6 @@
 Decorates `Database.QueryLocator` objects that are returned by `Database.getQueryLocator`. These objects cannot be serialized or mocked by other means.
 
-Use this object in conjunction with the `getQueryLocator` method:
+Use this object in conjunction with the [getQueryLocator](./The-Soql-Class#getQueryLocator) method:
 
 ```java
 Soql soql = DatabaseLayer.Soql?.newQuery(Account.SObjectType);
