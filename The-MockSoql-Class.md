@@ -35,7 +35,7 @@ static void someTest() {
 
 This static method defines query-mocking logic to be used for _all queries_. To assign this logic to _a specific query_, use the [instance method](./The-MockSoql-Class#setMock).
 
-Use this method in conjunction with the [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class) class for static query results, or use the [MockSoql.Simulator](./The-MockSoql.Simulator-Interface) t
+Use this method in conjunction with the [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class) class for static query results, or use the [MockSoql.Simulator](./The-MockSoql.Simulator-Interface) interface to define your own custom logic.
 
 - `MockSoql.Simulator setGlobalMock(MockSoql.Simulator simulator)`
 - `MockSoql.StaticResults setGlobalMock()`
