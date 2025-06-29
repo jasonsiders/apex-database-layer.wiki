@@ -89,3 +89,7 @@ Fetches the first result of the query or returns `null` if no results are found.
 - `SObject queryFirst()`
 
 ### `setQueryIdentifier`
+
+Assigns an identifier to the query. Callers can use this identifier to distinguish queries from one another, for example in mocks.
+
+- `Soql setQueryIdentifier(String identifier)`
