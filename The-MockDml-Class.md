@@ -26,6 +26,28 @@ static void someTest() {
 
 ---
 
+## Properties
+
+⚠️ TODO!
+
 ## Methods
+
+> 💡 **Tip:** `MockDml` inherits all of the same methods as its parent `Dml` class, documented [here](./The-Dml-Class#Methods).
+
+### `eraseAllHistories`
+
+⚠️ TODO!
+
+### `shouldFail`
+
+⚠️ TODO!
+
+### `shouldFailIf`
+
+⚠️ TODO!
+
+### `shouldSucceed`
+
+⚠️ TODO!
 
 ⚠️ TODO!
