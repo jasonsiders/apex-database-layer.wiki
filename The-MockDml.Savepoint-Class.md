@@ -38,7 +38,7 @@ Assert.areEqual(false, sp?.wasReleased);
     <tr>
       <td>name</td>
       <td>String</td>
-      <td>(Read-only) The <code>System.Savepoint</code>'s name, which is discoverable via the savepoint's <code>toString()</code> implementation.</td>
+      <td>(Read-only) The Savepoint's name, which is discoverable via the <code>System.Savepoint</code>'s <code>toString()</code> value.</td>
     </tr>
     <tr>
       <td>wasReleased</td>
