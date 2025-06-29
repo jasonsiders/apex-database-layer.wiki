@@ -87,7 +87,7 @@ Soql query = DatabaseLayer.Soql.newQuery(Opportunity.SObjectType)
 
 Like `Soql.Condition`, the `Soql.ConditionalLogic` class implements [`Soql.Criteria`](./The-Soql.Criteria-Interface), which the framework uses internally to keep things tidy.
 
---
+---
 
 ## Methods
 
