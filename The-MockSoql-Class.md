@@ -40,7 +40,7 @@ DatabaseLayer.useMocks();
 MockSoql.setGlobalMock()?.withResults(someRecords);
 ```
 
-`MockSoql` inherits all of the same methods as its parent `Soql` class, documented [here](./The-Soql-Class#methods).
+`MockSoql` inherits all of the same methods as its parent `Soql` class, documented [here](./The-Soql-Class#Methods).
 
 ### `setMock`
 
