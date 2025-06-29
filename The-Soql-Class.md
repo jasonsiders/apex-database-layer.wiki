@@ -1,3 +1,29 @@
+The `Soql` class is designed to facilitate the construction and execution of SOQL queries within the Salesforce platform.
+
+This class abstracts direct inline SOQL queries, promoting testability by allowing query methods to be mocked using the `MockSoql` class. The class allows developers to create and execute fully customizable queries, with methods that map directly to Salesforce's underlying `Database` query methods.
+
+Use this class in place of inline SOQL to pave the way for faster, more scalable unit test that run independent of the Salesforce database.
+
+## Constructing `Soql` Objects
+
+`Soql` objects cannot be directly constructed via the `new` keyword. Instead, use the `DatabaseLayer.Soql.newQuery(SObjectType fromSObject)` method:
+
+```java
+Soql query = DatabaseLayer.Soql
+  ?.newQuery(Account.SObjectType)
+  ?.addSelect(Account.Name)
+  ?.setRowLimit(200)
+  ?.toSoql();
+```
+
+The `DatabaseLayer` class is responsible for instantiating database objects of the correct type at runtime. In `@IsTest` context, developers can call `DatabaseLayer.useMocks()`, and an instance of the `MockSoql` class will be returned instead:
+
+```java
+DatabaseLayer.useMocks();
+MockSoql query = (MockSoql) DatabaseLayer.Soql.newQuery(Account.SObjectType);
+Assert.isInstanceOfType(query, MockSoql.class, 'Not a mock');
+```
+
 ## Building SOQL Queries
 
 Use `Soql` class's various builder methods to construct a SOQL query. Each of these methods returns a `Soql.Builder` instance, which can be used to support fluent query constrution:
@@ -13,32 +39,17 @@ Soql accountQuery = DatabaseLayer.Soql.newQuery(Account.SObjectType)
 List<Account> accounts = accountQuery?.query();
 ```
 
+### Performing SOQL Queries
+
+The `Soql` class contains several methods which provide parity with the query methods found in the standard [`Database`](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm) class:
+
 ---
 
 ## Public Methods
 
-### Building Queries
+> :warning: _**Note:** The `Soql` class includes several methods used to build SOQL queries. These methods are inherited from the `Soql.Builder` class. The [`Soql.InnerQuery`](./The-Soql.InnerQuery-Class) and [`Soql.Subquery`](./The-Soql.Subquery-Class) also extend `Soql.Builder`, and share the same query-building methods. 
 
-The `Soql` class includes several methods used to build SOQL queries. These methods are inherited from the [`Soql.Builder`](./The-Soql.Builder-Class) class, and are documented in that class's page. 
-
-> _**Note:** The [`Soql.InnerQuery`](./The-Soql.InnerQuery-Class) and [`Soql.Subquery`](./The-Soql.Subquery-Class) also extend `Soql.Builder`, and share the same query-building methods.
-
-Each of the query-building methods returns a `Soql.Builder` instance. This supports fluent query constrution, if desired:
-
-```java
-Soql accountQuery = DatabaseLayer.Soql.newQuery(Account.SObjectType)
-  ?.addSelect(Account.Name)
-  ?.addWhere(Account.Type, Soql.NOT_EQUALS, 'Internal')
-  ?.withSecurityEnforced()
-  ?.orderBy(Account.CreatedDate, Soql.SortDirection.DESCENDING)
-  ?.setRowLimit(200)
-  ?.toSoql();
-List<Account> accounts = accountQuery?.query();
-```
-
-### Performing Queries
-
-The `Soql` class contains several methods which provide parity with the query methods found in the standard [`Database`](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm) class:
+> _All query-building methods are documented here: [`Soql.Builder`](./The-Soql.Builder-Class) 
 
 #### `aggregateQuery`
 
