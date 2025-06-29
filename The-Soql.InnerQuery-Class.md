@@ -12,7 +12,9 @@ WHERE Id IN (
 
 ```java
 Soql.InnerQuery innerQuery = new Soql.InnerQuery(Opportunity.SObjectType)
-  ?.addSelect(Opportunity.AccountId);
+  ?.addSelect(Opportunity.AccountId)
+  ?.addWhere(Opportunity.IsWon, Soql.EQUALS, true)
+  ?.toInnerQuery();
 Soql soql = Database.Soql.newQuery(Account.SObjectType)
   ?.addWhere(Account.Id, Soql.IN_COLLECTION, innerQuery)
   ?.toSoql();
