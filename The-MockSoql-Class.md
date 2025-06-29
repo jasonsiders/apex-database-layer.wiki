@@ -31,6 +31,8 @@ static void someTest() {
 
 ## Methods
 
+💡 Tip: `MockSoql` inherits all of the same methods as its parent `Soql` class, documented [here](./The-Soql-Class#Methods).
+
 ### `setGlobalMock`
 
 This static method defines query-mocking logic to be used for _all queries_. To assign this logic to _a specific query_, use the [instance method](./The-MockSoql-Class#setMock).
@@ -44,8 +46,6 @@ Use this method in conjunction with the [MockSoql.StaticResults](./The-MockSoql.
 DatabaseLayer.useMocks();
 MockSoql.setGlobalMock()?.withResults(someRecords);
 ```
-
-`MockSoql` inherits all of the same methods as its parent `Soql` class, documented [here](./The-Soql-Class#Methods).
 
 ### `setMock`
 
