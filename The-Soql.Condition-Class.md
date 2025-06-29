@@ -22,15 +22,15 @@ Soql.Condition worthAMil = new Soql.Condition(
   Soql.Operator.GREATER_THAN,
   1000000
 );
-Soql soql = DatabaseLayer.Soql.newQuery(Opportunity.SObjectType)
+Soql query = DatabaseLayer.Soql.newQuery(Opportunity.SObjectType)
   ?.addWhere(isClosedWon)
   ?.addWhere(worthAMil)
   ?.toSoql();
 ```
 
-To use `OR` logic instead, use the [`setOuterWhereLogic`](#setouterwherelogic) SOQL method. To use complex or nested logic, use the [Soql.ConditionalLogic](#conditionallogic) class.
+To use `OR` logic instead, use the [`setOuterWhereLogic`](./The-Soql-Class#setOuterWhereLogic) SOQL method. To use complex or nested logic, use the [Soql.ConditionalLogic](./The-Soql.ConditionalLogic-Class) class.
 
-Like `Soql.ConditionalLogic`, the `Soql.Conditional` class implements a base `Soql.Criteria` interface, which the framework uses internally to keep things tidy.
+Like `Soql.ConditionalLogic`, the `Soql.Conditional` class implements a base [`Soql.Criteria`](./The-Soql.Criteria-Interface) interface, which the framework uses internally to keep things tidy.
 
 ---
 
