@@ -14,7 +14,7 @@ Soql soql = DatabaseLayer.Soql.newQuery(User.SObjectType)
   ?.toSoql();
 ```
 
-When `setOuterWhereLogic(Soql.LogicType.ANY_CONDITIONS)` is used, any new criterion added to the query via the `addWhere` method will be added with an `OR` keyword:
+When `setOuterWhereLogic(Soql.LogicType.ANY_CONDITIONS)` is used, any new criterion added to the query via the [addWhere](./The-Soql.Builder-Class#addWhere) method will be added with an `OR` keyword:
 
 ```java
 // SELECT Id FROM Opportunity WHERE StageName = 'Closed Won' OR Amount > 1000000
