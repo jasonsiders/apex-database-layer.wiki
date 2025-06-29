@@ -15,7 +15,6 @@
 - **Soql**
   - ⚠️ [Performing SOQL Queries](todo!)
   - ⚠️ [Mocking SOQL Queries](todo!)
-  - ⚠️ [Mocking Aggregate Queries](todo!)
   - ⚠️ [Mocking Database.QueryLocators](todo!)
 - **Plugins**
   - ⚠️ [Plugin Framework](todo!)
