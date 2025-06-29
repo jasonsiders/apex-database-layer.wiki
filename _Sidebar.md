@@ -38,7 +38,7 @@
 - ⚠️ [**MockRecord**](./The-MockRecord-Class)
 - ⚠️ [**MockSoql**](./The-MockSoql-Class)
   - ⚠️ [MockSoql.AggregateResult](./The-MockSoql.AggregateResult-Class)
-  - ⚠️ [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
+  - [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
   - ⚠️ [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class)
 - ⚠️ [**Soql**](./The-Soql-Class)
   - ⚠️ [Soql.AggregateResult](./The-Soql.AggregateResult-Class)
