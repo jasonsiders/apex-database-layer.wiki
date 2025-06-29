@@ -46,7 +46,6 @@
   - [Soql.Builder](./The-Soql.Builder-Class)
   - [Soql.Condition](./The-Soql.Condition-Class)
   - [Soql.ConditionalLogic](./The-Soql.ConditionalLogic-Class)
-  - ⚠️ [Soql.Criteria](./The-Soql.Criteria-Interface)
   - ⚠️ [Soql.Cursor](./The-Soql.Cursor-Class)
   - ⚠️ [Soql.Function](./The-Soql.Function-Enum)
   - ⚠️ [Soql.InnerQuery](./The-Soql.InnerQuery-Class)
