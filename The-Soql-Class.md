@@ -16,7 +16,7 @@ Soql query = DatabaseLayer.Soql
   ?.toSoql();
 ```
 
-The `DatabaseLayer` class is responsible for instantiating database objects of the correct type at runtime. In `@IsTest` context, developers can call `DatabaseLayer.useMocks()`, and an instance of the `MockSoql` class will be returned instead:
+In `@IsTest` context, the `DatabaseLayer.useMocks()` method ensures that an instance of the `MockSoql` class will be returned for each subsuquent `newQuery` call:
 
 ```java
 DatabaseLayer.useMocks();
