@@ -63,9 +63,15 @@ Executes a count query, which should only contain aggregation functions like `CO
 
 - `Integer countQuery()`
 
+### `getCursor`
+
+Retieves a `Soql.Cursor` object, which decorates a `Database.Cursor` object. 
+
+- `Soql.Cursor getCursor()`
+
 ### `getQueryLocator`
 
-Retrieves a `Soql.QueryLocator` object that can be used to iterate over query results.
+Retrieves a `Soql.QueryLocator` object, which decorates a `Database.QueryLocator` object.
 
 - `Soql.QueryLocator getQueryLocator()`
 
@@ -81,3 +87,5 @@ Executes the query and returns the results as a list of `SObject`. Alternatively
 Fetches the first result of the query or returns `null` if no results are found. This method is useful for cases where only a single result is expected.
 
 - `SObject queryFirst()`
+
+### `setQueryIdentifier`
