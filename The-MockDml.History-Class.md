@@ -10,6 +10,13 @@ Clears the current History object.
 
 - `MockDml.History eraseHistory()`
 
+```java
+DatabaseLayer.useMocks();
+DatabaseLayer.Dml.doInsert(account);
+MockDml.INSERTED.eraseHistory();
+Assert.isFalse(MockDml.INSERTED.wasProcessed(account));
+```
+
 #### `get`
 
 Returns a specific record that was processed by the current DML operation. Returns `null` if no such record was processed.
@@ -59,6 +66,6 @@ Determines if a specific record was processed by the current DML operation.
 ```java
 DatabaseLayer.useMocks();
 DatabaseLayer.Dml.doInsert(account);
-Assert.isTrue(MockDml.INSERTED.wasProcessed(account));
+Assert.isTrue(MockDml.INSERTED.wasProcessed(account), 'Did not insert account');
 ```
 
