@@ -27,7 +27,7 @@
   - [Dml.PreAndPostProcessor](./The-Dml.PreAndPostProcessor-Interface)
   - [Dml.Request](./The-Dml.Request-Class)
 - ⚠️ [**MockDml**](./The-MockDml-Class)
-  - ⚠️ [MockDml.ConditionalFailure](./The-MockDml.ConditionalFailure-Interface)
+  - [MockDml.ConditionalFailure](./The-MockDml.ConditionalFailure-Interface)
   - ⚠️ [MockDml.Database](./The-MockDml.Database-Class)
   - ⚠️ [MockDml.History](./The-MockDml.History-Class)
   - ⚠️ [MockDml.Operation](./The-MockDml.Operation-Enum)
