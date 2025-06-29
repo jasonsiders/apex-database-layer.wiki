@@ -1,6 +1,4 @@
-Indicates the direction of the _ORDER BY_ clause. 
-
-Use this in conjunction with the `orderBy` SOQL method. For example:
+Indicates the direction of the SOQL `ORDER BY` clause. Use this in conjunction with the [orderBy](./The-Soql.Builder-Class#orderBy) builder method. 
 
 ```java
 Soql soql = DatabaseLayer.Soql
@@ -12,3 +10,6 @@ Soql soql = DatabaseLayer.Soql
 ---
 
 ## Values
+
+- `ASCENDING`
+- `DESCENDING`
