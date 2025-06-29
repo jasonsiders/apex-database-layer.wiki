@@ -1,7 +1,16 @@
 Represents inner query logic, used for filtering results in a `WHERE` clause. Use this in conjunction with the `addWhere` SOQL method. For example:
 
+```sql
+SELECT Id 
+FROM Account 
+WHERE Id IN (
+  SELECT AccountId 
+  FROM Opportunity 
+  WHERE IsWon = true
+)
+```
+
 ```java
-// SELECT Id FROM Account WHERE Id IN (SELECT AccountId FROM Opportunity WHERE IsWon = true)
 Soql.InnerQuery innerQuery = new Soql.InnerQuery(Opportunity.SObjectType)
   ?.addSelect(Opportunity.AccountId);
 Soql soql = Database.Soql.newQuery(Account.SObjectType)
