@@ -69,7 +69,7 @@ Soql soql = DatabaseLayer.Soql
   ?.toSoql();
 ```
 
-By default, the `Soql` class uses an internal `Soql.ConditionalLogic` object as the "enclosing" logic for `WHERE` and `HAVING` clauses. Calls to the `addWhere` or `addHaving` Soql methods add the criterion to the appropriate `Soql.ConditionalLogic` object under the hood. Calling the `setOuterWhereLogic` and `setOuterHavingLogic` Soql methods change the appropriate object's `Soql.LogicType`.
+By default, the `Soql` class uses an internal `Soql.ConditionalLogic` object as the "enclosing" logic for `WHERE` and `HAVING` clauses. Calls to the `addWhere` or `addHaving` Soql methods add the criterion to the appropriate `Soql.ConditionalLogic` object under the hood. Calling the [setOuterWhereLogic](./The-Soql.Builder-Class#setOuterWhereLogic) and [setOuterHavingLogic](./The-Soql.Builder-Class#setOuterHavingLogic) builder methods change the appropriate object's [Soql.LogicType](./The-Soql.LogicType-Enum).
 
 ```java
 // SELECT Id FROM Opportunity WHERE StageName = 'Closed Won' AND Amount > 1000000
