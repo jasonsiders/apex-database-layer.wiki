@@ -32,7 +32,7 @@
   - [MockDml.History](./The-MockDml.History-Class)
   - [MockDml.Operation](./The-MockDml.Operation-Enum)
   - [MockDml.SavepointHistory](./The-MockDml.SavepointHistory-Class)
-  - ⚠️ [MockDml.Savepoint](./The-MockDml.Savepoint-Class)
+  - [MockDml.Savepoint](./The-MockDml.Savepoint-Class)
 - ⚠️ [**MockRecord**](./The-MockRecord-Class)
 - ⚠️ [**MockSoql**](./The-MockSoql-Class)
   - ⚠️ [MockSoql.AggregateResult](./The-MockSoql.AggregateResult-Class)
