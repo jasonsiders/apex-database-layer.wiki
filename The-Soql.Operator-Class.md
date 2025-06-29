@@ -1,4 +1,4 @@
-Object used to represent the operator token in SOQL `WHERE` clauses. 
+Object used to represent the operator token in SOQL `WHERE` and `HAVING` clauses. The framework uses this to format these clauses.
 
 All possible values are enumerates as `public static final` properties on the [Soql](./The-Soql-Class) class. This enables developers to interact with this class as if it were an enum of sorts:
 
