@@ -47,9 +47,9 @@ The `Soql` class contains several methods which provide parity with the query me
 
 ## Public Methods
 
-> :warning: _**Note:** The `Soql` class includes several methods used to build SOQL queries. These methods are inherited from the `Soql.Builder` class. The [`Soql.InnerQuery`](./The-Soql.InnerQuery-Class) and [`Soql.Subquery`](./The-Soql.Subquery-Class) also extend `Soql.Builder`, and share the same query-building methods. 
+> :warning: _**Note:** The `Soql` class includes several methods used to build SOQL queries. These methods are inherited from the `Soql.Builder` class. The [`Soql.InnerQuery`](./The-Soql.InnerQuery-Class) and [`Soql.Subquery`](./The-Soql.Subquery-Class) also extend `Soql.Builder`, and share the same query-building methods._
 
-> _All query-building methods are documented here: [`Soql.Builder`](./The-Soql.Builder-Class) 
+> _All query-building methods are documented here: [`Soql.Builder`](./The-Soql.Builder-Class)_
 
 #### `aggregateQuery`
 
