@@ -1,5 +1,7 @@
 This class stores records that were submitted for a particular DML operation while using mocks. It contains methods that allow callers to inspect what changes were made during the course of a test.
 
+---
+
 ### Methods
 
 #### `eraseHistory`
