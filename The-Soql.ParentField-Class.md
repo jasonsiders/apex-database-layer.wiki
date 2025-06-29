@@ -2,10 +2,19 @@ Use this class to add parent (or multiple-grandparent) object fields to your que
 
 This class implements [Soql.Selectable](./The-Soql.Selectable-Interface), and therefore can be used in conjunction with the [addSelect](./The-Soql.Builder-Class#addSelect) builder method:
 
+```sql
+SELECT Id, Account.Owner.Name FROM Opportunity
+```
+
 ```java
-Soql.ParentField field = new Soql.ParentField(Opportunity.AccountId, Account.OwnerId, User.Name);
-// "SELECT Id, Account.Owner.Name FROM Opportunity"
-Soql query = DatabaseLayer.Soql.newQuery(Opportunity.SObjectType)?.addSelect(field)?.toSoql();
+Soql.ParentField field = new Soql.ParentField(
+  Opportunity.AccountId, 
+  Account.OwnerId, 
+  User.Name
+);
+Soql query = DatabaseLayer.Soql.newQuery(Opportunity.SObjectType)
+  ?.addSelect(field)
+  ?.toSoql();
 ```
 
 ---
