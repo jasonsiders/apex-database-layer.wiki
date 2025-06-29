@@ -1,4 +1,4 @@
-Indicates the enclosing logic for the `Soql.ConditionalLogic` objects used in _WHERE_ or _HAVING_ clauses. 
+Defines the enclosing logic for the [Soql.ConditionalLogic](./The-Soql.ConditionalLogic-Class) objects used in `WHERE` or `HAVING` clauses. 
 
 Use in the [setOuterWhereLogic](./The-Soql.Builder-Class#setOuterWhereLogic) or [setOuterHavingLogic](./The-Soql.Builder-Class#setOuterHavingLogic) builder methods:
 
@@ -14,7 +14,7 @@ Soql soql = DatabaseLayer.Soql.newQuery(User.SObjectType)
   ?.toSoql();
 ```
 
-When `setOuterWhereLogic(Soql.LogicType.ANY_CONDITIONS)` is used, any new criterion added to the query via the `addWhere` method will be added with an `OR` keyword. For example:
+When `setOuterWhereLogic(Soql.LogicType.ANY_CONDITIONS)` is used, any new criterion added to the query via the `addWhere` method will be added with an `OR` keyword:
 
 ```java
 // SELECT Id FROM Opportunity WHERE StageName = 'Closed Won' OR Amount > 1000000
