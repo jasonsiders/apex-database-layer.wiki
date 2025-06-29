@@ -49,7 +49,7 @@
   - [Soql.Criteria](./The-Soql.Criteria-Interface)
   - [Soql.Cursor](./The-Soql.Cursor-Class)
   - [Soql.Function](./The-Soql.Function-Enum)
-  - ⚠️ [Soql.InnerQuery](./The-Soql.InnerQuery-Class)
+  - [Soql.InnerQuery](./The-Soql.InnerQuery-Class)
   - ⚠️ [Soql.InvalidParameterValueException](./The-Soql.InvalidParameterValueException-Class)
   - ⚠️ [Soql.LogicType](./The-Soql.LogicType-Enum)
   - ⚠️ [Soql.NullOrder](./The-Soql.NullOrder-Enum)
