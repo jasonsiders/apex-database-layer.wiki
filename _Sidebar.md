@@ -53,7 +53,7 @@
   - [Soql.InvalidParameterValueException](./The-Soql.InvalidParameterValueException-Class)
   - [Soql.LogicType](./The-Soql.LogicType-Enum)
   - [Soql.NullOrder](./The-Soql.NullOrder-Enum)
-  - ⚠️ [Soql.Operator](./The-Soql.Operator-Class)
+  - [Soql.Operator](./The-Soql.Operator-Class)
   - ⚠️ [Soql.ParentField](./The-Soql.ParentField-Class)
   - ⚠️ [Soql.QueryLocator](./The-Soql.QueryLocator-Class)
   - ⚠️ [Soql.Scope](./The-Soql.Scope-Enum)
