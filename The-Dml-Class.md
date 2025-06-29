@@ -31,34 +31,68 @@ DatabaseLayer.Dml.doUpdate(account, false, System.AccessLevel.USER_MODE);
 
 ### `doConvert`
 
+:warning: TODO!
+
 ### `doDelete`
+
+:warning: TODO!
 
 ### `doDeleteAsync`
 
+:warning: TODO!
+
 ### `doDeleteImmediate`
+
+:warning: TODO!
 
 ### `doInsert`
 
+:warning: TODO!
+
 ### `doInsertAsync`
+
+:warning: TODO!
 
 ### `doInsertImmediate`
 
+:warning: TODO!
+
 ### `doPublish`
+
+:warning: TODO!
 
 ### `doUndelete`
 
+:warning: TODO!
+
 ### `doUpdate`
+
+:warning: TODO!
 
 ### `doUpdateAsync`
 
+:warning: TODO!
+
 ### `doUpdateImmediate`
+
+:warning: TODO!
 
 ### `doUpsert`
 
+:warning: TODO!
+
 ### `emptyRecycleBin`
+
+:warning: TODO!
 
 ### `releaseSavepoint`
 
+:warning: TODO!
+
 ### `rollback`
 
+:warning: TODO!
+
 ### `setSavepoint`
+
+:warning: TODO!
