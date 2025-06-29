@@ -9,4 +9,4 @@ Enumerates all of the supported DML operations. The framework uses this in the `
 - `DO_UPDATE`
 - `DO_UPSERT`
 
-> :warning: Note: This enum was introduced in v2.4.0, and will eventually replace the `MockDml.Operation` enum, which will be removed in v3.0.0.
+> :warning: Note: This enum was introduced in v2.4.0. It will eventually replace the `MockDml.Operation` enum, which will be removed in v3.0.0.
