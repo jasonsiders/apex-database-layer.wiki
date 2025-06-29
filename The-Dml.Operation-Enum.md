@@ -1,4 +1,4 @@
-Enumerates all of the supported DML operations. The framework uses this in the `Dml.Request` class to determine what type operation is being processed. Values include:
+Enumerates all of the supported DML operations. The framework uses this in the [`Dml.Request`](./The-Dml.Request-Class) class to determine what type operation is being processed. Values include:
 
 - `DO_CONVERT`
 - `DO_DELETE`
