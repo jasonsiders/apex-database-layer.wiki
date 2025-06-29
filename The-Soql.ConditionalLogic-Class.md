@@ -2,22 +2,26 @@ Represents a set of criterion to be added to a query. These criterion can be [So
 
 This pattern facilitates building complex query logic, like the this contrived example:
 
-```java
-/*
-  SELECT Id FROM Opportunity WHERE (
-    IsWon = true
-    OR (
-      Amount > 1000000
-      AND (
-        CloseDate >= 2024-01-01
-        OR (
-          Account.BillingState = 'CA'
-          AND Amount > 20000000
-        )
+```sql
+SELECT Id 
+FROM Opportunity 
+WHERE (
+  IsWon = true
+  OR (
+    Amount > 1000000
+    AND (
+      CloseDate >= 2024-01-01
+      OR (
+        Account.BillingState = 'CA'
+        AND Amount > 20000000
       )
     )
   )
-*/
+)
+```
+
+
+```java
 // (Account.BillingState = 'CA' AND Amount > 2000000)
 Soql.Condition fromCa = new Soql.Condition(
   'Account.BillingState',
