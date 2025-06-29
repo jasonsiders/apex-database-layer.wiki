@@ -39,6 +39,7 @@
   - ⚠️ [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class)
 <details>
   <summary>⚠️ <a href="./The-Soql-Class">Soql</a></summary>
+
   - ⚠️ [Soql.AggregateResult](./The-Soql.AggregateResult-Class)
   - ⚠️ [Soql.Aggregation](!todo)
   - ⚠️ [Soql.Binder](!todo)
