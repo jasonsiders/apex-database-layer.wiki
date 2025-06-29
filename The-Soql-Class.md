@@ -51,32 +51,32 @@ The `Soql` class contains several methods which provide parity with the query me
 >
 > _All query-building methods are documented here: [`Soql.Builder`](./The-Soql.Builder-Class)_
 
-#### `aggregateQuery`
+### `aggregateQuery`
 
 Performs aggregate queries and returns results as a list of `Soql.AggregateResult` objects. This type wraps the `Schema.AggregateResult` objects to provide mockable results in tests.
 
 - `List<Soql.AggregateResult> aggregateQuery()`
 
-#### `countQuery`
+### `countQuery`
 
 Executes a count query, which should only contain aggregation functions like `COUNT()`. Returns the count of records that match the query.
 
 - `Integer countQuery()`
 
-#### `getQueryLocator`
+### `getQueryLocator`
 
 Retrieves a `Soql.QueryLocator` object that can be used to iterate over query results.
 
 - `Soql.QueryLocator getQueryLocator()`
 
-#### `query`
+### `query`
 
 Executes the query and returns the results as a list of `SObject`. Alternatively, this method can return results as a specific `returnType`, ie., for aggregate queries.
 
 - `List<SObject> query()`
 - `Object query(Type returnType)`
 
-#### `queryFirst`
+### `queryFirst`
 
 Fetches the first result of the query or returns `null` if no results are found. This method is useful for cases where only a single result is expected.
 
