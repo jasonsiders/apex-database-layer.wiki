@@ -37,7 +37,8 @@
   - ⚠️ [MockSoql.AggregateResult](./The-MockSoql.AggregateResult-Class)
   - ⚠️ [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
   - ⚠️ [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class)
-- ⚠️ [Soql](./The-Soql-Class)
+<details>
+  <summary>⚠️ <a href="./The-Soql-Class">Soql</summary>
   - ⚠️ [Soql.AggregateResult](./The-Soql.AggregateResult-Class)
   - ⚠️ [Soql.Aggregation](!todo)
   - ⚠️ [Soql.Binder](!todo)
@@ -60,3 +61,4 @@
   - ⚠️ [Soql.SortOrder](!todo)
   - ⚠️ [Soql.Subquery](!todo)
   - ⚠️ [Soql.Usage](!todo)
+</details>
