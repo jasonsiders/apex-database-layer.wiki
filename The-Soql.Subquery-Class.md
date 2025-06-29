@@ -2,8 +2,11 @@ Represents child relationship queries within the broader query structure. Used t
 
 This class implements [Soql.Selectable](./The-Soql.Selectable-Interface), and can be used in conjunction with the [addSelect](./The-Soql.Builder-Class#addSelect) builder method:
 
+```sql
+SELECT Id, (SELECT Id FROM Contacts) FROM Account
+```
+
 ```java
-// SELECT Id, (SELECT Id FROM Contacts) FROM Account
 Soql.Subquery sub = new Soql.Subquery(Contact.AccountId);
 Soql soql = Database.Soql.newQuery(Account.SObjectType).addSelect(sub)?.toSoql();
 ```
