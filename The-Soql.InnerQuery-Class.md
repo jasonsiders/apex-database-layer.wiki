@@ -1,1 +1,23 @@
-# `Soql.InnerQuery`
+Represents inner query logic, used for filtering results in a `WHERE` clause. Use this in conjunction with the `addWhere` SOQL method. For example:
+
+```java
+// SELECT Id FROM Account WHERE Id IN (SELECT AccountId FROM Opportunity WHERE IsWon = true)
+Soql.InnerQuery innerQuery = new Soql.InnerQuery(Opportunity.SObjectType)
+  ?.addSelect(Opportunity.AccountId);
+Soql soql = Database.Soql.newQuery(Account.SObjectType)
+  ?.addWhere(Account.Id, Soql.IN_COLLECTION, innerQuery)
+  ?.toSoql();
+```
+
+---
+
+## Constructors
+
+- `InnerQuery(SObjectType objectType)`
+
+---
+
+## Methods
+
+This class inherits the `Soql.Builder`'s query building methods, documented [here](./The-Soql.Builder-Class). and therefore has all of the same query-building [methods](#building-queries).
+
