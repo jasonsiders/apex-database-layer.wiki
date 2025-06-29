@@ -26,7 +26,7 @@ Assert.isInstanceOfType(query, MockSoql.class, 'Not a mock');
 
 ## Building SOQL Queries
 
-Use `Soql` class's various builder methods to construct a SOQL query. Each of these methods returns a `Soql.Builder` instance, which can be used to support fluent query constrution:
+Use `Soql.Builder` class's various builder methods to construct a SOQL query. Each of these methods returns a `Soql.Builder` instance, which can be used to support fluent query constrution:
 
 ```java
 Soql accountQuery = DatabaseLayer.Soql.newQuery(Account.SObjectType)
