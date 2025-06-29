@@ -1,6 +1,6 @@
 This class is responsible for generating new `Soql` query objects. After `DatabaseLayer.useMocks()` or `DatabaseLayer.useMockSoql()` is called, the object returned by this class will be a `MockSoql` instance.
 
-Callers can access this class via the [`DatabaseLayer`](./The-DatabaseLayer-Class)'s `Soql` property:
+Callers access this class via the [`DatabaseLayer`](./The-DatabaseLayer-Class)'s `Soql` property:
 ```java
 // Generate a real SOQL query:
 Soql query1 = DatabaseLayer.Soql.newQuery(Account.SObjectType);
