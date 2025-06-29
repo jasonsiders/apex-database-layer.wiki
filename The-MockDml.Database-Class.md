@@ -2,6 +2,22 @@ Simulates a Salesforce database when mocks are used. The class stores a `MockDml
 
 This object is available as a public static property, `MockDml.MockDatabase`. A blank database object is initialized by default. As records are submitted for mock DML over time, the records are then added to the appropriate history object.
 
+Example:
+
+```java
+DatabaseLayer.useMockDml();
+Account acc = new Account();
+
+Test.startTest();
+DatabaseLayer.insert(acc);
+Test.stopTest();
+
+// Access the MockDml.Database's 'inserted' property:
+Assert.isTrue(MockDml.MockDatabase.inserted?.wasProcessed(acc), 'Account was not inserted');
+// This is functionally equivalent; INSERTED getter refers to the current MockDatabase:
+Assert.isTrue(MockDml.INSERTED?.wasProcessed(acc), 'Account was not inserted');
+```
+
 ### Properties
 
 <table>
