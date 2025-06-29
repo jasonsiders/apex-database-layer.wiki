@@ -15,8 +15,6 @@ Both methods include a `Dml.Request` parameter, which includes information about
 
 The `processPostDml` also includes a `List<Object>`, which represents the Database results (ie., `Database.SaveResult`, `Database.DeleteResult`, `Database.UpsertResult`, etc) produced by the DML operation. Since these objects do not share a common interface, the return type must be a generic `List<Object>`. You can cast the results to the appropriate type based on the `operation` being processed:
 
-<center>
-<div>
 <table>
   <tr>
     <th>DML Operation</th>
@@ -43,8 +41,6 @@ The `processPostDml` also includes a `List<Object>`, which represents the Databa
     <td><code>Database.UpsertResult</code></td>
   </tr>
 </table>
-</div>
-</center>
 
 Example:
 
