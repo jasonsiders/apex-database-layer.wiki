@@ -1,7 +1,5 @@
 Enumerates all of the supported DML operations. The framework uses this in the [`Dml.Request`](./The-Dml.Request-Class) class and the [`MockDml.ConditionalFailure`](./The-MockDml.ConditionalFailure) interface to determine what type operation is being processed. 
 
-> :warning: Note: This enum was introduced in v2.4.0. It will eventually replace the `MockDml.Operation` enum, which will be removed in v3.0.0.
-
 Example:
 
 ```java
@@ -16,6 +14,8 @@ public class SomeLogic implements MockDml.ConditionalFailure {
   }
 }
 ```
+
+> :warning: Note: This enum was introduced in v2.4.0. It will eventually replace the `MockDml.Operation` enum, which will be removed in v3.0.0.
 
 ## Values
 
