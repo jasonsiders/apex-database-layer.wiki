@@ -1,6 +1,6 @@
 Not all testing scenarios require the creation of a custom `MockSoql.Simulator` object. Most simple use cases can be handled by using the included `MockSoql.StaticResults` object.
 
-This object cannot be directly constructed. Create an instance of this object by calling the 0-argument versions of the [`MockSoql.setGlobalMock`](#the-setglobalmock-static-method) static method, or the [`setMock`](#the-setmock-method) member method.
+This object cannot be directly constructed. Create an instance of this object by calling the 0-argument versions of the `MockSoql.setGlobalMock()` static method, or the `setMock()` instance method.
 
 This object implements `MockSoql.Simulator` interface, and includes methods which allow callers to inject a static list of results, or an exception to be thrown. Whenever the query runs, the injected results are returned.
 
