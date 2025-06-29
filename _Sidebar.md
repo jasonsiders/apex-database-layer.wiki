@@ -19,7 +19,7 @@
   - ⚠️ [Plugin Framework](todo!)
   - ⚠️ [Plugin: Dml.PreAndPostProcessor](todo!)
 
-## Class Documentation
+## Reference Guide
 - ⚠️ [DatabaseLayer](./The-DatabaseLayer-Class)
   - ⚠️ [DatabaseLayer.SoqlProvider](!todo)
 - ⚠️ [Dml](./The-Dml-Class)
