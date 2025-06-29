@@ -1,4 +1,4 @@
-This marker interface denotes objects that may be used in a SOQL `WHERE` or `HAVING` clause. 
+This interface denotes objects that may be used in a SOQL `WHERE` or `HAVING` clause. 
 
 While this is primarily used internally, developers may author their own `Criteria` objects for use in `WHERE` or `HAVING` clauses.
 
