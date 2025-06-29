@@ -23,3 +23,9 @@ static void someTest() {
   Assert.isTrue(MockDml.INSERTED.wasProcessed(account?.Id, 'Account was not inserted');
 }
 ```
+
+---
+
+## Methods
+
+⚠️ TODO!
