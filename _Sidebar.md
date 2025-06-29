@@ -40,7 +40,7 @@
   - [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
   - [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class)
 - [**Soql**](./The-Soql-Class)
-  - ⚠️ [Soql.AggregateResult](./The-Soql.AggregateResult-Class)
+  - [Soql.AggregateResult](./The-Soql.AggregateResult-Class)
   - ⚠️ [Soql.Aggregation](./The-Soql.Aggregation-Class)
   - ⚠️ [Soql.Binder](./The-Soql.Binder-Class)
   - [Soql.Builder](./The-Soql.Builder-Class)
