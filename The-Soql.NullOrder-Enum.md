@@ -6,9 +6,12 @@ Use this in conjunction with the `Soql.SortOrder` class's [setNullOrder](./The-S
 Soql.SortOrder sortOrder = new Soql.SortOrder(
   Opportunity.CloseDate,
   Soql.SortDirection.DESCENDING
+)?.setNullOrder(
+  Soql.NullOrder.NULLS_FIRST
 );
-sortOrder?.setNullOrder(Soql.NullOrder.NULLS_FIRST);
-Soql soql = DatabaseLayer.Soql.newQuery(Opportunity.SObject)?.orderBy(sortOrder)?.toSoql();
+Soql query = DatabaseLayer.Soql.newQuery(Opportunity.SObject)
+  ?.orderBy(sortOrder)
+  ?.toSoql();
 ```
 
 ---
