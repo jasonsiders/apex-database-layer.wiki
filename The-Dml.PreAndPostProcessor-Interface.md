@@ -1,10 +1,28 @@
-This interface defines logic to be run just before, and/or just after DML operations are run.
-
-You can use this for logging, or other specialized use cases.
+This interface defines logic to be run just before, and/or just after DML operations are run. You can use this for logging, or other specialized use cases.
 
 Read more about how this plugin works [**here**](./Plugin:-Dml.PreAndPostProcessor)
 
-The interface contains two required methods:
+Example:
+
+```java
+public class MyPlugin implements Dml.PreAndPostProcessor {
+  // This sample PreAndPostProcessor logs DML operations, using Nebula Logger:
+  public void processPreDml(Dml.Request request) {
+    Logger.finest('About to process ' + this.getLogSuffix(request))?.setRecord(request?.records);
+    Logger.finest(msg)?.setRecord(request?.records);
+  }
+
+  public void processPostDml(Dml.Request request, List<Object> results) {
+    Logger.finest('Processed ' + this.getLogSuffix(request))?.setRecord(request?.records);
+  }
+
+  private String getLogSuffix(Dml.Request req) {
+    return req?.numRecords + ' ' + req?.sObjectType + ' records. Operation: ' + req?.operation;
+  }
+}
+```
+
+## Methods
 
 - `void processPreDml(Dml.Request request)`
 - `void processPostDml(Dml.Request request, List<Object> databaseResults)`
@@ -41,23 +59,3 @@ The `processPostDml` also includes a `List<Object>`, which represents the Databa
     <td><code>Database.UpsertResult</code></td>
   </tr>
 </table>
-
-Example:
-
-```java
-public class MyPlugin implements Dml.PreAndPostProcessor {
-  // This sample PreAndPostProcessor logs DML operations, using Nebula Logger:
-  public void processPreDml(Dml.Request request) {
-    Logger.finest('About to process ' + this.getLogSuffix(request))?.setRecord(request?.records);
-    Logger.finest(msg)?.setRecord(request?.records);
-  }
-
-  public void processPostDml(Dml.Request request, List<Object> results) {
-    Logger.finest('Processed ' + this.getLogSuffix(request))?.setRecord(request?.records);
-  }
-
-  private String getLogSuffix(Dml.Request req) {
-    return req?.numRecords + ' ' + req?.sObjectType + ' records. Operation: ' + req?.operation;
-  }
-}
-```
