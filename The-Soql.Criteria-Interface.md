@@ -2,7 +2,7 @@ This interface denotes objects that may be used in a SOQL `WHERE` or `HAVING` cl
 
 While this is primarily used internally, developers may author their own `Criteria` objects for use in `WHERE` or `HAVING` clauses.
 
-Uss `Soql.Criteria` objects in conjunction with the builder's [addWhere](./The-Soql.Builder-Class#addWhere) and [addHaving](./The-Soql.Builder-Class#addHaving) methods when constructing a [Soql](./The-Soql-Class) object.
+Use `Soql.Criteria` objects in conjunction with the builder's [addWhere](./The-Soql.Builder-Class#addWhere) and [addHaving](./The-Soql.Builder-Class#addHaving) methods when constructing a [Soql](./The-Soql-Class) object.
 
 ## Implementors
 
