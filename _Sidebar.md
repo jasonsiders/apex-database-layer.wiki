@@ -56,7 +56,7 @@
   - [Soql.Operator](./The-Soql.Operator-Class)
   - [Soql.ParentField](./The-Soql.ParentField-Class)
   - [Soql.QueryLocator](./The-Soql.QueryLocator-Class)
-  - ⚠️ [Soql.Scope](./The-Soql.Scope-Enum)
+  - [Soql.Scope](./The-Soql.Scope-Enum)
   - ⚠️ [Soql.Selectable](./The-Soql.Selectable-Interface)
   - ⚠️ [Soql.SortDirection](./The-Soql.SortDirection-Enum)
   - ⚠️ [Soql.SortOrder](./The-Soql.SortOrder-Class)
