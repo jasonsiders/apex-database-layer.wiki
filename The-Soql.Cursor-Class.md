@@ -1,6 +1,6 @@
 Decorates `Database.Cursor` objects that are returned by `Database.getCursor`. These objects cannot be serialized or mocked by other means.
 
-Use this object in conjunction with the `getCursor` method:
+Use this object in conjunction with the [getCursor](./The-Soql-Class#getCursor) SOQL method:
 
 ```java
 Soql soql = DatabaseLayer.Soql.newQuery(Account.SObjectType);
