@@ -61,4 +61,4 @@
   - [Soql.SortDirection](./The-Soql.SortDirection-Enum)
   - [Soql.SortOrder](./The-Soql.SortOrder-Class)
   - [Soql.Subquery](./The-Soql.Subquery-Class)
-  - ⚠️ [Soql.Usage](./The-Soql.Usage-Enum)
+  - [Soql.Usage](./The-Soql.Usage-Enum)
