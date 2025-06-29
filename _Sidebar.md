@@ -38,4 +38,11 @@
   - ⚠️ [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
   - ⚠️ [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class)
 - ⚠️ [Soql](./The-Soql-Class)
-  - ⚠️ Add inner types
+  - ⚠️ [Soql.AggregateResult](!todo)
+  - ⚠️ [Soql.AggregateResult](!todo)
+  - ⚠️ [Soql.AggregateResult](!todo)
+  - ⚠️ [Soql.AggregateResult](!todo)
+  - ⚠️ [Soql.AggregateResult](!todo)
+  - ⚠️ [Soql.AggregateResult](!todo)
+  - ⚠️ [Soql.AggregateResult](!todo)
+  - ⚠️ [Soql.AggregateResult](!todo)
