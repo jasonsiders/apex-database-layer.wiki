@@ -2,6 +2,8 @@
 
 Evaluates a given SObject record and DML operation, and returns an `Exception` object if the operation should fail for that record.
 
+---
+
 ### Methods
 
 #### `checkFailure`
