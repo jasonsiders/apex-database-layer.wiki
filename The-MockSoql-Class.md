@@ -29,7 +29,7 @@ static void someTest() {
 
 ---
 
-## Static Methods
+## Methods
 
 ### `setGlobalMock`
 
