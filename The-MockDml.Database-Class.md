@@ -89,7 +89,7 @@ Assert.isTrue(MockDml.INSERTED?.wasProcessed(acc), 'Account was not inserted');
 
 This method returns a copy of the current `MockDatabase`, using JSON-serialization. Changes to this snapshot object will not mutate the database object that generated it, and vice-versa.
 
-
+Example:
 ```java
 MockDml.Database databaseSnapshot = MockDml.MockDatabase.snapshot();
 ```
