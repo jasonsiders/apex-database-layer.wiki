@@ -25,7 +25,7 @@
 - ⚠️ [**Dml**](./The-Dml-Class)
   - [Dml.Operation](./The-Dml.Operation-Enum)
   - [Dml.PreAndPostProcessor](./The-Dml.PreAndPostProcessor-Interface)
-  - ⚠️ [Dml.Request](./The-Dml.Request-Class)
+  - [Dml.Request](./The-Dml.Request-Class)
 - ⚠️ [**MockDml**](./The-MockDml-Class)
   - ⚠️ [MockDml.ConditionalFailure](./The-MockDml.ConditionalFailure-Interface)
   - ⚠️ [MockDml.Database](./The-MockDml.Database-Class)
