@@ -18,6 +18,8 @@ Assert.isTrue(MockDml.MockDatabase.inserted?.wasProcessed(acc), 'Account was not
 Assert.isTrue(MockDml.INSERTED?.wasProcessed(acc), 'Account was not inserted');
 ```
 
+---
+
 ### Properties
 
 <table>
@@ -80,6 +82,8 @@ Assert.isTrue(MockDml.INSERTED?.wasProcessed(acc), 'Account was not inserted');
     </tr>
   </tbody>
 </table>
+
+---
 
 ### Methods
 
