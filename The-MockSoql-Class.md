@@ -31,7 +31,7 @@ static void someTest() {
 
 ## Methods
 
-💡 Tip: `MockSoql` inherits all of the same methods as its parent `Soql` class, documented [here](./The-Soql-Class#Methods).
+> 💡 **Tip:** `MockSoql` inherits all of the same methods as its parent `Soql` class, documented [here](./The-Soql-Class#Methods).
 
 ### `setGlobalMock`
 
