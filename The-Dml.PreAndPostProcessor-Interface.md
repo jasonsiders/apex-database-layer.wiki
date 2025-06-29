@@ -1,6 +1,6 @@
 This interface defines logic to be run just before, and/or just after DML operations are run. You can use this for logging, or other specialized use cases.
 
-Read more about how this plugin works [**here**](./Plugin:-Dml.PreAndPostProcessor)
+Read more about how this plugin works [**here**](./Plugin:-Dml.PreAndPostProcessor).
 
 Example:
 
