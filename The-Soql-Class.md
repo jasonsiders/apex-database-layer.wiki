@@ -65,7 +65,7 @@ Executes a count query, which should only contain aggregation functions like `CO
 
 ### `getCursor`
 
-Retieves a `Soql.Cursor` object, which decorates a `Database.Cursor` object. 
+Retrieves a `Soql.Cursor` object, which decorates a `Database.Cursor` object. 
 
 - `Soql.Cursor getCursor()`
 
