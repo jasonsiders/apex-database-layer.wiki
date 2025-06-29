@@ -43,7 +43,7 @@
   - ⚠️ [Soql.AggregateResult](./The-Soql.AggregateResult-Class)
   - ⚠️ [Soql.Aggregation](./The-Soql.Aggregation-Class)
   - ⚠️ [Soql.Binder](./The-Soql.Binder-Class)
-  - ⚠️ [Soql.Builder](./The-Soql.Builder-Class)
+  - [Soql.Builder](./The-Soql.Builder-Class)
   - ⚠️ [Soql.Condition](./The-Soql.Condition-Class)
   - ⚠️ [Soql.ConditionalLogic](./The-Soql.ConditionalLogic-Class)
   - ⚠️ [Soql.Criteria](./The-Soql.Criteria-Interface)
