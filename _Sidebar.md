@@ -21,6 +21,7 @@
 
 ## Class Documentation
 - ⚠️ [DatabaseLayer](./The-DatabaseLayer-Class)
+  - ⚠️ [DatabaseLayer.SoqlProvider](!todo)
 - ⚠️ [Dml](./The-Dml-Class)
   - ⚠️ [Dml.Operation](./The-Dml.Operation-Enum)
   - ⚠️ [Dml.PreAndPostProcessor](./The-Dml.PreAndPostProcessor-Interface)
@@ -37,30 +38,26 @@
   - ⚠️ [MockSoql.AggregateResult](./The-MockSoql.AggregateResult-Class)
   - ⚠️ [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
   - ⚠️ [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class)
-<details>
-  <summary><h4>⚠️ <a href="./The-Soql-Class">Soql</a></summary></h4>
-  <ul>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.AggregateResult</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Aggregation</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Binder</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Builder</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Condition</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.ConditionalLogic</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Criteria</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Cursor</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Function</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.InnerQuery</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.InvalidParameterValueException</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.LogicType</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.NullOrder</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Operator</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.ParentField</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.QueryLocator</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Scope</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Selectable</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.SortDirection</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.SortOrder</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Subquery</a></li>
-    <li>⚠️ <a href="./The-Soql.___-___">Soql.Usage</a></li>
-  </ul>
-</details>
+- ⚠️ [Soql](./The-Soql-Class)
+  - ⚠️ [Soql.AggregateResult](!todo)
+  - ⚠️ [Soql.Aggregation](!todo)
+  - ⚠️ [Soql.Binder](!todo)
+  - ⚠️ [Soql.Builder](!todo)
+  - ⚠️ [Soql.Condition](!todo)
+  - ⚠️ [Soql.ConditionalLogic](!todo)
+  - ⚠️ [Soql.Criteria](!todo)
+  - ⚠️ [Soql.Cursor](!todo)
+  - ⚠️ [Soql.Function](!todo)
+  - ⚠️ [Soql.InnerQuery](!todo)
+  - ⚠️ [Soql.InvalidParameterValueException](!todo)
+  - ⚠️ [Soql.LogicType](!todo)
+  - ⚠️ [Soql.NullOrder](!todo)
+  - ⚠️ [Soql.Operator](!todo)
+  - ⚠️ [Soql.ParentField](!todo)
+  - ⚠️ [Soql.QueryLocator](!todo)
+  - ⚠️ [Soql.Scope](!todo)
+  - ⚠️ [Soql.Selectable](!todo)
+  - ⚠️ [Soql.SortDirection](!todo)
+  - ⚠️ [Soql.SortOrder](!todo)
+  - ⚠️ [Soql.Subquery](!todo)
+  - ⚠️ [Soql.Usage](!todo)
