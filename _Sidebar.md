@@ -35,7 +35,7 @@
   - [MockDml.SavepointHistory](./The-MockDml.SavepointHistory-Class)
   - [MockDml.Savepoint](./The-MockDml.Savepoint-Class)
 - ⚠️ [**MockRecord**](./The-MockRecord-Class)
-- ⚠️ [**MockSoql**](./The-MockSoql-Class)
+- [**MockSoql**](./The-MockSoql-Class)
   - [MockSoql.AggregateResult](./The-MockSoql.AggregateResult-Class)
   - [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
   - [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class)
