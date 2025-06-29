@@ -1,6 +1,6 @@
 This class extends the `Soql` class, and simulates queries made by `Soql` objects in `@IsTest` context when the framework is configured to use mocks. 
 
-The framework returns a `MockSoql` instance whenever [DatabaseLayer.Soql.newQuery](./The-DatabaseLayer.SoqlProvider-Class#newQuery) is called after `DatabaseLayer.useMocks()` or `DatabaseLayer.useMockSoql()` is called. 
+The framework automatically returns a `MockSoql` instance whenever [DatabaseLayer.Soql.newQuery](./The-DatabaseLayer.SoqlProvider-Class#newQuery) is called after `DatabaseLayer.useMocks()` or `DatabaseLayer.useMockSoql()` is called. 
 
 Unlike `Soql`, `MockSoql` objects do not query the Salesforce database. Their queries return records based on custom logic injected by developers as part of the test.
 
@@ -26,3 +26,32 @@ static void someTest() {
   Assert.areEqual(acc?.Id, results?.get(0)?.Id, 'Did not return mock account');
 }
 ```
+
+---
+
+## Static Methods
+
+### `setGlobalMock`
+
+This static method defines query-mocking logic to be used for _all queries_. To assign this logic to _a specific query_, use the [instance method](./The-MockSoql-Class#setMock).
+
+```java
+DatabaseLayer.useMocks();
+MockSoql.setGlobalMock()?.withResults(someRecords);
+```
+
+`MockSoql` inherits all of the same methods as its parent class, documented [here](./The-Soql-Class#methods).
+
+### `setMock`
+
+This instance method defines query-mocking logic to be used for _a specific query_. To assign this logic to _all queries_, use the [static method](./The-MockSoql-Class#setGlobalMock) instead.
+
+- `MockSoql.Simulator setMock(MockSoql.Simulator simulator)`
+- `MockSoql.StaticResults setMock()`
+
+```java
+DatabaseLayer.useMocks();
+MockSoql mockQuery = (MockSoql) DatabaseLayer.Soql.newQuery(Account.SObjectType);
+mockQuery?.setMock()?.withResults(someRecords);
+```
+
