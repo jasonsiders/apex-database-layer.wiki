@@ -30,5 +30,5 @@ Soql soql = Database.Soql.newQuery(Account.SObjectType)
 
 ## Methods
 
-This class inherits the `Soql.Builder`'s query building methods, documented [here](./The-Soql.Builder-Class). and therefore has all of the same query-building [methods](#building-queries).
+This class inherits the `Soql.Builder`'s query building methods, documented [here](./The-Soql.Builder-Class).
 
