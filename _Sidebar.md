@@ -21,7 +21,7 @@
 
 ## Reference Guide
 - ⚠️ [DatabaseLayer](./The-DatabaseLayer-Class)
-  - ⚠️ [DatabaseLayer.SoqlProvider](!todo)
+  - ⚠️ [DatabaseLayer.SoqlProvider](./The-DatabaseLayer.SoqlProvider-Class)
 - ⚠️ [Dml](./The-Dml-Class)
   - ⚠️ [Dml.Operation](./The-Dml.Operation-Enum)
   - ⚠️ [Dml.PreAndPostProcessor](./The-Dml.PreAndPostProcessor-Interface)
