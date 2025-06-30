@@ -39,8 +39,8 @@ This static method defines query-mocking logic to be used for _all queries_. To 
 
 Use this method in conjunction with the [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class) class for static query results, or use the [MockSoql.Simulator](./The-MockSoql.Simulator-Interface) interface to define your own custom logic.
 
-- `MockSoql.Simulator setGlobalMock(MockSoql.Simulator simulator)`
-- `MockSoql.StaticResults setGlobalMock()`
+- `static MockSoql.Simulator setGlobalMock(MockSoql.Simulator simulator)`
+- `static MockSoql.StaticResults setGlobalMock()`
 
 ```java
 DatabaseLayer.useMocks();
