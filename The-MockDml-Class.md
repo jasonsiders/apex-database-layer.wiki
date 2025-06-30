@@ -27,46 +27,72 @@ static void someTest() {
 ---
 
 ## Properties
-
-### `CONVERTED`
-
-⚠️ TODO!
-
-### `DELETED`
-
-⚠️ TODO!
-
-### `FAILURES`
-
-⚠️ TODO!
-
-### `INSERTED`
-
-⚠️ TODO!
-
-### `PUBLISHED`
-
-⚠️ TODO!
-
-### `PURGED`
-
-⚠️ TODO!
-
-### `SAVEPOINTS`
-
-⚠️ TODO!
-
-### `UNDELETED`
-
-⚠️ TODO!
-
-### `UPDATED`
-
-⚠️ TODO!
-
-### `UPSERTED`
-
-⚠️ TODO!
+<table>
+  <thead>
+    <tr>
+      <th>Property Name</th>
+      <th>Data Type</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CONVERTED</td>
+      <td><a href="./The-MockDml.History-Class">MockDml.History</a></td>
+      <td>History object that records all <code>Database.LeadConvert</code> objects converted via <code>Dml.convertLead</code>. Getter property which retrieves an object of the same name from the <code>MockDml.MockDatabase</code>.</td>
+    </tr>
+    <tr>
+      <td>DELETED</td>
+      <td><a href="./The-MockDml.History-Class">MockDml.History</a></td>
+      <td>History object that records all <code>SObject</code> records deleted via <code>Dml.doDelete</code>. Getter property which retrieves an object of the same name from the <code>MockDml.MockDatabase</code>.</td>
+    </tr>
+    <tr>
+      <td>FAILURES</td>
+      <td>List&lt;<a href="./The-MockDml.ConditionalFailure-Interface">MockDml.ConditionalFailure</a>&gt;</td>
+      <td>Contains logic that runs on each DML operation to determine if a record should result in a DML failure.</td>
+    </tr>
+    <tr>
+      <td>INSERTED</td>
+      <td><a href="./The-MockDml.History-Class">MockDml.History</a></td>
+      <td>History object that records all <code>SObject</code> records inserted via <code>Dml.doInsert</code>. Getter property which retrieves an object of the same name from the <code>MockDml.MockDatabase</code>.</td>
+    </tr>
+    <tr>
+      <td>MockDatabase</td>
+      <td><a href="./The-MockDml.Database-Class">MockDml.Database</a></td>
+      <td>Simulates a Salesforce database; comprised of history objects, plus some special logic which simulates rollbacks.</td>
+    </tr>
+    <tr>
+      <td>PUBLISHED</td>
+      <td><a href="./The-MockDml.History-Class">MockDml.History</a></td>
+      <td>History object that records all platform events inserted via <code>Dml.doPublished</code>. Getter property which retrieves an object of the same name from the <code>MockDml.MockDatabase</code>.</td>
+    </tr>
+    <tr>
+      <td>PURGED</td>
+      <td><a href="./The-MockDml.History-Class">MockDml.History</a></td>
+      <td>History object that records all <code>SObject</code> records purged from the recycle bin, via <code>Dml.emptyRecycleBin</code>. Getter property which retrieves an object of the same name from the <code>MockDml.MockDatabase</code>.</td>
+    </tr>
+    <tr>
+      <td>SAVEPOINTS</td>
+      <td><a href="./The-MockDml.SavepointHistory-Class">MockDml.SavepointHistory</a></td>
+      <td>History object that records all <code>System.Savepoint</code> records generated via <code>Dml.setSavepoint</code>.</td>
+    </tr>
+    <tr>
+      <td>UNDELETED</td>
+      <td><a href="./The-MockDml.History-Class">MockDml.History</a></td>
+      <td>History object that records all <code>SObject</code> records undeleted via <code>Dml.doUndelete</code>. Getter property which retrieves an object of the same name from the <code>MockDml.MockDatabase</code>.</td>
+    </tr>
+    <tr>
+      <td>UPDATED</td>
+      <td><a href="./The-MockDml.History-Class">MockDml.History</a></td>
+      <td>History object that records all <code>SObject</code> records upserted via <code>Dml.doUpsert</code>. Getter property which retrieves an object of the same name from the <code>MockDml.MockDatabase</code>.</td>
+    </tr>
+    <tr>
+      <td>UPSERTED</td>
+      <td><a href="./The-MockDml.History-Class">MockDml.History</a></td>
+      <td>History object that records all <code>SObject</code> records updated via <code>Dml.doUpdate</code>. Getter property which retrieves an object of the same name from the <code>MockDml.MockDatabase</code>.</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Methods
 
