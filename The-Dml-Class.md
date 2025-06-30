@@ -31,11 +31,11 @@ DatabaseLayer.Dml.doUpdate(account, false, System.AccessLevel.USER_MODE);
 
 ### `doConvert`
 
-:warning: TODO!
+Converts a lead into an account and contact, as well as (optionally) an opportunity, via [`Database.convertLead`](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm#apex_System_Database_convertLead).
 
 ### `doDelete`
 
-:warning: TODO!
+Deletes an existing sObject record, such as an individual account or contact, from your organization's data, via [`Database.delete`](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm#apex_System_Database_delete) 
 
 ### `doDeleteAsync`
 
