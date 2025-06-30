@@ -28,11 +28,27 @@ static void someTest() {
 
 ## Properties
 
+### `CONVERTED`
+
+⚠️ TODO!
+
+### `DELETED`
+
+⚠️ TODO!
+
 ### `FAILURES`
 
 ⚠️ TODO!
 
-### `SAVEPOINTS`
+### `INSERTED`
+
+⚠️ TODO!
+
+### `PUBLISHED`
+
+⚠️ TODO!
+
+### `PURGED`
 
 ⚠️ TODO!
 
@@ -40,31 +56,17 @@ static void someTest() {
 
 ⚠️ TODO!
 
-### `SAVEPOINTS`
+### `UNDELETED`
 
 ⚠️ TODO!
 
-### `SAVEPOINTS`
+### `UPDATED`
 
 ⚠️ TODO!
 
-### `SAVEPOINTS`
+### `UPSERTED`
 
 ⚠️ TODO!
-
-### `SAVEPOINTS`
-
-⚠️ TODO!
-
-### `SAVEPOINTS`
-
-⚠️ TODO!
-
-### `SAVEPOINTS`
-
-⚠️ TODO!
-
-
 
 ## Methods
 
