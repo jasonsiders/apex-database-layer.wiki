@@ -8,7 +8,7 @@ Since DML operations do not interact with the Salesforce database, changes proce
 
 Here is an example apex test that uses `MockDml`:
 
-```
+```java
 @IsTest 
 static void someTest() {
   DatabaseLayer.useMocks();
