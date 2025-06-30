@@ -8,7 +8,12 @@ Developers can easily switch between real and mock implementations of database l
 
 ```java
 // Perform real database operations!
-List<Account> accounts = (List<Account>) DatabaseLayer.Soql.newQuery(Account.SObjectType)?.query();
+List<Account> accounts = (List<Account>) DatabaseLayer.Soql.newQuery(Account.SObjectType)
+  ?.addSelect(Account.OwnerId)
+  ?.orderBy(Account.CreatedDate, Soql.SortDirection.DESCENDING)
+  ?.setRowLimit(1)
+  ?.toSoql()
+  ?.query();
 Account firstAccount = accounts?.get(0);
 firstAccount.OwnerId = UserInfo.getUserId();
 DatabaseLayer.Dml.doUpdate(firstAccount);
@@ -20,12 +25,7 @@ DatabaseLayer.useMocks();
 Account mockAccount = (Account) new MockRecord(Account.SObjectType)?.withId()?.toSObject();
 // Query Mocking:
 MockSoql.setGlobalMock().withResults(new List<Account>{ mockAccount });
-List<Account> accounts = (List<Account>) DatabaseLayer.Soql.newQuery(Account.SObjectType)
-  ?.addSelect(Account.OwnerId)
-  ?.orderBy(Account.CreatedDate, Soql.SortDirection.DESCENDING)
-  ?.setRowLimit(1)
-  ?.toSoql()
-  ?.query();
+List<Account> accounts = (List<Account>) DatabaseLayer.Soql.newQuery(Account.SObjectType)?.query();
 Assert.areEqual(0, Limits.getQueries(), 'Used real SOQL');
 Assert.areEqual(1, accounts?.size(), 'Wrong # of Accounts returned');
 // DML Mocking:
