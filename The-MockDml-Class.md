@@ -100,18 +100,65 @@ static void someTest() {
 
 ### `eraseAllHistories`
 
-⚠️ TODO!
+This static method the [MockDml.Database](./The-MockDml.Database-Class) to its original state. All [MockDml.History](./The-MockDml.History-Class) objects will be empty.
+
+- `static void eraseAllHistories()`
+
+```java
+DatabaseLayer.useMocks();
+DatabaseLayer.doInsert(new Account());
+// Reset the mock database:
+MockDml.eraseAllHistories();
+Assert.isTrue(MockDml.INSERTED.isEmpty());
+```
 
 ### `shouldFail`
 
-⚠️ TODO!
+This static method causes all subsuquent DML operations to fail.
+
+- `static void shouldFail()`
+
+```java
+DatabaseLayer.useMocks();
+MockDml.shouldFail();
+DatabaseLayer.doInsert(new Account());
+// ! Exception thrown: System.DmlException
+```
 
 ### `shouldFailIf`
 
-⚠️ TODO!
+This static method injects a [MockDml.ConditionalFailure](./The-MockDml.ConditionalFailure-Class) object, which determines if subsuquent DML operation(s) should fail.
+
+- `static void shouldFailIf(MockDml.Simulator simulator)`
+
+```java
+DatabaseLayer.useMocks();
+// Let's say this object fails whenever an Account is updated:
+MockDml.ConditionalFailure logic = new SomeConditionalLogic();
+MockDml.shouldFailIf(logic);
+// Perform some DML:
+Account account = new Account();
+Contact contact = new Contact();
+// This succeeds, since it's not a DML update:
+DatabaseLayer.Dml.doInsert(account);
+// This succeeds, since it's not an Account:
+DatabaseLayer.Dml.doUpdate(contact);
+// This fails, since it's an Account update:
+DatabaseLayer.Dml.doUpdate(account);
+```
 
 ### `shouldSucceed`
 
-⚠️ TODO!
+This static method clears the current list of [MockDml.ConditionalLogic](./The-MockDml.ConditionalLogic-Interface) failures. All subsuquent DML operation(s) should succeed.
 
-⚠️ TODO!
+- `static void shouldSucceed()`
+
+```java
+DatabaseLayer.useMocks();
+MockDml.shouldFail();
+// This should fail:
+Database.SaveResult result1 = DatabaseLayer.Dml.doInsert(new Account(), false);
+// Now, remove the failure - this should succeed:
+MockDml.shouldSucceed();
+Database.SaveResult result2 = DatabaseLayer.Dml.doInsert(new Account(), false);
+```
