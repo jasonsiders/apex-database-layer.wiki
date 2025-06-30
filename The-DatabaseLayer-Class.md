@@ -71,4 +71,26 @@ Assert.areEqual(0, Limits.getDmlStatements(), 'Used real DML');
 
 ## Methods
 
+### `useMocks`
+
+⚠️ TODO!
+
+### `useMockDml`
+
+⚠️ TODO!
+
+### `useMockSoql`
+
+⚠️ TODO!
+
+### `useRealData`
+
+⚠️ TODO!
+
+### `useRealDml`
+
+⚠️ TODO!
+
+### `useRealSoql`
+
 ⚠️ TODO!
