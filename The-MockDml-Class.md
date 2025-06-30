@@ -96,7 +96,7 @@ static void someTest() {
 
 ## Methods
 
-> 💡 **Tip:** `MockDml` inherits all of the same methods as its parent `Dml` class, documented [here](./The-Dml-Class#Methods).
+💡 **Important:** `MockDml` inherits all of the same methods as its parent `Dml` class, documented [here](./The-Dml-Class#Methods). However, these methods do **not** interact with the database.
 
 ### `eraseAllHistories`
 
