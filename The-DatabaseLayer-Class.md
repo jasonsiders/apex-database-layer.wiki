@@ -45,7 +45,27 @@ Assert.areEqual(0, Limits.getDmlStatements(), 'Used real DML');
 
 ## Properties
 
-⚠️ TODO!
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Data Type</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dml</td>
+      <td>Dml</td>
+      <td>Getter returns the current <code>Dml</code> instance. For normal database operations, this is a <a href="./The-Dml-Class">Dml</a> object. For mock database operations, this is a <a href="./The-MockDml-Class">MockDml</a> object.</td>
+    </tr>
+    <tr>
+      <td>Soql</td>
+      <td>Soql</td>
+      <td>Provisions a new <code>Soql</code> object of the correct type. For normal database operations, this is a <a href="./The-Soql-Class">Soql</a> object. For mock database operations, this is a <a href="./The-MockSoql-Class">MockSoql</a> object.</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
