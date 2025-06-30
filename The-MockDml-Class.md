@@ -28,7 +28,43 @@ static void someTest() {
 
 ## Properties
 
+### `FAILURES`
+
 ⚠️ TODO!
+
+### `SAVEPOINTS`
+
+⚠️ TODO!
+
+### `SAVEPOINTS`
+
+⚠️ TODO!
+
+### `SAVEPOINTS`
+
+⚠️ TODO!
+
+### `SAVEPOINTS`
+
+⚠️ TODO!
+
+### `SAVEPOINTS`
+
+⚠️ TODO!
+
+### `SAVEPOINTS`
+
+⚠️ TODO!
+
+### `SAVEPOINTS`
+
+⚠️ TODO!
+
+### `SAVEPOINTS`
+
+⚠️ TODO!
+
+
 
 ## Methods
 
