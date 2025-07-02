@@ -1,8 +1,8 @@
 Performing DML using `apex-database-layer` is simple!
 
-The framework wraps the standard `Database` class, and has 1:1 parity with its DML [methods](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm). 
+[DatabaseLayer.Dml](./The-Dml-Class) wraps the standard `Database` class, and has 1:1 parity with its DML [methods](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm). 
 
-To leverage the framework, simply use the `DatabaseLayer.Dml` equivalent of any `Database` DML method. In most cases, this means adding the "do" predicate to the front of the method name, since `insert`, `update`, etc. are reserved keywords in apex:
+To leverage the framework, simply use the `DatabaseLayer.Dml` equivalent of any `Database` DML method. In most cases, this means prefixing each method with "do" - since `insert`, `update`, etc. are reserved keywords in apex:
 
 ```java
 // Don't use these standard Database methods or DML keywords:
@@ -15,3 +15,7 @@ DatabaseLayer.Dml.doInsert(account);
 DatabaseLayer.Dml.doInsert(account, false);
 DatabaseLayer.Dml.doInsert(account, false, System.AccessLevel.SYSTEM_MODE);
 ```
+
+Using `DatabaseLayer.Dml` instead of `Database` methods or standard DML keywords has the following benefits:
+- Ability to [mock DML operations](./Mocking-DML) with a single line of code in tests.
+- Leverage [plugin functionality](./Plugin:-Dml.PreAndPostProcessor) to optionally run logic before/after each DML operation (ex., logging).
