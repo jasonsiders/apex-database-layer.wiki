@@ -7,9 +7,21 @@
 ### Simulating Successful DML Operations
 
 By default, `MockDml` operations will simulate a successful DML operation. Successful DML operations result in the following:
-- If the record is inserted (or upserted, without an Id), it will be assigned a unique record Id which corresponds with its `SObjectType`. 
-- The resulting database result object(s) (ex., `Database.SaveResult`) will have its `isSuccess` value set to _true_.
-- Since the record(s) aren't _actually_ being processed by DML, you won't be able to retrieve the changes from the Salesforce database, via SOQL. Instead, leverage `MockDml`'s own [mock database](./The-MockDml.Database-Class). This mock database stores all records that were operated on, for each DML operation. You can access these through the `MockDml`'s properties, ex. `MockDml.INSERTED`.
+- Inserted (or upserted records without an Id) will be assigned a unique record Id which corresponds with its `SObjectType`. 
+- The resulting database result object(s) (ex., `Database.SaveResult`) will have `isSuccess` set to _true_.
+- Since DML isn't _actually_ being processed, you won't be able to retrieve the records from the Salesforce database via SOQL. Instead, leverage `MockDml`'s own [mock database](./The-MockDml.Database-Class). This mock database stores all records that were operated on, for each DML operation. You can access these through the `MockDml`'s properties, ex. `MockDml.INSERTED`.
+
+Example:
+
+```java
+DatabaseLayer.useMocks();
+Account account = new Account();
+// By default, DML operations using mocks will succeed:
+Database.SaveResult result = DatabaseLayer.Dml.doInsert(account);
+Assert.isTrue(result?.isSuccess(), 'Insert failed');
+Assert.isNotNull(account?.Id, 'Missing Id');
+Assert.areEqual(true, MockDml.INSERTED.wasProcessed(account), 'Was not processed');
+```
 
 ### Simulating Failed DML Operations
 
@@ -63,8 +75,7 @@ MockDml.shouldFail();
 Account account = new Account();
 // AllOrNone = false, no error is thrown but the database result does not succeed:
 Database.SaveResult result = DatabaseLayer.Dml.doInsert(account, false);
-System.debug(result?.isSuccess()); 
-// > "false"
+System.debug(result?.isSuccess()); // > "false"
 // AllOrNone = true, an exception is thrown:
 DatabaseLayer.Dml.doInsert(account, true);
 // ! System.DmlException
