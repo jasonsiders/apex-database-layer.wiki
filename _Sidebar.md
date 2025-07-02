@@ -13,7 +13,7 @@
   - [Performing DML Operations](./Performing-DML-Operations)
   - [Mocking DML Operations](./Mocking-DML-Operations)
 - **Soql**
-  - ⚠️ [Performing SOQL Queries](todo!)
+  - ⚠️ [Performing SOQL Queries](./Performing-SOQL-Queries)
   - ⚠️ [Mocking SOQL Queries](todo!)
   - ⚠️ [Mocking Database.QueryLocators](todo!)
 - **Plugins**
