@@ -13,7 +13,7 @@ By default, `MockDml` will simulate a successful DML operation. You can optional
 
 Finally, call the code you want to test. As it runs, the framework will run `MockDml` logic instead of actually calling the Salesforce database.
 
-### Simulating Successful DML Operations
+## Simulating Successful DML Operations
 
 By default, `MockDml` operations will simulate a successful DML operation. Successful DML operations result in the following:
 - Inserted (or upserted records without an Id) will be assigned a unique record Id which corresponds with its `SObjectType`. 
@@ -32,7 +32,7 @@ Assert.isNotNull(account?.Id, 'Missing Id');
 Assert.areEqual(true, MockDml.INSERTED.wasProcessed(account), 'Was not processed');
 ```
 
-### Simulating Failed DML Operations
+## Simulating Failed DML Operations
 
 If you want all DML operations to fail, use the [shouldFail](./The-MockDml-Class#shouldFail) method.
 
@@ -88,4 +88,26 @@ System.debug(result?.isSuccess()); // > "false"
 // AllOrNone = true, an exception is thrown:
 DatabaseLayer.Dml.doInsert(account, true);
 // ! System.DmlException
+```
+
+## Simulating Savepoints & Rollbacks
+
+The framework also allows developers to simulate `System.Savepoint` objects and their associated operations. Using the [MockDml.SavepointHistory](./The-MockDml.SavepointHistory-Class) and [MockDml.Savepoint](./The-MockDml.Savepoint-Class) objects, developers can inspect how savepoints were used over the course of an apex test.
+
+> _**Note**: By default, when a savepoint is rolled back, the `MockDml`'s database is reset to the point in time that the savepoint was generated. This behavior can be overridden, by setting `MockDml.MockDatabase.resetOnRollback = false`.
+
+```java
+DatabaseLayer.useMocks();
+Account account = new Account();
+
+Test.startTest();
+System.Savepoint sp = DatabaseLayer.Dml.setSavepoint();
+DatabaseLayer.Dml.doInsert(account);
+Database.rollback(sp);
+Test.stopTest();
+
+MockDml.Savepoint savepoint = MockDml.SAVEPOINTS?.get(0);
+Assert.isTrue(savepoint?.wasRolledBack, 'Savepoint was not rolled back');
+// Because the savepoint was rolled back, the Account wasn't actually inserted:
+Assert.isTrue(MockDml.INSERTED?.getAll()?.isEmpty(), 'Records were inserted');
 ```
