@@ -4,7 +4,29 @@
 2. Call [`DatabaseLayer.useMocks()`](./The-DatabaseLayer-Class#useMocks) or [`DatabaseLayer.useMockDml()`](./The-DatabaseLayer-Class#useMockDml). Now, any [Dml](./The-Dml-Class) operations will be processed by the [MockDml](./The-MockDml-Class) instead. 
 3. Optionally inject errors, using the [`MockDml.shouldFail()`](./The-MockDml-Class#shouldFail) or [`MockDml.shouldFailIf()`](./The-MockDml-Class#shouldFailIf) methods. 
 
+### Simulating Successful DML Operations
+
 By default, `MockDml` operations will simulate a successful DML operation. Successful DML operations result in the following:
 - If the record is inserted (or upserted, without an Id), it will be assigned a unique record Id which corresponds with its `SObjectType`. 
 - The resulting database result object(s) (ex., `Database.SaveResult`) will have its `isSuccess` value set to _true_.
 - Since the record(s) aren't _actually_ being processed by DML, you won't be able to retrieve the changes from the Salesforce database, via SOQL. Instead, leverage `MockDml`'s own [mock database](./The-MockDml.Database-Class). This mock database stores all records that were operated on, for each DML operation. You can access these through the `MockDml`'s properties, ex. `MockDml.INSERTED`.
+
+### Simulating Failed DML Operations
+
+If you want all DML operations to fail, use the [shouldFail](./The-MockDml-Class#shouldFail) method.
+
+```java
+DatabaseLayer.useMocks();
+MockDml.shouldFail();
+// Now all DML operations will fail:
+Database.SaveResult result = DatabaseLayer.Dml.doInsert(new Acccount());
+// ! System.DmlException
+```
+
+If you want more advanced logic, or if you want to return a custom error, use the [shouldFailIf](./The-MockDml-Class#shouldFailIf) method.
+
+In this example, the insert succeeds, but the subsuquent update fails: ⚠️ TODO!
+
+```java
+
+```
