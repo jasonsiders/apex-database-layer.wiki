@@ -90,7 +90,7 @@ DatabaseLayer.Dml.doInsert(account, true);
 // ! System.DmlException
 ```
 
-## Special Cases:
+## Special Cases
 
 ### Simulating Savepoints & Rollbacks
 
