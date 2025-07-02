@@ -15,7 +15,7 @@
   - [Mocking SOQL Queries](./Mocking-SOQL-Queries)
 - **Plugins**
   - [The Plugin Framework](./The-Plugin-Framework)
-  - ⚠️ [Plugin: Dml.PreAndPostProcessor](./Plugin:-Dml.PreAndPostProcessor)
+  - [Plugin: Dml.PreAndPostProcessor](./Plugin:-Dml.PreAndPostProcessor)
 
 ## Reference Guide
 - [**DatabaseLayer**](./The-DatabaseLayer-Class)
