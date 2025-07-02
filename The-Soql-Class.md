@@ -6,7 +6,9 @@ Use this class in place of inline SOQL to pave the way for faster, more scalable
 
 ## Constructing `Soql` Objects
 
-`Soql` objects cannot be directly constructed via the `new` keyword. Instead, use the `DatabaseLayer.Soql.newQuery(SObjectType fromSObject)` method:
+`Soql` objects cannot be directly constructed via the `new` keyword. Instead, use the `DatabaseLayer.Soql.newQuery(SObjectType fromSObject)` method. 
+
+The object uses the [Soql.Builder](./The-Soql.Builder-Class) class to allow for flexible query construction. Once your query is built, call [`toSoql()`](./The-Soql.Builder-Class#toSoql) to build the query as a `Soql` object:
 
 ```java
 Soql query = DatabaseLayer.Soql
