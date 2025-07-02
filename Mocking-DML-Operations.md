@@ -1,6 +1,6 @@
-Using `DatabaseLayer.Dml`, you can easily engage mocks to test your code without directly interacting with the Salesforce database. You can cover most test cases by adding just a single line of code to your tests. 
+Using `DatabaseLayer.Dml`, you can easily engage mocks to test your code without directly interacting with the Salesforce database. You can read more about this technique, and why it's so valuable [here](./Why-Mock-Database-Operations).
 
-Read more about why this technique is valuable [here](./Why-Mock-Database-Operations).
+You can cover most test cases by adding just a single line of code to your tests:
 
 ## Setting Up Mocks
 First, ensure all DML statements in the code path to be tested use `DatabaseLayer.Dml` methods. Standard DML operations **_cannot_** be mocked.
