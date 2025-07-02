@@ -19,14 +19,37 @@ If you want all DML operations to fail, use the [shouldFail](./The-MockDml-Class
 DatabaseLayer.useMocks();
 MockDml.shouldFail();
 // Now all DML operations will fail:
-Database.SaveResult result = DatabaseLayer.Dml.doInsert(new Acccount());
+Account account = new Account();
+DatabaseLayer.Dml.doInsert(account);
 // ! System.DmlException
 ```
 
-If you want more advanced logic, or if you want to return a custom error, use the [shouldFailIf](./The-MockDml-Class#shouldFailIf) method.
+If you want more advanced logic, or if you want to return a custom error, use the [shouldFailIf](./The-MockDml-Class#shouldFailIf) method. This method accepts a [MockDml.ConditionalFailure](./The-MockDml.ConditionalFailure-Interface) object, which returns an Exception to be thrown if certain conditions are met.
 
-In this example, the insert succeeds, but the subsuquent update fails: ⚠️ TODO!
+In this example, the insert succeeds, but the subsequent update fails: 
 
 ```java
+public class FailOnUpdate implements MockDml.ConditionalFailure {
+  public Exception checkFailure(MockDml.Operation operation, SObject record) {
+    if (operation == MockDml.DO_UPDATE) {
+      // The operation should fail:
+      return new System.DmlException();
+    } else {
+      // The operation should succeed:
+      return null;
+    }
+  }
+}
+```
 
+```java
+DatabaseLayer.useMocks();
+MockDml.ConditionalFailure logic = new FailOnUpdate();
+MockDml.shouldFailIf(logic);
+// Now all DML "update" operations will fail:
+Account account = new Account();
+DatabaseLayer.Dml.doInsert(account);
+account.OwnerId = UserInfo.getUserId();
+DatabaseLayer.Dml.doUpdate(account);
+// ! System.DmlException
 ```
