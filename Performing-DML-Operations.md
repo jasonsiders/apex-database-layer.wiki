@@ -12,6 +12,6 @@ Database.insert(account, false);
 Database.insert(account, false, System.AccessLevel.SYSTEM_MODE);
 // Use the DatabaseLayer.Dml equivalent:
 DatabaseLayer.Dml.doInsert(account);
-DatabaseLayer.Dml.doInsert(account);
-DatabaseLayer.Dml.doInsert(account);
+DatabaseLayer.Dml.doInsert(account, false);
+DatabaseLayer.Dml.doInsert(account, false, System.AccessLevel.SYSTEM_MODE);
 ```
