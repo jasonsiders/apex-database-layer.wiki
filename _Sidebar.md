@@ -6,7 +6,8 @@
 - ⚠️ [Migration Guides](todo!)
 
 ## Core Concepts
-- ⚠️ [Generating Test Records](./Generating-Test-Records)
+- **MockRecord**
+  - ⚠️ [Generating Test Records](./Generating-Test-Records)
 - **Dml**
   - [Performing DML Operations](./Performing-DML-Operations)
   - [Mocking DML Operations](./Mocking-DML-Operations)
