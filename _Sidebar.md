@@ -13,7 +13,7 @@
   - [Mocking DML Operations](./Mocking-DML-Operations)
 - **Soql**
   - [Performing SOQL Queries](./Performing-SOQL-Queries)
-  - ⚠️ [Mocking SOQL Queries](todo!)
+  - [Mocking SOQL Queries](./Mocking-SOQL-Queries)
 - **Plugins**
   - ⚠️ [The Plugin Framework](./The-Plugin-Framework)
   - ⚠️ [Plugin: Dml.PreAndPostProcessor](./Plugin:-Dml.PreAndPostProcessor)
