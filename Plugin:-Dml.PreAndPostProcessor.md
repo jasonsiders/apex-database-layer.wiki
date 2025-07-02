@@ -1,1 +1,36 @@
-⚠️ TODO!
+This plugin allows developers to define logic to run immediately before, and/or immediately after a DML operation runs. This can be used for specialized functions, like logging. 
+
+## Setup
+
+First, create an apex class that will be used to define your logic. Requirements:
+
+- Class must be `public`.
+- Class must have a `public` 0-arg constructor (either explicit or implicit). 
+- Class must implement the [`Dml.PreAndPostProcessor`](./The-Dml.PreAndPostProcessor-Interface) interface.
+
+```java
+public class SomeApexClass implements Dml.PreAndPostProcessor {
+  // This sample PreAndPostProcessor logs DML operations, using Nebula Logger:
+  public void processPreDml(Dml.Request request) {
+    Logger.finest('About to process ' + this.getLogSuffix(request))?.setRecord(request?.records);
+    Logger.finest(msg)?.setRecord(request?.records);
+  }
+
+  public void processPostDml(Dml.Request request, List<Object> results) {
+    Logger.finest('Processed ' + this.getLogSuffix(request))?.setRecord(request?.records);
+  }
+
+  private String getLogSuffix(Dml.Request req) {
+    return req?.numRecords + ' ' + req?.sObjectType + ' records. Operation: ' + req?.operation;
+  }
+}
+```
+
+Next, create a _Database Layer Setting_/`DatabaseLayerSetting__mdt` custom metadata record, called "Default" (unless one already exists). List your apex class from the previous step in the `DML: Pre & Post Processor` field, as shown below:
+
+<img width="1189" alt="image" src="https://github.com/user-attachments/assets/a6cc3550-fd6b-4c1e-9aa6-09ca14c0b213" />
+
+That's it! Now, the framework will do the following:
+- Call your class's [`processPreDml`](./The-Dml.PreAndPostProcessor-Interface#processPreDml) method immediately _before_ processing a DML operation
+- Call your class's [`processPostDml`](./The-Dml.PreAndPostProcessor-Interface#processPostDml) method immediately _after_ processing a DML operation
+- ⚠️ Note: If the DML operation results in an thrown exception (ie., if a failure occurs and `allOrNone=true`), then the `processPostDml` method will _**not**_ be called.
