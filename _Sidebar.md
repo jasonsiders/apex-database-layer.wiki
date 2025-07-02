@@ -10,8 +10,8 @@
 - ⚠️ [Database Mocking Basics](todo!)
 - ⚠️ [Generating Test Records](todo!)
 - **Dml**
-  - ⚠️ [Performing DML](todo!)
-  - ⚠️ [Mocking DML](todo!)
+  - [Performing DML Operations](./Performing-DML-Operations)
+  - ⚠️ [Mocking DML Operations](./Mocking-DML-Operations)
 - **Soql**
   - ⚠️ [Performing SOQL Queries](todo!)
   - ⚠️ [Mocking SOQL Queries](todo!)
