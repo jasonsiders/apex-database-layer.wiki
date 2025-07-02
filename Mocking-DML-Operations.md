@@ -94,8 +94,6 @@ DatabaseLayer.Dml.doInsert(account, true);
 
 The framework also allows developers to simulate `System.Savepoint` objects and their associated operations. Using the [MockDml.SavepointHistory](./The-MockDml.SavepointHistory-Class) and [MockDml.Savepoint](./The-MockDml.Savepoint-Class) objects, developers can inspect how savepoints were used over the course of an apex test.
 
-> _**Note**: By default, when a savepoint is rolled back, the `MockDml`'s database is reset to the point in time that the savepoint was generated. This behavior can be overridden, by setting `MockDml.MockDatabase.resetOnRollback = false`_.
-
 ```java
 DatabaseLayer.useMocks();
 Account account = new Account();
@@ -111,3 +109,5 @@ Assert.isTrue(savepoint?.wasRolledBack, 'Savepoint was not rolled back');
 // Because the savepoint was rolled back, the Account wasn't actually inserted:
 Assert.isTrue(MockDml.INSERTED?.getAll()?.isEmpty(), 'Records were inserted');
 ```
+
+> _**Note**: By default, when a savepoint is rolled back, the `MockDml`'s database is reset to the point in time that the savepoint was generated. This behavior can be overridden, by setting `MockDml.MockDatabase.resetOnRollback = false`_.
