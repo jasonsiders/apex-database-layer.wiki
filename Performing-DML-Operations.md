@@ -20,5 +20,5 @@ DatabaseLayer.Dml.doInsert(account, false, System.AccessLevel.SYSTEM_MODE);
 
 We recommend using `DatabaseLayer.Dml` instead of `Database` methods or standard DML keywords across your entire codebase. This practice has the following benefits:
 
-- Ability to easily [mock DML operations](./Mocking-DML) in tests, usually requiring just a single line of code!
+- Ability to easily [mock DML operations](./Mocking-DML) in tests, usually with just a single line of code!
 - Enables [plugin functionality](./Plugin:-Dml.PreAndPostProcessor), which optionally runs logic before/after each DML operation (ex., logging).
