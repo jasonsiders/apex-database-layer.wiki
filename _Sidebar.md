@@ -8,16 +8,14 @@
 
 ## Core Concepts
 - ⚠️ [Database Mocking Basics](todo!)
-- ⚠️ [Generating Test Records](todo!)
 - **Dml**
   - [Performing DML Operations](./Performing-DML-Operations)
   - [Mocking DML Operations](./Mocking-DML-Operations)
 - **Soql**
   - ⚠️ [Performing SOQL Queries](./Performing-SOQL-Queries)
   - ⚠️ [Mocking SOQL Queries](todo!)
-  - ⚠️ [Mocking Database.QueryLocators](todo!)
 - **Plugins**
-  - ⚠️ [Plugin Framework](todo!)
+  - ⚠️ [The Plugin Framework](todo!)
   - ⚠️ [Plugin: Dml.PreAndPostProcessor](./Plugin:-Dml.PreAndPostProcessor)
 
 ## Reference Guide
