@@ -3,7 +3,9 @@ To retrieve records from the database using Apex Database Layer, developers can 
 ## Building Queries
 Create a new `Soql` object by calling [`DatabaseLayer.Soql.newQuery`](./The-DatabaseLayer.SoqlProvider-Class#newQuery).
 
-`Soql` employs a builder pattern that allows you to flexibly generate a query that matches your specifications. Use the  [`toSoql()`](./The-Soql-Class#toSoql) method once your query is ready to "build":
+`Soql` employs a builder pattern that allows you to flexibly generate a query that matches your specifications. You can view all of the available query-building methods [here](./The-Soql.Builder-Class). 
+
+Once your query is ready to "build", use the [`toSoql()`](./The-Soql-Class#toSoql) method to cast the query back to a concrete `Soql` instance:
 
 ```java
 Soql query = DatabaseLayer.Soql.newQuery(Account.SObjectType)
@@ -17,10 +19,6 @@ System.debug(query);
 ```
 
 As shown above, printing the query will output the actual query to be executed. 
-
-You can view all of the available query-building methods [here](./The-Soql.Builder-Class).
-
-Once a query is "built", it can be modified further if needed; just call `toSoql()` to cast it back from the builder object to a concrete `Soql` instance.
 
 ## Executing Queries
 ⚠️ TODO!
