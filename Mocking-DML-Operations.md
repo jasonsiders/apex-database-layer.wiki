@@ -11,7 +11,7 @@ Call [`DatabaseLayer.useMocks()`](./The-DatabaseLayer-Class#useMocks) or [`Datab
 
 By default, `MockDml` will simulate a successful DML operation. You can optionally inject errors using the [`MockDml.shouldFail`](./The-MockDml-Class#shouldFail) or [`MockDml.shouldFailIf`](./The-MockDml-Class#shouldFailIf) methods. 
 
-Once your test 
+Finally, call the code you want to test. As it runs, the framework will run `MockDml` logic instead of actually calling the Salesforce database.
 
 ### Simulating Successful DML Operations
 
