@@ -53,3 +53,19 @@ account.OwnerId = UserInfo.getUserId();
 DatabaseLayer.Dml.doUpdate(account);
 // ! System.DmlException
 ```
+
+All mocked failures respect the mode of failure, as defined by the DML method's `allOrNone` flag:
+
+```java
+DatabaseLayer.useMocks();
+// All DML operations will fail, according to its AllOrNone value
+MockDml.shouldFail();
+Account account = new Account();
+// AllOrNone = false, no error is thrown but the database result does not succeed:
+Database.SaveResult result = DatabaseLayer.Dml.doInsert(account, false);
+System.debug(result?.isSuccess()); 
+// > "false"
+// AllOrNone = true, an exception is thrown:
+DatabaseLayer.Dml.doInsert(account, true);
+// ! System.DmlException
+```
