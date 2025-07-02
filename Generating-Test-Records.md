@@ -12,7 +12,7 @@ Most importantly, `MockRecord` can be leveraged to do many things that are other
 - Create a record that includes parent (or grandparent, great-grandparent, etc.) relationships, like `Account.Owner.Name`.
 - Create a record that includes child (or grandchild, great-grandchild, etc.) relationships, like `Account.Opportunities`.
 
-Here's an example of a record that has all of the above. Without `MockRecord` you'd need at least _5 DML Statements_ and at least _1 SOQL Query_ to build this SObject:
+Here's an example of a record that does all of the above. Without `MockRecord` you'd need at least _5 DML Statements_ and at least _1 SOQL Query_ to build this SObject:
 
 ```
 User user = (User) new MockRecord(User.SObjectType)?.withId()?.toSObject();
