@@ -1,6 +1,6 @@
 Apex Database Layer includes a mechanism to inject custom logic, or "plugins" in certain corners of the application. Use this plugin framework  to make the framework your own!
 
-💡 Have an idea for a new plugin? Create an [issue](https://github.com/jasonsiders/apex-database-layer/issues/new).
+> _💡 Have an idea for a new plugin? Create an [issue](https://github.com/jasonsiders/apex-database-layer/issues/new)._
 
 ## How It Works
 
