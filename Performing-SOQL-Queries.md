@@ -18,7 +18,7 @@ System.debug(query);
 
 As shown above, printing the query will output the actual query to be executed. 
 
-You can view all of the query-building methods [here](./The-Soql.Builder-Class).
+You can view all of the available query-building methods [here](./The-Soql.Builder-Class).
 
 Once a query is "built", it can be modified further if needed; just call `toSoql()` to cast it back from the builder object to a concrete `Soql` instance.
 
