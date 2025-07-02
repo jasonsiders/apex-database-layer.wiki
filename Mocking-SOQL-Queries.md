@@ -1,13 +1,14 @@
 Using `DatabaseLayer.Soql`, you can easily engage mocks to test your code without directly interacting with the Salesforce database. You can read more about this technique, and why it's so valuable [here](./Why-Mock-Database-Operations).
 
 ## Setting Up Mocks
-First, ensure all SOQL statements in the code path to be tested use `DatabaseLayer.Soql` class. Standard SOQL operations, via inline SOQL queries or `Database.query` methods cannot be mocked.
+Follow this process to mock queries in an `@IsTest` context:
 
-Next, call `DatabaseLayer.useMocks()` or `DatabaseLayer.useMockSoql()` as the first line of your apex test. Now, any `Soql` operations will be processed by `MockSoql` instead.
+1. Ensure all SOQL statements in the code path to be tested use `DatabaseLayer.Soql` class. Standard SOQL operations, via inline SOQL queries or `Database.query` methods cannot be mocked.
+2. Call `DatabaseLayer.useMocks()` or `DatabaseLayer.useMockSoql()` as the first line of your apex test. Now, any `Soql` operations will be processed by `MockSoql` instead.
+3. Define logic that tells your mocked queries what to return when they run. See [**Simulating SOQL Queries**](./Mocking-Soql-Queries#Simulating-SOQL-Queries) below for more details.
+4. Call the code you want to test. As it runs, the framework will run the `MockSoql` logic you defined, instead of retrieving query results from the Salesforce database.
 
-Next, define logic that tells your mocked queries what to return when they run. See [**Simulating SOQL Queries**](./Mocking-Soql-Queries#Simulating-SOQL-Queries) for more details.
-
-Finally, call the code you want to test. As it runs, the framework will run the `MockSoql` logic you defined, instead of retrieving query results from the Salesforce database:
+Example:
 
 ```java
 DatabaseLayer.useMocks();
@@ -29,20 +30,84 @@ By default, all `MockSoql` objects will return an empty list of results, but you
 
 - Return a static list of results each time your query runs
 - Throw a static `Exception` each time your query runs.
-- Dynamically determine the results of the query, using custom logic in the [`MockDml.ConditionalLogic`](./The-MockDml.ConditionalLogic-Interface) interface.
+- Dynamically determine the results of the query, using custom logic in the [`MockSoql.ConditionalLogic`](./The-MockSoql.ConditionalLogic-Interface) interface.
 
-Each of these behaviors can be defined for all queries encountered during a transaction, using the static [`MockDml.setGlobalMock()`](./The-MockDml-Class#setGlobalMock) method. Or, they can be defined for each individual query, using the instance [`setMock()`](./The-MockDml-Class#setMock) method.
+### Static vs. Dynamic Query Mocks
 
-### Simulating Successful Queries
+Mock query logic can be defined for all queries encountered during a transaction, via the static [`MockSoql.setGlobalMock()`](./The-MockSoql-Class#setGlobalMock) method. Or, they can be defined for each individual query, via the instance [`setMock()`](./The-MockSoql-Class#setMock) method.
 
-### Simulating Failed Queries
-⚠️ TODO!
+Both approaches have their own set of benefits and drawbacks:
+- `MockSoql.setGlobalMock`: (recommended) Allows you to define mocks without exposing queries as top-level class variables, but they are less flexible. If you encounter more than one query, you will likely need to use the `MockSoql.ConditionalLogic` interface to handle each query seprately, instead of injecting a static list of results to be returned.
+- `setMock`: Gives the flexibility of defining per-query results to be returned, without using a `MockSoql.ConditionalLogic` implementation. In practice, this means all `Soql` queries in your production code must be exposed as top-level class variables, which can be less than ideal for a number of reasons. 
+
+We generally recommend the first approach, as it allows Soql queries to be properly encapsulated, while the `MockSoql.ConditionalLogic` interface offers the flexibility needed to handle even the most complex of test scenarios. 
+
+```java
+DatabaseLayer.useMocks();
+Account account = (Account) new MockRecord(Account.SObjectType)?.withId()?.toSObject();
+List<Account> accounts = new List<Account>{ account };
+Soql query = DatabaseLayer.Soql.newQuery(Account.SObjectType)?.toSoql();
+// Inject results for an individual query:
+((MockSoql) query)?.setMock()?.withResults(accounts);
+// Or, inject results for *all* queries encountered during the transaction:
+MockSoql.setGlobalMock().withResults(accounts);
+```
+
+### Injecting Mocks
+
+The [setGlobalMock](./The-MockSoql-Class#setGlobalMock) and [setMock](./The-MockSoql-Class#setMock) methods behave similarly, and support two different modes of mocking, using static or dynamic results.
+
+When 0 arguments are passed to the method, the class returns a [MockSoql.StaticResults](./The-MockSoql.StaticResults-Class) object. This object has methods to inject the following:
+- ([withResults](./The-MockSoql.StaticResults-Class#withResults)): Injects a static list of results to be returned when the query runs.
+- ([withError[(./The-MockSoql.StaticResults-Class#withError)): Injects a static Exception to be thrown when the query runs. 
+
+Alternatively, you can pass a [`MockSoql.ConditionalLogic`](./The-MockSoql.ConditionalLogic-Interface) object to either of the `setMock` / `setGlobalMock` methods. This interface can be used to define dynamic query results to be returned when queries run. Think of this interface as the SOQL equivalent to the [`System.HttpCalloutMock` interface](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_interface_httpcalloutmock.htm) that Apex includes for HTTP Callouts. 
+
+```java
+DatabaseLayer.useMocks();
+Account account = (Account) new MockRecord(Account.SObjectType)?.withId()?.toSObject();
+List<Account> accounts = new List<Account>{ account };
+Soql query = DatabaseLayer.Soql.newQuery(Account.SObjectType)?.toSoql();
+// Inject static results:
+MockSoql.setGlobalMock()?.withResults(accounts)
+// Inject a System.QueryException:
+MockSoql.setGlobalMock()?.withError();
+// Inject a custom Exception:
+System.Exception customError = new MyCustomError();
+MockSoql.setGlobalMock()?.withError(customError);
+// Inject dynamic query-mocking logic:
+MockSoql.ConditionalLogic logic = new MyCustomQueryLogic();
+MockSoql.setGlobalMock(logic);
+```
+
+---
 
 ## Special Cases
-⚠️ TODO!
 
 ### Mocking Aggregate Queries
-⚠️ TODO!
+Unlike `SObject`s, `Schema.AggregateResult`s cannot be manually constructed by users; they can only be generated by performing an actual SOQL query that interacts with the database.
+
+For this reason, the `Soql` class returns its own [Soql.AggregateResult](./The-Soql.AggregateResult-Class) objects in aggregate queries. This class wraps the standard `Schema.AggregateResult` object, and offers access to all its same methods. 
+
+In tests, you can construct [MockSoql.AggregateResult](./The-MockSoql.AggregateResult-Class) objects and inject them in to your queries:
+
+```java
+DatabaseLayer.useMocks();
+MockSoql.AggregateResult agg = new MockSoql.AggregateResult()?.addParameter('numRecords', 100);
+List<Soql.AggregateResult> mocks = new List<MockSoql.AggregateResult>{ agg });
+MockSoql.setGlobalMock()?.withResults(mocks);
+List<Soql.AggregateResult> results = soql?.aggregateQuery();
+```
+
+See the reference guide for more information about [Soql.AggregateResult](./The-Soql.AggregateResult-Class) and [MockSoql.AggregateResult](./The-MockSoql.AggregateResult-Class).
 
 ### Mocking Query Locators
 ⚠️ TODO!
+
+---
+
+## Further Reading
+For more information, check out these resources:
+
+- [MockSoql Methods](./The-MockSoql-Class#Methods)
+- [The MockSoql.ConditionalLogic Interface](./The-MockSoql.ConditionalLogic-Interface)
