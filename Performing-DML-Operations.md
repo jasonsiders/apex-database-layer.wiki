@@ -24,3 +24,5 @@ We recommend using `DatabaseLayer.Dml` instead of `Database` methods or standard
 
 - Easily [mock DML operations](./Mocking-DML-Operations) in tests, usually with just a single line of code!
 - Enables [plugin functionality](./Plugin:-Dml.PreAndPostProcessor), which optionally runs logic before/after each DML operation (for example, logging).
+
+Check out [Why Mock Database Operations](./Why-Mock-Database-Operations%3F) for more information on this topic.
