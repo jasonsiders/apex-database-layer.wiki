@@ -5,9 +5,7 @@ You can cover most test cases by adding just a single line of code to your tests
 ## Setting Up Mocks
 First, ensure all DML statements in the code path to be tested use `DatabaseLayer.Dml` methods. Standard DML operations **_cannot_** be mocked.
 
-Call [`DatabaseLayer.useMocks()`](./The-DatabaseLayer-Class#useMocks) or [`DatabaseLayer.useMockDml()`](./The-DatabaseLayer-Class#useMockDml). Now, any [Dml](./The-Dml-Class) operations will be processed by the [MockDml](./The-MockDml-Class) instead. 
-
-> _Note: `DatabaseLayer.useMocks` and the `MockDml` class are only available in an `@IsTest` context_
+In `@IsTest` context, call [`DatabaseLayer.useMocks()`](./The-DatabaseLayer-Class#useMocks) or [`DatabaseLayer.useMockDml()`](./The-DatabaseLayer-Class#useMockDml). Now, any [Dml](./The-Dml-Class) operations will be processed by the [MockDml](./The-MockDml-Class) instead. 
 
 By default, `MockDml` will simulate a successful DML operation. You can optionally inject errors using the [`MockDml.shouldFail`](./The-MockDml-Class#shouldFail) or [`MockDml.shouldFailIf`](./The-MockDml-Class#shouldFailIf) methods. 
 
