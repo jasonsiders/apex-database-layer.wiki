@@ -20,5 +20,31 @@ System.debug(query);
 
 As shown above, printing the query will output the actual query to be executed. 
 
+---
+
 ## Executing Queries
-⚠️ TODO!
+Call the appropriate method directly from your `Soql` object to execute a SOQL query, instead of the corresponding `Database` class methods or inline SOQL queries:
+
+```java
+// Don't use these standard query methods:
+List<Account> accounts = [SELECT Id, Name FROM Account];
+List<Account> accounts = Database.query('SELECT Id, Name FROM Account');
+// Use this instead!
+List<Account> accounts = (List<Account>) DatabaseLayer.Soql.newQuery(Account.SObjectType)
+  ?.addSelect(Account.Name)
+  ?.toSoql()
+  ?.query();
+```
+
+The `Soql` class supports all [Database class](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm) query methods. View all `Soql` methods [here](./The-Soql-Class#Methods).
+
+---
+
+## Why?
+
+We recommend using `DatabaseLayer.Soql` instead of `Database` methods or inline SOQL queries across your entire codebase. This practice has the following benefits:
+- Easily [mock SOQL queries)(./Mocking-SOQL-Queries) in tests with just a couple of lines of code.
+- `DatabaseLayer.Soql` couples the type-safety and referential integrity of inline SOQL queries and the flexibility of "dynamic" string-based queries using `Database.query`. 
+- `DatabaseLayer.Soql` objects are easily extendable. You can one query as a "template" for other similar queries. 
+
+Check out [Why Mock Database Operations](./Why-Mock-Database-Operations%3F) for more information on this topic.
