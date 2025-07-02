@@ -36,6 +36,8 @@ Finally, list your apex class from the previous step in the `DML: Pre & Post Pro
 
 ## What Does it Do?
 Once set up, the framework will do the following:
+
 - Call your class's [`processPreDml`](./The-Dml.PreAndPostProcessor-Interface#processPreDml) method immediately _before_ processing a DML operation
 - Call your class's [`processPostDml`](./The-Dml.PreAndPostProcessor-Interface#processPostDml) method immediately _after_ processing a DML operation
-- ⚠️ Note: If the DML operation results in an thrown exception (ie., if a failure occurs and `allOrNone=true`), then the `processPostDml` method will _**not**_ be called.
+
+⚠️ Note: If the DML operation results in an thrown exception (ie., if a failure occurs and `allOrNone=true`), then the `processPostDml` method will _**not**_ be called.
