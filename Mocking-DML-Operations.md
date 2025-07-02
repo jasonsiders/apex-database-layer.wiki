@@ -90,7 +90,9 @@ DatabaseLayer.Dml.doInsert(account, true);
 // ! System.DmlException
 ```
 
-## Simulating Savepoints & Rollbacks
+## Special Cases:
+
+### Simulating Savepoints & Rollbacks
 
 The framework also allows developers to simulate `System.Savepoint` objects and their associated operations. Using the [MockDml.SavepointHistory](./The-MockDml.SavepointHistory-Class) and [MockDml.Savepoint](./The-MockDml.Savepoint-Class) objects, developers can inspect how savepoints were used over the course of an apex test.
 
