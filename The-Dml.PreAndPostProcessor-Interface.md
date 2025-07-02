@@ -24,16 +24,19 @@ public class MyPlugin implements Dml.PreAndPostProcessor {
 
 ## Methods
 
+### `processPreDml`
+
+Defines logic to be run immediately before a DML operation. The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](#the-dmlrequest-class) class for the full list of parameters.
+
 - `void processPreDml(Dml.Request request)`
-- `void processPostDml(Dml.Request request, List<Object> databaseResults)`
 
-The `processPreDml` method is called just _before_ processing DML; `processPostDml` is called just _after_ processing DML.
+### `processPostDml`
 
-Both methods include a `Dml.Request` parameter, which includes information about the DML operation, including the records being processed, the type of DML operation, any special behavior - like `allOrNone`, whether the request will be processed via mocks, and more. See the [`Dml.Request`](#the-dmlrequest-class) class for the full list of parameters.
+Defines logic to be run immediately before a DML operation. The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](#the-dmlrequest-class) class for the full list of parameters.
 
-The `processPostDml` also includes a `List<Object>`, which represents the Database results (ie., `Database.SaveResult`, `Database.DeleteResult`, `Database.UpsertResult`, etc) produced by the DML operation. Since these objects do not share a common interface, the return type must be a generic `List<Object>`. 
+Also includes a `List<Object>`, which represents the Database results (ie., `Database.SaveResult`, `Database.DeleteResult`, `Database.UpsertResult`, etc) produced by the DML operation. Since these objects do not share a common interface, the return type must be a generic `List<Object>`. 
 
-Cast the results to the appropriate type based on the `operation` being processed:
+Depending on your use case, you may need to explicitly cast the results to the appropriate type based on the `operation` being processed:
 
 <table>
   <tr>
@@ -61,3 +64,5 @@ Cast the results to the appropriate type based on the `operation` being processe
     <td><code>Database.UpsertResult</code></td>
   </tr>
 </table>
+
+- `void processPostDml(Dml.Request request, List<Object> databaseResults)`
