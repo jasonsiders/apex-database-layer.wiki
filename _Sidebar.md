@@ -6,7 +6,7 @@
 - ⚠️ [Migration Guides](todo!)
 
 ## Core Concepts
-- ⚠️ [Database Mocking Basics](todo!)
+- ⚠️ [Generating Test Records](./Generating-Test-Records)
 - **Dml**
   - [Performing DML Operations](./Performing-DML-Operations)
   - [Mocking DML Operations](./Mocking-DML-Operations)
