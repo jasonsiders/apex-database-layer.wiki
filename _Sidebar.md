@@ -2,7 +2,6 @@
 
 ## Getting Started
 - ⚠️ [Overview](./Home)
-- ⚠️ [Features](./Home#Features)
 - ⚠️ [Migration Guides](todo!)
 
 ## Core Concepts
