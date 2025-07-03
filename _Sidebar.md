@@ -6,7 +6,7 @@
 
 ## Core Concepts
 - ⚠️ [Why Mock Database Operations?](./Why-Mock-Database-Operations)
-- ⚠️ [Generating Test Records](./Generating-Test-Records)
+- [Generating Test Records](./Generating-Test-Records)
 - **Dml**
   - [Performing DML Operations](./Performing-DML-Operations)
   - [Mocking DML Operations](./Mocking-DML-Operations)
