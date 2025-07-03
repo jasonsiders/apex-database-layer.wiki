@@ -2,7 +2,7 @@ Registers a bind variable to be used in the query. Ex, `SELECT Id FROM Account W
 
 Use this method in conjunction with the `addWhere` and `bind` SOQL methods.
 
-```java
+```apex
 Soql.Binder profileName = new Soql.Binder('profileName', 'System Administrator');
 Soql.Binder userId = new Soql.Binder('userId', UserInfo.getUserId());
 Soql query = DatabaseLayer.Soql.newQuery(User.SObjectType)
@@ -13,7 +13,7 @@ Soql query = DatabaseLayer.Soql.newQuery(User.SObjectType)
 
 💡 Tip: When a child query (`Soql.InnerQuery` or `Soql.Subquery`) with binds is added to a parent `Soql` query, the parent query inherits its bind keys/values.
 
-```java
+```apex
 Soql.Binder owner = new Soql.Binder('ownerId', UserInfo.getUserId());
 Soql.Subquery subquery = new Soql.Subquery(Opportunity.AccountId)
   ?.addWhere(Opportunity.OwnerId, Soql.EQUALS, owner)

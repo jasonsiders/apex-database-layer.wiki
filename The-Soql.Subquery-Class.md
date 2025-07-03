@@ -8,7 +8,7 @@ The object uses the [Soql.Builder](./The-Soql.Builder-Class) class to allow for 
 SELECT Id, (SELECT Id FROM Contacts) FROM Account
 ```
 
-```java
+```apex
 Soql.Subquery sub = new Soql.Subquery(Contact.AccountId);
 Soql soql = Database.Soql.newQuery(Account.SObjectType).addSelect(sub)?.toSoql();
 ```

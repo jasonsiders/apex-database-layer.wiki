@@ -4,7 +4,7 @@ Performing DML using `apex-database-layer` is simple!
 
 To leverage the framework, simply use the `DatabaseLayer.Dml` equivalent of any `Database` DML method. In most cases, this means prefixing each method with "do" - since `insert`, `update`, etc. are reserved keywords in apex:
 
-```java
+```apex
 // Don't use these standard Database methods or DML keywords:
 insert account;
 Database.insert(account);

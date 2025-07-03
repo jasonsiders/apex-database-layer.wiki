@@ -15,7 +15,7 @@ Follow this process to mock queries in an `@IsTest` context:
 
 Example:
 
-```java
+```apex
 DatabaseLayer.useMocks();
 // Use the `MockRecord` class to generate a mock account to be returned by the query:
 Account account = (Account) new MockRecord(Account.SObjectType)?.withId()?.toSObject();
@@ -47,7 +47,7 @@ Both approaches have their own set of benefits and drawbacks:
 
 We generally recommend the first approach, as it allows Soql queries to be properly encapsulated, while the `MockSoql.ConditionalLogic` interface offers the flexibility needed to handle even the most complex of test scenarios. 
 
-```java
+```apex
 DatabaseLayer.useMocks();
 Account account = (Account) new MockRecord(Account.SObjectType)?.withId()?.toSObject();
 List<Account> accounts = new List<Account>{ account };
@@ -68,7 +68,7 @@ When 0 arguments are passed to the method, the class returns a [MockSoql.StaticR
 
 Alternatively, you can pass a [`MockSoql.ConditionalLogic`](./The-MockSoql.ConditionalLogic-Interface) object to either of the `setMock` / `setGlobalMock` methods. This interface can be used to define dynamic query results to be returned when queries run. Think of this interface as the SOQL equivalent to the [`System.HttpCalloutMock` interface](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_interface_httpcalloutmock.htm) that Apex includes for HTTP Callouts. 
 
-```java
+```apex
 DatabaseLayer.useMocks();
 Account account = (Account) new MockRecord(Account.SObjectType)?.withId()?.toSObject();
 List<Account> accounts = new List<Account>{ account };
@@ -96,7 +96,7 @@ For this reason, the `Soql` class returns its own [Soql.AggregateResult](./The-S
 
 In tests, you can construct [MockSoql.AggregateResult](./The-MockSoql.AggregateResult-Class) objects and inject them in to your queries:
 
-```java
+```apex
 DatabaseLayer.useMocks();
 MockSoql.AggregateResult agg = new MockSoql.AggregateResult()?.addParameter('numRecords', 100);
 List<Soql.AggregateResult> mocks = new List<MockSoql.AggregateResult>{ agg });
@@ -111,7 +111,7 @@ The `Database.QueryLocator` object cannot be mocked in a traditional sense, sinc
 
 For this reason, `Soql`'s [getQueryLocator()](./The-Soql-Class#getQueryLocator) method returns a `Soql.QueryLocator` object, which wraps th standard `Database.QueryLocator` object and provides access to all its methods. For the most part, developers can interact with this object the same way they would with an ordinary `Database.QueryLocator`:
 
-```java
+```apex
 Soql soql = DatabaseLayer.Soql.newQuery(Account.SObjectType)?.toSoql();
 Soql.QueryLocator locator = query?.getQueryLocator();
 String query = locator?.getQuery();
@@ -120,7 +120,7 @@ System.Iterator<SObject> iterator = locator?.iterator();
 
 There is one limitation to this approach: Certain frameworks (like `Database.Batchable`) that rely on the underlying `Database.QueryLocator` object cannot be mocked:
 
-```java
+```apex
 public class MyBatch implements Database.Batchable<SObject> {
   public Database.QueryLocator start(Database.BatchableContext ctx) {
     Soql.QueryLocator locator = DatabaseLayer.Soql.newQuery(Account.SObjectType)
@@ -135,7 +135,7 @@ public class MyBatch implements Database.Batchable<SObject> {
 
 The Soql class's `getQueryLocator` method returns a `Soql.QueryLocator`. In a mock context, the underlying `Database.QueryLocator` will be always be `null`. This means that the `start` method will return a null object, causing the batch to fail:
 
-```java
+```apex
 @IsTest
 static void cannotMockBatchableQueryLocator() {
   DatabaseLayer.useMocks();

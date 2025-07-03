@@ -4,7 +4,7 @@ This object is available as a public static property, `MockDml.MockDatabase`. A 
 
 Example:
 
-```java
+```apex
 DatabaseLayer.useMockDml();
 Account acc = new Account();
 
@@ -94,6 +94,6 @@ Assert.isTrue(MockDml.INSERTED?.wasProcessed(acc), 'Account was not inserted');
 This method returns a copy of the current `MockDatabase`, using JSON-serialization. Changes to this snapshot object will not mutate the database object that generated it, and vice-versa.
 
 Example:
-```java
+```apex
 MockDml.Database databaseSnapshot = MockDml.MockDatabase.snapshot();
 ```

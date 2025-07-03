@@ -4,7 +4,7 @@ This is necessary since `System.InvalidParameterValueException` objects can only
 
 Both `Soql` and `MockSoql` classes will throw this custom exception type instead of the standard Exception type:
 
-```java
+```apex
 try {
   Soql.Cursor cursor = DatabaseLayer.Soql.newQuery(Account.SObjectType)?.getCursor();
   cursor?.fetch(0, -1);

@@ -6,7 +6,7 @@ Unlike `Soql`, `MockSoql` objects do not query the Salesforce database. Their qu
 
 Here is an example apex test that uses `MockSoql`:
 
-```java
+```apex
 @IsTest
 static void someTest() {
   DatabaseLayer.useMocks();
@@ -42,7 +42,7 @@ Use this method in conjunction with the [MockSoql.StaticResults](./The-MockSoql.
 - `static MockSoql.Simulator setGlobalMock(MockSoql.Simulator simulator)`
 - `static MockSoql.StaticResults setGlobalMock()`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 MockSoql.setGlobalMock()?.withResults(someRecords);
 ```
@@ -56,7 +56,7 @@ Use this method in conjunction with the [MockSoql.StaticResults](./The-MockSoql.
 - `MockSoql.Simulator setMock(MockSoql.Simulator simulator)`
 - `MockSoql.StaticResults setMock()`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 MockSoql mockQuery = (MockSoql) DatabaseLayer.Soql.newQuery(Account.SObjectType);
 mockQuery?.setMock()?.withResults(someRecords);

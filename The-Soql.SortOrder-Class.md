@@ -2,7 +2,7 @@ Represents a SOQL `ORDER BY` clause.
 
 Use this object in conjunction with the [orderBy](./The-Soql.Builder-Class#orderBy) builder method:
 
-```java
+```apex
 Soql.SortOrder firstCreated = new Soql.SortOrder(
   Account.CreatedDate,
   Soql.SortDirection.ASCENDING

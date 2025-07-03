@@ -1,6 +1,6 @@
 Enumerates the different [Aggregate Functions](https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql_select_agg_functions.htm) that can be used in SOQL queries. Use this enum when constructing [Soql.Aggregation](./The-Soql.Aggregation-Class) objects.
 
-```java
+```apex
 Soql.Aggregation count = new Soql.Aggregation(Soql.Function.COUNT, User.Id);
 Soql query = DatabaseLayer.Soql.newQuery(User.SObjectType)
   ?.addSelect(count)

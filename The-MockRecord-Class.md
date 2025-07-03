@@ -6,7 +6,7 @@ This supports several functions that are otherwise impossible without manipulati
 - Simulate parent and child relationships retrieved through SOQL
 - Set read-only fields, including formula fields, and audit fields like `CreatedDate`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 // Generate some mock data:
 Account mockAccount = (Account) new MockRecord(Account.SObjectType)

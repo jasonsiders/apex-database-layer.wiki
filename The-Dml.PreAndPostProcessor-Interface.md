@@ -4,7 +4,7 @@ Read more about how this plugin works [**here**](./Plugin:-Dml.PreAndPostProcess
 
 Example:
 
-```java
+```apex
 public class MyPlugin implements Dml.PreAndPostProcessor {
   // This sample PreAndPostProcessor logs DML operations, using Nebula Logger:
   public void processPreDml(Dml.Request request) {
@@ -26,13 +26,13 @@ public class MyPlugin implements Dml.PreAndPostProcessor {
 
 ### `processPreDml`
 
-Defines logic to be run immediately before a DML operation. The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](#the-dmlrequest-class) class for the full list of parameters.
+Defines logic to be run immediately before a DML operation. The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](./The-Dml.Request-Class) class for the full list of parameters.
 
 - `void processPreDml(Dml.Request request)`
 
 ### `processPostDml`
 
-Defines logic to be run immediately before a DML operation. The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](#the-dmlrequest-class) class for the full list of parameters.
+Defines logic to be run immediately before a DML operation. The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](./The-Dml.Request-Class) class for the full list of parameters.
 
 Also includes a `List<Object>`, which represents the Database results (ie., `Database.SaveResult`, `Database.DeleteResult`, `Database.UpsertResult`, etc) produced by the DML operation. Since these objects do not share a common interface, the return type must be a generic `List<Object>`. 
 

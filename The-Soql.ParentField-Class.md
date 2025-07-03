@@ -6,7 +6,7 @@ This class implements [Soql.Selectable](./The-Soql.Selectable-Interface), and th
 SELECT Id, Account.Owner.Name FROM Opportunity
 ```
 
-```java
+```apex
 Soql.ParentField field = new Soql.ParentField(
   Opportunity.AccountId, 
   Account.OwnerId, 

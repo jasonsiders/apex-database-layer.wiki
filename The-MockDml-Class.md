@@ -8,7 +8,7 @@ Since DML operations do not interact with the Salesforce database, changes proce
 
 Here is an example apex test that uses `MockDml`:
 
-```java
+```apex
 @IsTest 
 static void someTest() {
   DatabaseLayer.useMocks();
@@ -104,7 +104,7 @@ This static method the [MockDml.Database](./The-MockDml.Database-Class) to its o
 
 - `static void eraseAllHistories()`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 DatabaseLayer.doInsert(new Account());
 // Reset the mock database:
@@ -118,7 +118,7 @@ This static method causes all subsuquent DML operations to fail.
 
 - `static void shouldFail()`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 MockDml.shouldFail();
 DatabaseLayer.doInsert(new Account());
@@ -131,7 +131,7 @@ This static method injects a [MockDml.ConditionalFailure](./The-MockDml.Conditio
 
 - `static void shouldFailIf(MockDml.Simulator simulator)`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 // Let's say this object fails whenever an Account is updated:
 MockDml.ConditionalFailure logic = new SomeConditionalLogic();
@@ -153,7 +153,7 @@ This static method clears the current list of [MockDml.ConditionalLogic](./The-M
 
 - `static void shouldSucceed()`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 MockDml.shouldFail();
 // This should fail:

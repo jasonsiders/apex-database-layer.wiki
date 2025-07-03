@@ -2,7 +2,7 @@ The `MockSoql.Simulator` interface defines custom logic for returning query resu
 
 Example: This query returns a `List<Task>`, as long as the query is `FROM Task`:
 
-```java
+```apex
 private class CustomQueryLogic implements MockSoql.Simulator {
   public List<Object> simulateQuery(Soql queryToMock) {
     String fromSObjectName = queryToMock?.entity;

@@ -6,13 +6,13 @@ It encapsulates standard DML keywords and Database methods, providing a simplifi
 
 `Dml` objects cannot be directly constructed via the `new` keyword. Instead, access the class and its methods via the `DatabaseLayer.Dml` static property:
 
-```java
+```apex
 DatabaseLayer.Dml.doInsert(record);
 ```
 
 The `DatabaseLayer` class is responsible for instantiating database objects of the correct type at runtime. In `@IsTest` context, developers can call `DatabaseLayer.useMocks()`, and an instance of the `MockDml` class will be returned instead:
 
-```java
+```apex
 DatabaseLayer.useMocks();
 Assert.isInstanceOfType(DatabaseLayer.Dml, MockDml.class, 'Not a mock');
 ```
@@ -23,7 +23,7 @@ The `Dml` class contains methods which mirror the functionality of DML methods i
 
 Since DML keywords (like `insert`, `update`, and `delete`) are reserved, the `Dml` class's methods are prefixed with the "do" predicate. For example, `doInsert`, `doUpdate`, and `doDelete`.
 
-```java
+```apex
 DatabaseLayer.Dml.doUpdate(account, false, System.AccessLevel.USER_MODE);
 ```
 

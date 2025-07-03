@@ -2,7 +2,7 @@ A constructable version of the [`Soql.AggregateResult`](./The-Soql.AggregateResu
 
 You can use this object along in conjunction with existing mocking methods to inject these results in queries. For example:
 
-```java
+```apex
 DatabaseLayer.useMocks();
 MockSoql.AggregateResult agg = new MockSoql.AggregateResult()?.addParameter('numRecords', 100);
 MockSoql?.setGlobalMock()?.withResults(new List<MockSoql.AggregateResult>{ agg });

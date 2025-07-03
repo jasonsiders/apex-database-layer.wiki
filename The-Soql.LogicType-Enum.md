@@ -2,7 +2,7 @@ Defines the enclosing logic for the [Soql.ConditionalLogic](./The-Soql.Condition
 
 Use in the [setOuterWhereLogic](./The-Soql.Builder-Class#setOuterWhereLogic) or [setOuterHavingLogic](./The-Soql.Builder-Class#setOuterHavingLogic) builder methods:
 
-```java
+```apex
 Soql soql = DatabaseLayer.Soql.newQuery(User.SObjectType)
   ?.addWhere(User.IsActive, Soql.EQUALS, true)
   ?.addWhere(
@@ -16,7 +16,7 @@ Soql soql = DatabaseLayer.Soql.newQuery(User.SObjectType)
 
 When `setOuterWhereLogic(Soql.LogicType.ANY_CONDITIONS)` is used, any new criterion added to the query via the [addWhere](./The-Soql.Builder-Class#addWhere) method will be added with an `OR` keyword:
 
-```java
+```apex
 // SELECT Id FROM Opportunity WHERE StageName = 'Closed Won' OR Amount > 1000000
 Soql.Condition isClosedWon = new Soql.Condition(
   Opportunity.StageName,

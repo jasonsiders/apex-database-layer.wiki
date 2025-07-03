@@ -1,6 +1,6 @@
 Represents a single `WHERE` clause element. For example, `WHERE StageName = 'Closed Won'`.
 
-```java
+```apex
 Soql.Condition condition = new Soql.Condition(
   Opportunity.StageName,
   Soql.Operator.EQUALS,
@@ -10,7 +10,7 @@ Soql.Condition condition = new Soql.Condition(
 
 Add `Soql.Condition` objects to an existing where via the `addWhere` method. When multiple conditions are present, the query will use `AND` logic to specify that all conditions must be true by default:
 
-```java
+```apex
 // SELECT Id FROM Opportunity WHERE StageName = 'Closed Won' AND Amount > 1000000
 Soql.Condition isClosedWon = new Soql.Condition(
   Opportunity.StageName,

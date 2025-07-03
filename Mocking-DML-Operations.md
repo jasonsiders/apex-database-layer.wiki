@@ -20,7 +20,7 @@ By default, `MockDml` operations will simulate a successful DML operation. Succe
 
 Example:
 
-```java
+```apex
 DatabaseLayer.useMocks();
 Account account = new Account();
 // By default, DML operations using mocks will succeed:
@@ -34,7 +34,7 @@ Assert.areEqual(true, MockDml.INSERTED.wasProcessed(account), 'Was not processed
 
 If you want all DML operations to fail, use the [shouldFail](./The-MockDml-Class#shouldFail) method.
 
-```java
+```apex
 DatabaseLayer.useMocks();
 MockDml.shouldFail();
 // Now all DML operations will fail:
@@ -46,7 +46,7 @@ DatabaseLayer.Dml.doInsert(account);
 If you want more advanced logic, or if you want to return a custom error, use the [shouldFailIf](./The-MockDml-Class#shouldFailIf) method. This method accepts a [MockDml.ConditionalFailure](./The-MockDml.ConditionalFailure-Interface) object, which returns an Exception to be thrown if certain conditions are met.
 
 In this example, the insert succeeds, but the subsequent update fails: 
-```java
+```apex
 DatabaseLayer.useMocks();
 // See this class's logic below for more details:
 MockDml.ConditionalFailure logic = new FailOnUpdate();
@@ -59,7 +59,7 @@ DatabaseLayer.Dml.doUpdate(account);
 // ! System.DmlException
 ```
 
-```java
+```apex
 public class FailOnUpdate implements MockDml.ConditionalFailure {
   public Exception checkFailure(MockDml.Operation operation, SObject record) {
     if (operation == MockDml.DO_UPDATE) {
@@ -75,7 +75,7 @@ public class FailOnUpdate implements MockDml.ConditionalFailure {
 
 All mocked failures respect the mode of failure, as defined by the DML method's `allOrNone` flag:
 
-```java
+```apex
 DatabaseLayer.useMocks();
 // All DML operations will fail, according to its AllOrNone value
 MockDml.shouldFail();
@@ -94,7 +94,7 @@ DatabaseLayer.Dml.doInsert(account, true);
 
 The framework also allows developers to simulate `System.Savepoint` objects and their associated operations. Using the [MockDml.SavepointHistory](./The-MockDml.SavepointHistory-Class) and [MockDml.Savepoint](./The-MockDml.Savepoint-Class) objects, developers can inspect how savepoints were used over the course of an apex test.
 
-```java
+```apex
 DatabaseLayer.useMocks();
 Account account = new Account();
 

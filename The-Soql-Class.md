@@ -10,7 +10,7 @@ Use this class in place of inline SOQL to pave the way for faster, more scalable
 
 The object uses the [Soql.Builder](./The-Soql.Builder-Class) class to allow for flexible query construction. Once your query is built, call [`toSoql()`](./The-Soql.Builder-Class#toSoql) to build the query as a `Soql` object:
 
-```java
+```apex
 Soql query = DatabaseLayer.Soql
   ?.newQuery(Account.SObjectType)
   ?.addSelect(Account.Name)
@@ -20,7 +20,7 @@ Soql query = DatabaseLayer.Soql
 
 In `@IsTest` context, the `DatabaseLayer.useMocks()` method ensures that an instance of the `MockSoql` class will be returned for each subsuquent `newQuery` call:
 
-```java
+```apex
 DatabaseLayer.useMocks();
 MockSoql query = (MockSoql) DatabaseLayer.Soql.newQuery(Account.SObjectType);
 Assert.isInstanceOfType(query, MockSoql.class, 'Not a mock');
@@ -30,7 +30,7 @@ Assert.isInstanceOfType(query, MockSoql.class, 'Not a mock');
 
 Use `Soql.Builder` class's various builder methods to construct a SOQL query. Each of these methods returns a `Soql.Builder` instance, which can be used to support fluent query constrution:
 
-```java
+```apex
 Soql accountQuery = DatabaseLayer.Soql.newQuery(Account.SObjectType)
   ?.addSelect(Account.Name)
   ?.addWhere(Account.Type, Soql.NOT_EQUALS, 'Internal')

@@ -19,7 +19,7 @@ If `null` is returned, the operation will succeed. If an Exception is returned, 
 
 Example:
 
-```java
+```apex
 public class ExampleFailure implements MockDml.ConditionalFailure {
   public Exception checkFailure(MockDml.Operation operation, SObject record) {
     // Fail any operations that manipulate Account records

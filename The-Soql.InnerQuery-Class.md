@@ -12,7 +12,7 @@ WHERE Id IN (
 )
 ```
 
-```java
+```apex
 Soql.InnerQuery innerQuery = new Soql.InnerQuery(Opportunity.SObjectType)
   ?.addSelect(Opportunity.AccountId)
   ?.addWhere(Opportunity.IsWon, Soql.EQUALS, true)

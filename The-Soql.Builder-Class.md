@@ -110,7 +110,7 @@ Assigns an identifier to the query. Callers can use this identifier to distingui
 
 - `Soql setQueryIdentifier(String identifier)`
 
-```java
+```apex
 // In MyClass.cls:
 Soql myQuery = DatabaseLayer.Soql
   ?.newQuery(Account.SObjectType)

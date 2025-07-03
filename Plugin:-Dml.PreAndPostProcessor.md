@@ -8,7 +8,7 @@ First, create an apex class that will be used to define your logic. Requirements
 - Class must have a `public` 0-arg constructor (either explicit or implicit). 
 - Class must implement the [`Dml.PreAndPostProcessor`](./The-Dml.PreAndPostProcessor-Interface) interface.
 
-```java
+```apex
 public class SomeApexClass implements Dml.PreAndPostProcessor {
   // This sample PreAndPostProcessor logs DML operations, using Nebula Logger:
   public void processPreDml(Dml.Request request) {

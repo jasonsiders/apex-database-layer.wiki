@@ -2,7 +2,7 @@ Object used to represent the operator token in SOQL `WHERE` and `HAVING` clauses
 
 All possible values are enumerates as `public static final` properties on the [Soql](./The-Soql-Class) class. This enables developers to interact with this class as if it were an enum of sorts:
 
-```java
+```apex
 Soql query = DatabaseLayer.Soql.newQuery(User.SObjectType)
   ?.addWhere(field, Soql.EQUALS, 'System Administrator')
   ?.toSoql();

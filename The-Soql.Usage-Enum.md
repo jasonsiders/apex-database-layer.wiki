@@ -6,7 +6,7 @@ Use this in conjunction with the [setUsage](./The-Soql.Builder-Class#setUsage) b
 SELECT Id FROM Account FOR UPDATE
 ```
 
-```java
+```apex
 Soql query = DatabaseLayer.Soql.newQuery(Account.SObjectType)
   ?.setUsage(Soql.Usage.FOR_UPDATE)
   ?.toSoql();

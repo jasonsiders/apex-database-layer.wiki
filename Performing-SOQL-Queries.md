@@ -7,7 +7,7 @@ Create a new `Soql` object by calling [`DatabaseLayer.Soql.newQuery`](./The-Data
 
 Once your query is ready to "build", use the [`toSoql()`](./The-Soql-Class#toSoql) method to cast the query back to a concrete `Soql` instance:
 
-```java
+```apex
 Soql query = DatabaseLayer.Soql.newQuery(Account.SObjectType)
   ?.addSelect(Account.CreatedDate, Account.Name, Account.OwnerId)
   ?.addWhere(Account.OwnerId, Soql.EQUALS, UserInfo.getUserId())
@@ -25,7 +25,7 @@ As shown above, printing the query will output the actual query to be executed.
 ## Executing Queries
 Call the appropriate method directly from your `Soql` object to execute a SOQL query, instead of the corresponding `Database` class methods or inline SOQL queries:
 
-```java
+```apex
 // Don't use these standard query methods:
 List<Account> accounts = [SELECT Id, Name FROM Account];
 List<Account> accounts = Database.query('SELECT Id, Name FROM Account');

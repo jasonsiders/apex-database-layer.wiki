@@ -2,7 +2,7 @@ Decorates `Database.Cursor` objects that are returned by `Database.getCursor`. T
 
 Use this object in conjunction with the [getCursor](./The-Soql-Class#getCursor) SOQL method:
 
-```java
+```apex
 Soql soql = DatabaseLayer.Soql.newQuery(Account.SObjectType);
 Soql.Cursor cursor = soql?.getCursor();
 List<SObject> records = cursor?.fetch(0, 10);

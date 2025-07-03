@@ -4,7 +4,7 @@ Enumerates all of the supported DML operations. The framework uses this in the [
 
 Example:
 
-```java
+```apex
 public class SomeLogic implements MockDml.ConditionalFailure {
   public Exception checkFailure(Dml.Operation operation, SObject record) {
     // Fail on update:

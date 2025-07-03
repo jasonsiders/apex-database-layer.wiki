@@ -2,7 +2,7 @@ Decorates `Database.QueryLocator` objects that are returned by `Database.getQuer
 
 Use this object in conjunction with the [getQueryLocator](./The-Soql-Class#getQueryLocator) method:
 
-```java
+```apex
 Soql soql = DatabaseLayer.Soql?.newQuery(Account.SObjectType);
 Soql.QueryLocator locator = soql?.getQueryLocator();
 ```

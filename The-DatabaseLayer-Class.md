@@ -6,7 +6,7 @@ Acting as a pseudo-namespace, the class organizes all database-related logic und
 
 Developers can easily switch between real and mock implementations of database logic with a single line of code: `DatabaseLayer.useMocks()`. The framework internally tracks whether real or mock logic should be used and automatically provisions the appropriate instance, allowing for a seamless testing experience.
 
-```java
+```apex
 // Perform real database operations!
 List<Account> accounts = (List<Account>) DatabaseLayer.Soql.newQuery(Account.SObjectType)
   ?.addSelect(Account.OwnerId)
@@ -19,7 +19,7 @@ firstAccount.OwnerId = UserInfo.getUserId();
 DatabaseLayer.Dml.doUpdate(firstAccount);
 ```
 
-```java
+```apex
 // Perform mock database operations
 DatabaseLayer.useMocks();
 Account mockAccount = (Account) new MockRecord(Account.SObjectType)?.withId()?.toSObject();

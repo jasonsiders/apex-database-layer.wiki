@@ -15,7 +15,7 @@ Injects an error to be thrown each time the query runs. Callers can provide a sp
 - `MockSoql.StaticResults withError(System.Exception error)`
 - `MockSoql.StaticResults withError()`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 // Queries will always throw a System.QueryException:
 MockSoql.setGlobalMock()?.withError();
@@ -30,7 +30,7 @@ Injects a static list of results. This list will be returned each time the query
 
 - `MockSoql.StaticResults withResults(List<Object> results)`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 Account mockAccount = (Account) new MockRecord(Account.SObjectType)?.withId()?.toSObject();
 // Queries will always return the provided List<Object>

@@ -6,7 +6,7 @@ Each `Soql.Aggregation` is comprised of the following properties:
 - (usually) a field (ex., `Id`)
 - (optionally) An alias (ex, `numRecords`)
 
-```java
+```apex
 // "COUNT()"
 Soql.Aggregation agg1 = new Soql.Aggregation(Soql.Function.COUNT);
 // "CALENDAR_YEAR(CreatedDate)

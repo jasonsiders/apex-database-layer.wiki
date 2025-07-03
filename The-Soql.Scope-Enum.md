@@ -2,7 +2,7 @@ Enumerates possible values to be used with the optional [_USING SCOPE_](https://
 
 Use this in conjunction with the [usingScope](./The-Soql.Builder-Class#usingScope) builder method:
 
-```java
+```apex
 Soql query = DatabaseLayer.Soql.newQuery(User.SObjectType)
   ?.usingScope(Soql.Scope.EVERYTHING)
   ?.toSoql();

@@ -12,7 +12,7 @@ Clears the current History object.
 
 - `MockDml.History eraseHistory()`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 DatabaseLayer.Dml.doInsert(account);
 MockDml.INSERTED.eraseHistory();
@@ -27,7 +27,7 @@ Returns a specific record that was processed by the current DML operation. Retur
 - `get(Id recordId)`
 - `get(SObject record)`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 DatabaseLayer.Dml.doInsert(account);
 Account insertedAcc = (Account) MockDml.INSERTED.get(account);
@@ -39,7 +39,7 @@ Retrieves a map of records that were processed by the current DML operation, gro
 
 - `Map<SObjectType, List<SObject>> getAll()`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 DatabaseLayer.Dml.doInsert(account);
 Assert.isFalse(MockDml.INSERTED.getAll()?.isEmpty(), 'Did not insert any records');
@@ -51,7 +51,7 @@ Retrieves a list of all records of the provided `SObjectType` that were processe
 
 - `List<SObject> getRecords(SObjectType objectType)`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 DatabaseLayer.Dml.doInsert(account);
 Assert.isFalse(MockDml.INSERTED.getRecords(Account.SObjectType)?.isEmpty(), 'Did not insert accounts');
@@ -65,7 +65,7 @@ Determines if a specific record was processed by the current DML operation.
 - `wasProcessed(Id recordId)`
 - `wasProcessed(SObject record)`
 
-```java
+```apex
 DatabaseLayer.useMocks();
 DatabaseLayer.Dml.doInsert(account);
 Assert.isTrue(MockDml.INSERTED.wasProcessed(account), 'Did not insert account');

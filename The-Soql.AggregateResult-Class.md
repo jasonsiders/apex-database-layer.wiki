@@ -1,6 +1,6 @@
 This class decorates a `Schema.AggregateResult`, which cannot be mocked otherwise. Objects of this type are returned by the `Soql` class's [`aggregateQuery`](./The-Soql-Class#aggregateQuery) method, and can be mocked via the [`MockSoql.AggregateResult`](./The-MockSoql.AggregateResult-Class) class.
 
-```java
+```apex
 Soql.Aggregation count = new Soql.Aggregation(Soql.Function.COUNT, User.Id);
 List<Soql.AggregateResult> results = DatabaseLayer.Soql.newQuery(User.SObjectType)
   ?.addSelect(count)

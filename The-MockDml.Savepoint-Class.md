@@ -1,10 +1,10 @@
 This class decorates a `System.Savepoint` object, and keeps track of its usage throughout a transaction. Refer to this object's properties when you need to assert if a savepoint was rolled back or released.
 
-You can access `MockDml.Savepoint`s via the `MockDml.SavepointHistory` class, which is acccessible via the `MockDml.SAVEPOINTS` static property. Read more about the `MockDml.SavepointHistory` class [here](#the-mockdmlsavepointhistory-class).
+You can access `MockDml.Savepoint`s via the `MockDml.SavepointHistory` class, which is acccessible via the `MockDml.SAVEPOINTS` static property. Read more about the `MockDml.SavepointHistory` class [here](./The-MockDml.SavepointHistory-Class).
 
 Example:
 
-```java
+```apex
 DatabaseLayer.useMocks();
 System.Savepoint savepoint = DatabaseLayer.Dml.setSavepoint();
 
