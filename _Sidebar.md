@@ -1,10 +1,9 @@
 # `apex-database-layer`
 
-## Getting Started
-- ⚠️ [Overview](./Home)
-- ⚠️ [Migration Guides](todo!)
+## Home
+- [Overview](./Home)
 
-## Core Concepts
+## Articles
 - ⚠️ [Why Mock Database Operations?](./Why-Mock-Database-Operations)
 - [Generating Test Records](./Generating-Test-Records)
 - **Dml**
