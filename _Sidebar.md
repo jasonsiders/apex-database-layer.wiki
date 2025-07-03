@@ -3,7 +3,7 @@
 ## Home
 - [Overview](./Home)
 
-## Articles
+## Core Concepts
 - [Generating Test Records](./Generating-Test-Records)
 - **Dml**
   - [Performing DML Operations](./Performing-DML-Operations)
