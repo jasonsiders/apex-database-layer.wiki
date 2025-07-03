@@ -46,5 +46,3 @@ We recommend using `DatabaseLayer.Soql` instead of `Database` methods or inline 
 - Easily [mock SOQL queries](./Mocking-SOQL-Queries) in tests with just a couple of lines of code.
 - `DatabaseLayer.Soql` couples the type-safety and referential integrity of inline SOQL queries and the flexibility of "dynamic" string-based queries using `Database.query`. 
 - `DatabaseLayer.Soql` objects are easily extendable. You can one query as a "template" for other similar queries. 
-
-Check out [Why Mock Database Operations](./Why-Mock-Database-Operations%3F) for more information on this topic.

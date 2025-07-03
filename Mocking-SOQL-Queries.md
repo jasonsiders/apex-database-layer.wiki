@@ -1,4 +1,4 @@
-Using `DatabaseLayer.Soql`, you can easily engage mocks to test your code without directly interacting with the Salesforce database. You can read more about this technique, and why it's so valuable [here](./Why-Mock-Database-Operations).
+Using `DatabaseLayer.Soql`, you can easily engage mocks to test your code without directly interacting with the Salesforce database.
 
 Read on below, and check out these resources for more information:
 

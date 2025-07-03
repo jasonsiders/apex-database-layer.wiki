@@ -4,7 +4,6 @@
 - [Overview](./Home)
 
 ## Articles
-- ⚠️ [Why Mock Database Operations?](./Why-Mock-Database-Operations)
 - [Generating Test Records](./Generating-Test-Records)
 - **Dml**
   - [Performing DML Operations](./Performing-DML-Operations)

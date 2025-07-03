@@ -1,5 +1,3 @@
-If you've made it this far, you already understand the benefits of mocking database operations in Apex unit tests. If not, check out this article first: [Why Mock Database Operations?](./Why-Mock-Database-Operations%3F).
-
 In a typical Apex codebase that does _not_ mock database operations, test classes consume a significant amount of resources simply by _setting up records_ into a state suitable for each test. In many cases, this setup is more resource-intensive than the code being tested!
 
 This issue becomes especially relevant the deeper you go into the Salesforce data model. Take the `OpportunityContactRole` as an example. To create one, you need to:
