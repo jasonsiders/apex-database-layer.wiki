@@ -25,7 +25,7 @@ Best of all, the framework is built 100% on the Salesforce platform, using stand
 Use the following command to install the package in your environment:
 
 ```sh
-sf package install -p {{package_version_id}}
+sf package install --package {{package_version_id}} --wait 10
 ```
 
 ## Usage
