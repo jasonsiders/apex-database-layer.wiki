@@ -68,7 +68,7 @@ OpportunityContactRole contactRole = (OpportunityContactRole) new MockRecord(Opp
 ```
 
 ## Want To Learn More?
-Head over to our [wiki](./Home), which includes articles about:
+Check out the sidebar for articles about:
 - Mocking database operations, and why it's important
 - Techniques for mocking using the framework
 - Documentation for all public classes & methods
