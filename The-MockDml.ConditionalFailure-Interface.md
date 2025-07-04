@@ -10,7 +10,7 @@ Evaluates a given SObject record and DML operation, and returns an `Exception` o
 
 - `checkFailure(MockDml.Operation operation, SObject record)`
 
-The only required method to be implemented by the interface. This method is called once per DML operation, per record submitted for processing. 
+The only required method to be implemented by the interface. This method is called once per DML operation, per record submitted for processing.
 
 If `null` is returned, the operation will succeed. If an Exception is returned, the operation will fail in accordance with the current `Dml` object's defined `allOrNone` behavior. This behavior mirrors standard DML `allOrNone` logic:
 

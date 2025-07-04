@@ -1,13 +1,13 @@
-Represents inner query logic, used for filtering results in a `WHERE` clause. Use this in conjunction with the `addWhere` SOQL method. 
+Represents inner query logic, used for filtering results in a `WHERE` clause. Use this in conjunction with the `addWhere` SOQL method.
 
 This object uses the [Soql.Builder](./The-Soql.Builder-Class) class to allow for flexible query construction. Once your query is built, call [`toInnerQuery()`](./The-Soql.Builder-Class#toInnerQuery) to build the query as a `Soql.InnerQuery` object:
 
 ```sql
-SELECT Id 
-FROM Account 
+SELECT Id
+FROM Account
 WHERE Id IN (
-  SELECT AccountId 
-  FROM Opportunity 
+  SELECT AccountId
+  FROM Opportunity
   WHERE IsWon = true
 )
 ```
@@ -33,4 +33,3 @@ Soql soql = Database.Soql.newQuery(Account.SObjectType)
 ## Methods
 
 This class inherits the `Soql.Builder`'s query building methods, documented [here](./The-Soql.Builder-Class).
-

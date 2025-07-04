@@ -1,4 +1,4 @@
-Builder object creates an `SObject` for use in apex tests, without interacting with the Salesforce database. 
+Builder object creates an `SObject` for use in apex tests, without interacting with the Salesforce database.
 
 This supports several functions that are otherwise impossible without manipulating and/or retrieving records from the database:
 
@@ -24,7 +24,7 @@ MockSoql.setGlobalMock().withResults(new List<Contact>{ mockContact });
 List<Contact> contacts = (List<Contact>) DatabaseLayer.Soql.newQuery(Contact.SObjectType)
   ?.addSelect(new Soql.ParentField(Contact.AccountId, Account.SomeFormulaCheckbox__c))
   ?.addSelect(Contact.CreatedDate)
-  ?.orderBy(Contact.CreatedDate, Soql.SortDirection.DESCENDING)
+  ?.addOrderBy(Contact.CreatedDate, Soql.SortDirection.DESCENDING)
   ?.setRowLimit(1)
   ?.toSoql();
 ```
@@ -70,9 +70,9 @@ Static method generates a unique record Id for use in database operations. Use t
 
 ### `setField`
 
-Sets the value of a given field(s). 
+Sets the value of a given field(s).
 
-Returns the current `MockRecord` instance, for method chaining. 
+Returns the current `MockRecord` instance, for method chaining.
 
 - `MockRecord setField(Map<String, Object> fieldValues)`
 - `MockRecord setField(String fieldName, Object value)`
@@ -80,9 +80,9 @@ Returns the current `MockRecord` instance, for method chaining.
 
 ### `setLookup`
 
-Sets a lookup relationship on the record, by its corresponding lookup field. 
+Sets a lookup relationship on the record, by its corresponding lookup field.
 
-Returns the current `MockRecord` instance, for method chaining. 
+Returns the current `MockRecord` instance, for method chaining.
 
 This populates both the Id and the relationship itself. Ex., `Contact.AccountId` and `Contact.Account.Id`.
 
@@ -90,9 +90,9 @@ This populates both the Id and the relationship itself. Ex., `Contact.AccountId`
 
 ### `setRelatedList`
 
-Sets a related list of child records on the record, by the lookup field on the child object, or its corresponding `Schema.ChildRelationship`. 
+Sets a related list of child records on the record, by the lookup field on the child object, or its corresponding `Schema.ChildRelationship`.
 
-Returns the current `MockRecord` instance, for method chaining. 
+Returns the current `MockRecord` instance, for method chaining.
 
 - `MockRecord setRelatedList(Schema.ChildRelationship childRelationship, List<SObject> childRecords)`
 - `MockRecord setRelatedList(SObjectField lookupFieldOnChildObject, List<SObject> childRecords)`
@@ -101,6 +101,6 @@ Returns the current `MockRecord` instance, for method chaining.
 
 Sets the `Id` field with a new, valid record Id that matches the `SObjectType`. If an Id is already set, its value will not be overwritten.
 
-Returns the current `MockRecord` instance, for method chaining. 
+Returns the current `MockRecord` instance, for method chaining.
 
 - `MockRecord withId()`

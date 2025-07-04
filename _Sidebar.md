@@ -1,9 +1,11 @@
 # `apex-database-layer`
 
 ## Home
+
 - [Overview](./Home)
 
 ## Core Concepts
+
 - [Generating Test Records](./Generating-Test-Records)
 - **Dml**
   - [Performing DML Operations](./Performing-DML-Operations)
@@ -16,6 +18,7 @@
   - [Plugin: Dml.PreAndPostProcessor](./Plugin:-Dml.PreAndPostProcessor)
 
 ## Reference Guide
+
 - [**DatabaseLayer**](./The-DatabaseLayer-Class)
   - [DatabaseLayer.SoqlProvider](./The-DatabaseLayer.SoqlProvider-Class)
 - [**Dml**](./The-Dml-Class)

@@ -6,7 +6,7 @@ Use this class in place of inline SOQL to pave the way for faster, more scalable
 
 ## Constructing `Soql` Objects
 
-`Soql` objects cannot be directly constructed via the `new` keyword. Instead, use the `DatabaseLayer.Soql.newQuery(SObjectType fromSObject)` method. 
+`Soql` objects cannot be directly constructed via the `new` keyword. Instead, use the `DatabaseLayer.Soql.newQuery(SObjectType fromSObject)` method.
 
 The object uses the [Soql.Builder](./The-Soql.Builder-Class) class to allow for flexible query construction. Once your query is built, call [`toSoql()`](./The-Soql.Builder-Class#toSoql) to build the query as a `Soql` object:
 
@@ -35,7 +35,7 @@ Soql accountQuery = DatabaseLayer.Soql.newQuery(Account.SObjectType)
   ?.addSelect(Account.Name)
   ?.addWhere(Account.Type, Soql.NOT_EQUALS, 'Internal')
   ?.withSecurityEnforced()
-  ?.orderBy(Account.CreatedDate, Soql.SortDirection.DESCENDING)
+  ?.addOrderBy(Account.CreatedDate, Soql.SortDirection.DESCENDING)
   ?.setRowLimit(200)
   ?.toSoql();
 List<Account> accounts = accountQuery?.query();
@@ -67,7 +67,7 @@ Executes a count query, which should only contain aggregation functions like `CO
 
 ### `getCursor`
 
-Retrieves a `Soql.Cursor` object, which decorates a `Database.Cursor` object. 
+Retrieves a `Soql.Cursor` object, which decorates a `Database.Cursor` object.
 
 - `Soql.Cursor getCursor()`
 

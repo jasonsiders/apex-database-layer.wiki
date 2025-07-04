@@ -70,4 +70,3 @@ DatabaseLayer.useMocks();
 DatabaseLayer.Dml.doInsert(account);
 Assert.isTrue(MockDml.INSERTED.wasProcessed(account), 'Did not insert account');
 ```
-

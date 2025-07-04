@@ -39,4 +39,3 @@ Like `Soql.ConditionalLogic`, the `Soql.Conditional` class implements [Soql.Crit
 - `Soql.Condition(String property, Soql.Operator operator, Object value)`
 - `Soql.Condition(SObjectField field, Soql.Operator operator, Object value)`
 - `Soql.Condition(Soql.ParentField field, Soql.Operator operator, Object value)`
-

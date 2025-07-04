@@ -34,7 +34,7 @@ Defines logic to be run immediately before a DML operation. The `Dml.Request` ob
 
 Defines logic to be run immediately before a DML operation. The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](./The-Dml.Request-Class) class for the full list of parameters.
 
-Also includes a `List<Object>`, which represents the Database results (ie., `Database.SaveResult`, `Database.DeleteResult`, `Database.UpsertResult`, etc) produced by the DML operation. Since these objects do not share a common interface, the return type must be a generic `List<Object>`. 
+Also includes a `List<Object>`, which represents the Database results (ie., `Database.SaveResult`, `Database.DeleteResult`, `Database.UpsertResult`, etc) produced by the DML operation. Since these objects do not share a common interface, the return type must be a generic `List<Object>`.
 
 Depending on your use case, you may need to explicitly cast the results to the appropriate type based on the `operation` being processed:
 

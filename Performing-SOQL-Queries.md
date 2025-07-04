@@ -1,9 +1,10 @@
-To retrieve records from the database using Apex Database Layer, developers can use the [Soql](./The-Soql-Class) class. 
+To retrieve records from the database using Apex Database Layer, developers can use the [Soql](./The-Soql-Class) class.
 
 ## Building Queries
+
 Create a new `Soql` object by calling [`DatabaseLayer.Soql.newQuery`](./The-DatabaseLayer.SoqlProvider-Class#newQuery).
 
-`Soql` employs a builder pattern that allows you to flexibly generate a query that matches your specifications. You can view all of the available query-building methods [here](./The-Soql.Builder-Class). 
+`Soql` employs a builder pattern that allows you to flexibly generate a query that matches your specifications. You can view all of the available query-building methods [here](./The-Soql.Builder-Class).
 
 Once your query is ready to "build", use the [`toSoql()`](./The-Soql-Class#toSoql) method to cast the query back to a concrete `Soql` instance:
 
@@ -11,18 +12,19 @@ Once your query is ready to "build", use the [`toSoql()`](./The-Soql-Class#toSoq
 Soql query = DatabaseLayer.Soql.newQuery(Account.SObjectType)
   ?.addSelect(Account.CreatedDate, Account.Name, Account.OwnerId)
   ?.addWhere(Account.OwnerId, Soql.EQUALS, UserInfo.getUserId())
-  ?.orderBy(Account.CreatedDate, Soql.SortDirection.DESCENDING)
+  ?.addOrderBy(Account.CreatedDate, Soql.SortDirection.DESCENDING)
   ?.setRowLimit(1)
   ?.toSoql();
 System.debug(query);
 // "SELECT Id, CreatedDate, Name, OwnerId FROM Account WHERE OwnerId = '005000000000000000' ORDER BY CreatedDate DESC LIMIT 1"
 ```
 
-As shown above, printing the query will output the actual query to be executed. 
+As shown above, printing the query will output the actual query to be executed.
 
 ---
 
 ## Executing Queries
+
 Call the appropriate method directly from your `Soql` object to execute a SOQL query, instead of the corresponding `Database` class methods or inline SOQL queries:
 
 ```apex
@@ -43,6 +45,7 @@ The `Soql` class supports all [Database class](https://developer.salesforce.com/
 ## Why?
 
 We recommend using `DatabaseLayer.Soql` instead of `Database` methods or inline SOQL queries across your entire codebase. This practice has the following benefits:
+
 - Easily [mock SOQL queries](./Mocking-SOQL-Queries) in tests with just a couple of lines of code.
-- `DatabaseLayer.Soql` couples the type-safety and referential integrity of inline SOQL queries and the flexibility of "dynamic" string-based queries using `Database.query`. 
-- `DatabaseLayer.Soql` objects are easily extendable. You can one query as a "template" for other similar queries. 
+- `DatabaseLayer.Soql` couples the type-safety and referential integrity of inline SOQL queries and the flexibility of "dynamic" string-based queries using `Database.query`.
+- `DatabaseLayer.Soql` objects are easily extendable. You can one query as a "template" for other similar queries.

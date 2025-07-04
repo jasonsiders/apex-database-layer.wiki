@@ -19,5 +19,3 @@ Integer numUsers = firstResult?.get('expr0');
 Calls the underlying `Schema.AggregateResult` object's `get` method. The `key` parameter refers to the field alias if one is assigned, or the parameter's index in query preceded by the `expr` if one is not assigned (x, `expr0`).
 
 - `Object get(String key)`
-
-

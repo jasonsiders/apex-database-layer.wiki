@@ -103,9 +103,9 @@ All properties are read-only, and optional unless otherwise otherwise stated:
   </tbody>
 </table>
 
-
 ### JSON-Serialization
-For logging purposes, you can safely JSON-serialize the `Dml.Request`, though Some of the properties of this class may be omitted to save on resources, or because they are not supported in JSON. 
+
+For logging purposes, you can safely JSON-serialize the `Dml.Request`, though Some of the properties of this class may be omitted to save on resources, or because they are not supported in JSON.
 
 Example:
 

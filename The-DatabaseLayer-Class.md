@@ -10,7 +10,7 @@ Developers can easily switch between real and mock implementations of database l
 // Perform real database operations!
 List<Account> accounts = (List<Account>) DatabaseLayer.Soql.newQuery(Account.SObjectType)
   ?.addSelect(Account.OwnerId)
-  ?.orderBy(Account.CreatedDate, Soql.SortDirection.DESCENDING)
+  ?.addOrderBy(Account.CreatedDate, Soql.SortDirection.DESCENDING)
   ?.setRowLimit(1)
   ?.toSoql()
   ?.query();
@@ -68,47 +68,47 @@ Assert.areEqual(0, Limits.getDmlStatements(), 'Used real DML');
 
 ### `useMocks`
 
-Configures the framework to use Mock DML and Mock SOQL operations, instead of interacting with the actual Salesforce database. Once this is called, `DatabaseLayer.Dml` will return a `MockDml` object; `Database.Soql.newQuery` will return a `MockSoql` object. This static method is only visible in the `@IsTest` context. 
+Configures the framework to use Mock DML and Mock SOQL operations, instead of interacting with the actual Salesforce database. Once this is called, `DatabaseLayer.Dml` will return a `MockDml` object; `Database.Soql.newQuery` will return a `MockSoql` object. This static method is only visible in the `@IsTest` context.
 
 - `static void useMocks()`
 
 ### `useMockDml`
 
-Configures the framework to use Mock DML operations, instead of interacting with the actual Salesforce database. Once this is called, `DatabaseLayer.Dml` will return a `MockDml` object. This static method is only visible in the `@IsTest` context. 
+Configures the framework to use Mock DML operations, instead of interacting with the actual Salesforce database. Once this is called, `DatabaseLayer.Dml` will return a `MockDml` object. This static method is only visible in the `@IsTest` context.
 
 - `static void useMockDml()`
 
 ### `useMockSoql`
 
-Configures the framework to use Mock SOQL operations, instead of interacting with the actual Salesforce database. Once this is called, `Database.Soql.newQuery` will return a `MockSoql` object. 
+Configures the framework to use Mock SOQL operations, instead of interacting with the actual Salesforce database. Once this is called, `Database.Soql.newQuery` will return a `MockSoql` object.
 
-This static method is only visible in the `@IsTest` context. 
+This static method is only visible in the `@IsTest` context.
 
 - `static void useMocks()`
 
 ### `useRealData`
 
-Configures the framework to use real DML & SOQL operations that interact with the actual Salesforce database, instead of mocks. 
-This is the default state of the application; there is no need to call it unless some variation of `DatabaseLayer.useMocks()` was called earlier in the transaction. Once this is called, `DatabaseLayer.Dml` will return a `Dml` object; `Database.Soql.newQuery` will return a `Soql` object. 
+Configures the framework to use real DML & SOQL operations that interact with the actual Salesforce database, instead of mocks.
+This is the default state of the application; there is no need to call it unless some variation of `DatabaseLayer.useMocks()` was called earlier in the transaction. Once this is called, `DatabaseLayer.Dml` will return a `Dml` object; `Database.Soql.newQuery` will return a `Soql` object.
 
-This static method is only visible in the `@IsTest` context. 
+This static method is only visible in the `@IsTest` context.
 
 - `static void useRealData()`
 
 ### `useRealDml`
 
-Configures the framework to use real DML operations that interact with the actual Salesforce database, instead of mocks. 
+Configures the framework to use real DML operations that interact with the actual Salesforce database, instead of mocks.
 This is the default state of the application; there is no need to call it unless `DatabaseLayer.useMocks()` or `DatabaseLayer.useMockDml()` was called earlier in the transaction. Once this is called, `DatabaseLayer.Dml` will return a `Dml` object.
 
-This static method is only visible in the `@IsTest` context. 
+This static method is only visible in the `@IsTest` context.
 
 - `static void useRealDml()`
 
 ### `useRealSoql`
 
-Configures the framework to use real SOQL operations that interact with the actual Salesforce database, instead of mocks. 
-This is the default state of the application; there is no need to call it unless `DatabaseLayer.useMocks()` or `DatabaseLayer.useMockSoql()` was called earlier in the transaction. Once this is called, `Database.Soql.newQuery` will return a `Soql` object. 
+Configures the framework to use real SOQL operations that interact with the actual Salesforce database, instead of mocks.
+This is the default state of the application; there is no need to call it unless `DatabaseLayer.useMocks()` or `DatabaseLayer.useMockSoql()` was called earlier in the transaction. Once this is called, `Database.Soql.newQuery` will return a `Soql` object.
 
-This static method is only visible in the `@IsTest` context. 
+This static method is only visible in the `@IsTest` context.
 
 - `static void useRealSoql()`

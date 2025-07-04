@@ -1,11 +1,11 @@
-This plugin allows developers to define logic to run immediately before, and/or immediately after a DML operation runs. This can be used for specialized functions, like logging. 
+This plugin allows developers to define logic to run immediately before, and/or immediately after a DML operation runs. This can be used for specialized functions, like logging.
 
 ## Setup
 
 First, create an apex class that will be used to define your logic. Requirements:
 
 - Class must be `public`.
-- Class must have a `public` 0-arg constructor (either explicit or implicit). 
+- Class must have a `public` 0-arg constructor (either explicit or implicit).
 - Class must implement the [`Dml.PreAndPostProcessor`](./The-Dml.PreAndPostProcessor-Interface) interface.
 
 ```apex
@@ -26,7 +26,7 @@ public class SomeApexClass implements Dml.PreAndPostProcessor {
 }
 ```
 
-Next, create a _Database Layer Setting_/`DatabaseLayerSetting__mdt` custom metadata record, called "Default" (unless one already exists). 
+Next, create a _Database Layer Setting_/`DatabaseLayerSetting__mdt` custom metadata record, called "Default" (unless one already exists).
 
 Finally, list your apex class from the previous step in the `DML: Pre & Post Processor` field, as shown below:
 
@@ -35,6 +35,7 @@ Finally, list your apex class from the previous step in the `DML: Pre & Post Pro
 ---
 
 ## What Does it Do?
+
 Once set up, the framework will do the following:
 
 - Call your class's [`processPreDml`](./The-Dml.PreAndPostProcessor-Interface#processPreDml) method immediately _before_ processing a DML operation

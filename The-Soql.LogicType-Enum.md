@@ -1,4 +1,4 @@
-Defines the enclosing logic for the [Soql.ConditionalLogic](./The-Soql.ConditionalLogic-Class) objects used in `WHERE` or `HAVING` clauses. 
+Defines the enclosing logic for the [Soql.ConditionalLogic](./The-Soql.ConditionalLogic-Class) objects used in `WHERE` or `HAVING` clauses.
 
 Use in the [setOuterWhereLogic](./The-Soql.Builder-Class#setOuterWhereLogic) or [setOuterHavingLogic](./The-Soql.Builder-Class#setOuterHavingLogic) builder methods:
 

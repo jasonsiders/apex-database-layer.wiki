@@ -1,11 +1,11 @@
 # `apex-database-layer`
 
-Welcome to `apex-database-layer`, an open-source library used to easily mock Salesforce database operations in Apex. 
+Welcome to `apex-database-layer`, an open-source library used to easily mock Salesforce database operations in Apex.
 
 ## Features
 
 Apex Database Layer was designed to be feature-rich, yet easy to use, closely mirroring standard platform patterns.
- 
+
 You get the following out of the box:
 
 - Support for all standard `Database` class DML & SOQL operations
@@ -46,7 +46,7 @@ Use [`DatabaseLayer.Soql`](./Performing-SOQL-Queries) for all of your SOQL queri
 List<Account> accounts = (List<Account>) DatabaseLayer.Soql.newQuery(Account.SObjectType)
   ?.addSelect(Account.Name)
   ?.addWhere(Account.OwnerId, Soql.EQUALS, UserInfo.getUserId())
-  ?.orderBy(Account.LastModifiedDate, Soql.SortDirection.DESCENDING)
+  ?.addOrderBy(Account.LastModifiedDate, Soql.SortDirection.DESCENDING)
   ?.setRowLimit(200)
   ?.toSoql()
   ?.query();
@@ -68,7 +68,9 @@ OpportunityContactRole contactRole = (OpportunityContactRole) new MockRecord(Opp
 ```
 
 ## Want To Learn More?
+
 Check out the sidebar for articles about:
+
 - Mocking database operations, and why it's important
 - Techniques for mocking using the framework
 - Documentation for all public classes & methods

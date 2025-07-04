@@ -4,6 +4,30 @@ This class is used to build query objects. It serves as the foundation for outer
 
 ## Methods
 
+### `addBind`
+
+Adds binding variables to the query. Binding variables are used to dynamically insert values into the query.
+
+- `Soql.Builder addBind(Map<String, Object> bindMap)`
+- `Soql.Builder addBind(String key, Object value)`
+- `Soql.Builder addBind(Soql.Binder binder)`
+  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
+- `Soql.Builder bind(Map<String, Object> bindMap)`
+- `Soql.Builder bind(String key, Object value)`
+- `Soql.Builder bind(Soql.Binder binder)`
+
+### `addGroupBy`
+
+Adds fields to the GROUP BY clause of the query.
+
+- `Soql.Builder addGroupBy(String fieldName)`
+- `Soql.Builder addGroupBy(SObjectField field)`
+- `Soql.Builder addGroupBy(Soql.ParentField field)`
+  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
+- `Soql.Builder groupBy(String fieldName)`
+- `Soql.Builder groupBy(SObjectField field)`
+- `Soql.Builder groupBy(Soql.ParentField field)`
+
 ### `addHaving`
 
 Adds conditions to the HAVING clause of the query.
@@ -35,20 +59,6 @@ Adds conditions to the WHERE clause of the query.
 - `Soql.Builder addWhere(SObjectField field, Soql.Operator operator, Soql.Binder binder)`
 - `Soql.Builder addWhere(Soql.ParentField field, Soql.Operator operator, Soql.Binder binder)`
 
-### `bind`
-
-Adds binding variables to the query. Binding variables are used to dynamically insert values into the query.
-
-- `Soql.Builder bind(Map<String, Object> bindMap)`
-- `Soql.Builder bind(String key, Object value)`
-- `Soql.Builder bind(Soql.Binder binder)`
-
-### `defineAccess`
-
-Sets the access level for the query.
-
-- `Soql.Builder defineAccess(System.AccessLevel accessLevel)`
-
 ### `deselect`
 
 Removes specific fields from the SELECT clause of the query.
@@ -63,24 +73,15 @@ Removes all fields from the SELECT clause of the query, essentially clearing any
 
 - `Soql.Builder deselectAll()`
 
-### `fromSObject`
-
-Sets the entity from which to query data. Only call this method if you need to override the SObjectType set when constructing the query, via the `DatabaseLayer.Soql.newQuery(SObjectType objectType)` method.
-
-- `Soql.Builder fromSObject(SObjectType objectType)`
-
-### `groupBy`
-
-Adds fields to the GROUP BY clause of the query.
-
-- `Soql.Builder groupBy(String fieldName)`
-- `Soql.Builder groupBy(SObjectField field)`
-- `Soql.Builder groupBy(Soql.ParentField field)`
-
-### `orderBy`
+### `addOrderBy`
 
 Adds fields to the ORDER BY clause of the query.
 
+- `Soql.Builder addOderBy(Soql.SortOrder sortOrder)`
+- `Soql.Builder addOderBy(String fieldName, Soql.SortDirection direction)`
+- `Soql.Builder addOderBy(SObjectField field, Soql.SortDirection direction)`
+- `Soql.Builder addOderBy(Soql.ParentField field, Soql.SortDirection direction)`
+  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
 - `Soql.Builder orderBy(Soql.SortOrder sortOrder)`
 - `Soql.Builder orderBy(String fieldName, Soql.SortDirection direction)`
 - `Soql.Builder orderBy(SObjectField field, Soql.SortDirection direction)`
@@ -98,11 +99,33 @@ Selects all fields from the specified entity by querying the schema for all avai
 
 - `Soql.Builder selectAll()`
 
+### `setAccessLevel`
+
+Sets the access level for the query.
+
+- `Soql.Builder setAccessLevel(System.AccessLevel accessLevel)`
+  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
+- `Soql.Builder defineAccess(System.AccessLevel accessLevel)`
+
+### `setFrom`
+
+Sets the entity from which to query data. Only call this method if you need to override the SObjectType set when constructing the query, via the `DatabaseLayer.Soql.newQuery(SObjectType objectType)` method.
+
+- `Soql.Builder setFrom(SObjectType objectType)`
+  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
+- `Soql.Builder fromSObject(SObjectType objectType)`
+
 ### `setOuterHavingLogic`
 
 Sets the logical operator (AND/OR) for combining HAVING conditions.
 
 - `Soql.Builder setOuterHavingLogic(Soql.LogicType newLogicType)`
+
+### `setOuterWhereLogic`
+
+Sets the logical operator (AND/OR) for combining WHERE conditions.
+
+- `Soql.Builder setOuterWhereLogic(Soql.LogicType newLogicType)`
 
 ### `setQueryIdentifier`
 
@@ -144,17 +167,21 @@ Sets the number of rows to skip before starting to return results.
 
 - `Soql.Builder setRowOffset(Integer rowOffset)`
 
+### `setScope`
+
+Sets the scope for the query.
+
+- `Soql.Builder setScope(Soql.Scope scope)`
+
+  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
+
+- `Soql.Builder usingScope(Soql.Scope scope)`
+
 ### `setUsage`
 
 Sets the usage context for the query.
 
 - `Soql.Builder setUsage(Soql.Usage usage)`
-
-### `setOuterWhereLogic`
-
-Sets the logical operator (AND/OR) for combining WHERE conditions.
-
-- `Soql.Builder setOuterWhereLogic(Soql.LogicType newLogicType)`
 
 ### `toInnerQuery`
 
@@ -174,15 +201,8 @@ Explicitly casts the current `Soql.Builder` to a `Soql.Subquery` instance. Usefu
 
 - `Soql.Subquery toSubquery()`
 
-### `usingScope`
-
-Sets the scope for the query.
-
-- `Soql.Builder usingScope(Soql.Scope scope)`
-
 ### `withSecurityEnforced`
 
 Enforces security in the query to ensure that the user has appropriate access to the queried records.
 
 - `Soql.Builder withSecurityEnforced()`
-

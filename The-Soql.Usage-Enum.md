@@ -1,4 +1,4 @@
-Enumerates possible values to be used with various optional query suffixes. 
+Enumerates possible values to be used with various optional query suffixes.
 
 Use this in conjunction with the [setUsage](./The-Soql.Builder-Class#setUsage) builder method:
 

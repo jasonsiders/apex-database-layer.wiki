@@ -1,6 +1,6 @@
 Performing DML using `apex-database-layer` is simple!
 
-[DatabaseLayer.Dml](./The-Dml-Class) wraps the standard `Database` class, and has 1:1 parity with its DML [methods](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm). 
+[DatabaseLayer.Dml](./The-Dml-Class) wraps the standard `Database` class, and has 1:1 parity with its DML [methods](https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm).
 
 To leverage the framework, simply use the `DatabaseLayer.Dml` equivalent of any `Database` DML method. In most cases, this means prefixing each method with "do" - since `insert`, `update`, etc. are reserved keywords in apex:
 

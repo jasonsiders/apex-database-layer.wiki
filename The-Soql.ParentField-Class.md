@@ -8,8 +8,8 @@ SELECT Id, Account.Owner.Name FROM Opportunity
 
 ```apex
 Soql.ParentField field = new Soql.ParentField(
-  Opportunity.AccountId, 
-  Account.OwnerId, 
+  Opportunity.AccountId,
+  Account.OwnerId,
   User.Name
 );
 Soql query = DatabaseLayer.Soql.newQuery(Opportunity.SObjectType)
@@ -25,4 +25,3 @@ Accepts a `List<SObjectField>`, or up to six separate `SObjectField` arguments (
 
 - `Soql.ParentField(List<SObjectField> relationshipFieldChain)`
 - `Soql.ParentField(SObjectField field1, [field2, field3, field4, field5, field6])`
-

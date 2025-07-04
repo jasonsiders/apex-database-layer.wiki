@@ -1,4 +1,4 @@
-This interface denotes objects that may be used in a SOQL `SELECT` clause. 
+This interface denotes objects that may be used in a SOQL `SELECT` clause.
 
 While this is primarily used internally, developers may author their own `Selectable` objects for use in `SELECT` clauses.
 

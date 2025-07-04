@@ -3,8 +3,8 @@ Represents a set of criterion to be added to a query. These criterion can be [So
 This pattern facilitates building complex query logic, like the this contrived example:
 
 ```sql
-SELECT Id 
-FROM Opportunity 
+SELECT Id
+FROM Opportunity
 WHERE (
   IsWon = true
   OR (
@@ -19,7 +19,6 @@ WHERE (
   )
 )
 ```
-
 
 ```apex
 // (Account.BillingState = 'CA' AND Amount > 2000000)
@@ -110,4 +109,3 @@ Adds a `Soql.Criteria` object (`Soql.Condition` or another `Soql.ConditionalLogi
 Determines the enclosing `Soql.LogicType` object. This affects the delimiter that will be applied to the `Soql.ConditionalLogic`'s criterion at runtime; `ANY_CONDITIONS` will produce an "OR" delimiter. `ALL_CONDITIONS` will produce an "AND" delimiter. By default, the `Soql.ConditionalLogic` uses `Soql.LogicType.ALL_CONDITIONS`; there is no need to set this explicitly in most cases except for changing this to use "OR" logic.
 
 - `Soql.ConditionalLogic setLogicType(Soql.LogicType logicType)`
-

@@ -29,4 +29,3 @@ Returns the underlying `Database.Cursor` object used to construct this object.
 Gets the number of rows returned in an Apex cursor from a `Cursor.fetch` operation.
 
 - `Integer getNumRecords()`
-

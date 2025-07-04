@@ -28,4 +28,3 @@ Returns the query from the underlying `Database.QueryLocator`'s `getQuery()` met
 Returns a `System.Iterator<SObject>` from the underlying `Database.QueryLocator`'s `iterator()` method.
 
 - `System.Iterator<SObject> iterator()`
-

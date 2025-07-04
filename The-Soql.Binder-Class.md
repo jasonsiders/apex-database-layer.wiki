@@ -1,6 +1,6 @@
 Registers a bind variable to be used in the query. Ex, `SELECT Id FROM Account WHERE Name = :foo`.
 
-Use this method in conjunction with the `addWhere` and `bind` SOQL methods.
+Use this method in conjunction with the `addWhere` and `addBind` SOQL methods.
 
 ```apex
 Soql.Binder profileName = new Soql.Binder('profileName', 'System Administrator');
@@ -52,4 +52,3 @@ Returns the underlying value to be substituted at runtime during the query.
 Set the underlying value to be substituted for the bind variable. This is done at runtime, when the query is actually made, via the `Database.queryWithBinds()` method.
 
 - `Soql.Binder setValue(Object value)`
-

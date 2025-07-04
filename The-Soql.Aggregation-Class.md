@@ -33,4 +33,3 @@ Soql.Aggregation agg3 = new Soql.Aggregation(Soql.Function.MAX, Account.CreatedD
 Adds an alias to the aggregation. Ex., `numRecords`.
 
 - `Soql.Aggregation withAlias(String alias)`
-

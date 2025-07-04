@@ -2,10 +2,10 @@ In a typical Apex codebase that does _not_ mock database operations, test classe
 
 This issue becomes especially relevant the deeper you go into the Salesforce data model. Take the `OpportunityContactRole` as an example. To create one, you need to:
 
-1. Create an Account  
-2. Create a Contact related to that Account  
-3. Create an Opportunity related to that Account  
-4. Create an OpportunityContactRole related to both the Contact and Opportunity  
+1. Create an Account
+2. Create a Contact related to that Account
+3. Create an Opportunity related to that Account
+4. Create an OpportunityContactRole related to both the Contact and Opportunity
 
 That's _4 DML statements_ just to create a single test record! Depending on the production code you’re testing—or whether the data is created in a `@TestSetup` method—you may also need at least _1 SOQL_ query to retrieve it, plus potentially more DML to fine-tune the record per test method.
 
@@ -56,9 +56,9 @@ The resulting SObject can be used anywhere in Apex tests that leverage mocks:
 ```apex
 @IsTest
 static void someTest() {
-  DatabaseLayer.useMocks(); 
+  DatabaseLayer.useMocks();
   // Assume this method generates the mock OpportunityContactRole from our previous example:
-  OpportunityContactRole contactRole = MyTest.initMockContactRole();  
+  OpportunityContactRole contactRole = MyTest.initMockContactRole();
   // Inject the contact role into a query result:
   List<OpportunityContactRole> contactRoles = new List<OpportunityContactRole>{ contactRole };
   MockSoql.setGlobalMock().withResults(contactRoles);
@@ -92,7 +92,7 @@ Account acc = (Account) new MockRecord(Account.SObjectType)
 Contact con = (Contact) new MockRecord(Contact.SObjectType)?.withId()?.toSObject();
 // We don’t need to immediately cast to SObject—useful if setting fields used by child records:
 MockRecord mockOpp = new MockRecord(Opportunity.SObjectType)?.withId();
-OpportunityContactRole contactRole = (OpportunityContactRole) new MockRecord(OpportunityContactRole.SObjectType) 
+OpportunityContactRole contactRole = (OpportunityContactRole) new MockRecord(OpportunityContactRole.SObjectType)
   ?.setField(OpportunityContactRole.ContactId, con?.Id)
   ?.setField(OpportunityContactRole.OpportunityId, mockOpp?.get(Opportunity.Id))
   ?.setField(OpportunityContactRole.Role, 'Primary Contact')

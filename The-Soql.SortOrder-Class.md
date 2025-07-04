@@ -1,6 +1,6 @@
-Represents a SOQL `ORDER BY` clause. 
+Represents a SOQL `ORDER BY` clause.
 
-Use this object in conjunction with the [orderBy](./The-Soql.Builder-Class#orderBy) builder method:
+Use this object in conjunction with the [addOrderBy](./The-Soql.Builder-Class#addOrderBy) builder method:
 
 ```apex
 Soql.SortOrder firstCreated = new Soql.SortOrder(
@@ -9,7 +9,7 @@ Soql.SortOrder firstCreated = new Soql.SortOrder(
 );
 Soql query = DatabaseLayer.Soql
   ?.newQuery(Account.SObjectType)
-  ?.orderBy(firstCreated)
+  ?.addOrderBy(firstCreated)
   ?.toSoql();
 ```
 
@@ -33,4 +33,3 @@ Soql query = DatabaseLayer.Soql
 Adds an optional "null order" clause to the `ORDER BY` condition. For example, "ORDER BY ExternalId\_\_c ASC NULLS LAST"
 
 - `Soql.SortOrder setNullOrder(Soql.NullOrder nullOrder)`
-

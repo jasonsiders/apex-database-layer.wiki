@@ -41,4 +41,4 @@ private class CustomQueryLogic implements MockSoql.Simulator {
 
 - `List<Object> simulateQuery(Soql queryToMock)`
 
-Conditionally return results based on the details of the provided `Soql` argument. 
+Conditionally return results based on the details of the provided `Soql` argument.
