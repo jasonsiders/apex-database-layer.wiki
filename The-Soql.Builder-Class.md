@@ -11,10 +11,6 @@ Adds binding variables to the query. Binding variables are used to dynamically i
 - `Soql.Builder addBind(Map<String, Object> bindMap)`
 - `Soql.Builder addBind(String key, Object value)`
 - `Soql.Builder addBind(Soql.Binder binder)`
-  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
-- `Soql.Builder bind(Map<String, Object> bindMap)`
-- `Soql.Builder bind(String key, Object value)`
-- `Soql.Builder bind(Soql.Binder binder)`
 
 ### `addGroupBy`
 
@@ -23,10 +19,6 @@ Adds fields to the GROUP BY clause of the query.
 - `Soql.Builder addGroupBy(String fieldName)`
 - `Soql.Builder addGroupBy(SObjectField field)`
 - `Soql.Builder addGroupBy(Soql.ParentField field)`
-  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
-- `Soql.Builder groupBy(String fieldName)`
-- `Soql.Builder groupBy(SObjectField field)`
-- `Soql.Builder groupBy(Soql.ParentField field)`
 
 ### `addHaving`
 
@@ -81,11 +73,6 @@ Adds fields to the ORDER BY clause of the query.
 - `Soql.Builder addOderBy(String fieldName, Soql.SortDirection direction)`
 - `Soql.Builder addOderBy(SObjectField field, Soql.SortDirection direction)`
 - `Soql.Builder addOderBy(Soql.ParentField field, Soql.SortDirection direction)`
-  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
-- `Soql.Builder orderBy(Soql.SortOrder sortOrder)`
-- `Soql.Builder orderBy(String fieldName, Soql.SortDirection direction)`
-- `Soql.Builder orderBy(SObjectField field, Soql.SortDirection direction)`
-- `Soql.Builder orderBy(Soql.ParentField field, Soql.SortDirection direction)`
 
 ### `reset`
 
@@ -104,16 +91,12 @@ Selects all fields from the specified entity by querying the schema for all avai
 Sets the access level for the query.
 
 - `Soql.Builder setAccessLevel(System.AccessLevel accessLevel)`
-  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
-- `Soql.Builder defineAccess(System.AccessLevel accessLevel)`
 
 ### `setFrom`
 
 Sets the entity from which to query data. Only call this method if you need to override the SObjectType set when constructing the query, via the `DatabaseLayer.Soql.newQuery(SObjectType objectType)` method.
 
 - `Soql.Builder setFrom(SObjectType objectType)`
-  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
-- `Soql.Builder fromSObject(SObjectType objectType)`
 
 ### `setOuterHavingLogic`
 
@@ -172,10 +155,6 @@ Sets the number of rows to skip before starting to return results.
 Sets the scope for the query.
 
 - `Soql.Builder setScope(Soql.Scope scope)`
-
-  :warning: **Note**: These deprecated signatures will be removed starting in v3.0.0:
-
-- `Soql.Builder usingScope(Soql.Scope scope)`
 
 ### `setUsage`
 
