@@ -40,7 +40,36 @@ To create a new `MockRecord`, supply an existing `SObject` record as a starting 
 
 ---
 
+## Properties
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Data Type</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Id</td>
+      <td>Id</td>
+      <td>Getter returns the current record Id, if set.</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
 ## Methods
+
+### `addToRelatedList`
+
+Adds records to a related list of child records on the record, by the lookup field on the child object, or its corresponding `Schema.ChildRelationship`. If the related list does not yet exist, one is created first.
+
+- `MockRecord addToRelatedList(Schema.ChildRelationship childRelationship, List<SObject> childRecords)`
+- `MockRecord addToRelatedList(SObjectField lookupFieldOnChildObject, List<SObject> childRecords)`
+- `MockRecord addToRelatedList(Schema.ChildRelationship childRelationship, List<MockRecord> childRecords)`
+- `MockRecord addToRelatedList(SObjectField lookupFieldOnChildObject, List<MockRecord> childRecords)`
 
 ### `get`
 
@@ -66,13 +95,11 @@ Retrieves the value of a related list that matches a given child relationship.
 
 Static method generates a unique record Id for use in database operations. Use this utility method outside of a `MockRecord` object context. If working with a `MockRecord`, use the [withId](./The-MockRecord-Class#withId) method instead.
 
-- `static Id initRecordId(SObjectType objectType)
+- `static Id initRecordId(SObjectType objectType)`
 
 ### `setField`
 
 Sets the value of a given field(s).
-
-Returns the current `MockRecord` instance, for method chaining.
 
 - `MockRecord setField(Map<String, Object> fieldValues)`
 - `MockRecord setField(String fieldName, Object value)`
@@ -82,25 +109,30 @@ Returns the current `MockRecord` instance, for method chaining.
 
 Sets a lookup relationship on the record, by its corresponding lookup field.
 
-Returns the current `MockRecord` instance, for method chaining.
-
 This populates both the Id and the relationship itself. Ex., `Contact.AccountId` and `Contact.Account.Id`.
 
 - `MockRecord setLookup(SObjectField lookupField, SObject parentRecord)`
+- `MockRecord setLookup(SObjectField lookupField, MockRecord parentRecord)`
 
 ### `setRelatedList`
 
 Sets a related list of child records on the record, by the lookup field on the child object, or its corresponding `Schema.ChildRelationship`.
 
-Returns the current `MockRecord` instance, for method chaining.
-
 - `MockRecord setRelatedList(Schema.ChildRelationship childRelationship, List<SObject> childRecords)`
 - `MockRecord setRelatedList(SObjectField lookupFieldOnChildObject, List<SObject> childRecords)`
+- `MockRecord setRelatedList(Schema.ChildRelationship childRelationship, List<MockRecord> childRecords)`
+- `MockRecord setRelatedList(SObjectField lookupFieldOnChildObject, List<MockRecord> childRecords)`
+
+### `toSObject`
+
+Builds the current record instance to an actual `SObject` value. 
+
+To maximize performance, avoid calling this method until your record is fully built. Calling this method will cause any related parent/child `MockRecord` instances to be converted to an `SObject` as well.
+
+- `SObject toSObject()`
 
 ### `withId`
 
 Sets the `Id` field with a new, valid record Id that matches the `SObjectType`. If an Id is already set, its value will not be overwritten.
-
-Returns the current `MockRecord` instance, for method chaining.
 
 - `MockRecord withId()`
