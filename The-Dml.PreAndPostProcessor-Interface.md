@@ -1,4 +1,4 @@
-This interface defines logic to be run just before, and/or just after DML operations are run. You can use this for logging, or other specialized use cases.
+This interface defines logic to be run before/after DML operations, as well as when an exception is thrown during a DML operation. You can use this for logging, or other specialized use cases.
 
 Read more about how this plugin works [**here**](./Plugin:-Dml.PreAndPostProcessor).
 
@@ -16,6 +16,12 @@ public class MyPlugin implements Dml.PreAndPostProcessor {
     Logger.finest('Processed ' + this.getLogSuffix(request))?.setRecord(request?.records);
   }
 
+  public void processDmlError(Dml.Request request, Exception error) {
+    String msg = request?.operation + ' error: ' + error;
+    Logger.error(msg)?.setExceptionDetails(error);
+    Logger.saveLog();
+  }
+
   private String getLogSuffix(Dml.Request req) {
     return req?.numRecords + ' ' + req?.sObjectType + ' records. Operation: ' + req?.operation;
   }
@@ -24,15 +30,32 @@ public class MyPlugin implements Dml.PreAndPostProcessor {
 
 ## Methods
 
+### `processDmlError`
+Defines logic to run when an exception is thrown during a Dml operation. 
+
+The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](./The-Dml.Request-Class) class for the full list of parameters.
+
+Once this method runs, the framework will re-throw the Exception. If this is not desired, wrap your DML operation in a `try/catch` block. You cannot do this from within the interface itself. 
+
+Note: This message does not handle _partial success_ DML operations, since failures here do not yield an Exception. To handle these operations, use the `processPostDml` method and the `isSuccess()` method on the database result objects. 
+
+- `void processDmlError(Dml.Request request, Exception error)`
+
 ### `processPreDml`
 
-Defines logic to be run immediately before a DML operation. The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](./The-Dml.Request-Class) class for the full list of parameters.
+Defines logic to be run immediately before a DML operation. 
+
+The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](./The-Dml.Request-Class) class for the full list of parameters.
+
+Note: This method is not called if the DML operation yields a thrown exception. You can use the [`processDmlError`](./The-Dml.PreAndPostProcessor-Interface#processdmlerror) method to handle these errors instead.
 
 - `void processPreDml(Dml.Request request)`
 
 ### `processPostDml`
 
-Defines logic to be run immediately before a DML operation. The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](./The-Dml.Request-Class) class for the full list of parameters.
+Defines logic to be run immediately before a DML operation. 
+
+The `Dml.Request` object includes contextual information about the operation to be processed. See the [`Dml.Request`](./The-Dml.Request-Class) class for the full list of parameters.
 
 Also includes a `List<Object>`, which represents the Database results (ie., `Database.SaveResult`, `Database.DeleteResult`, `Database.UpsertResult`, etc) produced by the DML operation. Since these objects do not share a common interface, the return type must be a generic `List<Object>`.
 
