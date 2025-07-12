@@ -59,7 +59,9 @@ The `Dml.Request` object includes contextual information about the operation to 
 
 Also includes a `List<Object>`, which represents the Database results (ie., `Database.SaveResult`, `Database.DeleteResult`, `Database.UpsertResult`, etc) produced by the DML operation. Since these objects do not share a common interface, the return type must be a generic `List<Object>`.
 
-Depending on your use case, you may need to explicitly cast the results to the appropriate type based on the `operation` being processed:
+- `void processPostDml(Dml.Request request, List<Object> databaseResults)`
+
+> _:warning: **Note**: Depending on your use case, you may need to explicitly cast the results to the appropriate type based on the `operation` being processed:_
 
 <table>
   <tr>
@@ -87,5 +89,3 @@ Depending on your use case, you may need to explicitly cast the results to the a
     <td><code>Database.UpsertResult</code></td>
   </tr>
 </table>
-
-- `void processPostDml(Dml.Request request, List<Object> databaseResults)`
