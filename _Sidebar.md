@@ -52,7 +52,7 @@
   - [Soql.InvalidParameterValueException](./The-Soql.InvalidParameterValueException-Class)
   - [Soql.LogicType](./The-Soql.LogicType-Enum)
   - [Soql.NullOrder](./The-Soql.NullOrder-Enum)
-  - :warning: [Soql.Operation](./The-Soql.Operation-Enum)
+  - [Soql.Operation](./The-Soql.Operation-Enum)
   - [Soql.Operator](./The-Soql.Operator-Class)
   - [Soql.ParentField](./The-Soql.ParentField-Class)
   - [Soql.PreAndPostProcessor](./The-Soql.PreAndPostProcessor-Interface)
