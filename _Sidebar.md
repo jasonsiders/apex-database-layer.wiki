@@ -16,6 +16,7 @@
 - **Plugins**
   - [The Plugin Framework](./The-Plugin-Framework)
   - [Plugin: Dml.PreAndPostProcessor](./Plugin:-Dml.PreAndPostProcessor)
+  - [Plugin: Soql.PreAndPostProcessor](./Plugin:-Soql.PreAndPostProcessor)
 
 ## Reference Guide
 
