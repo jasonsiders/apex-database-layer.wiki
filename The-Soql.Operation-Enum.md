@@ -16,8 +16,8 @@ public class SomeLogic implements Soql.PreAndPostProcessor {
 
 ## Values
 
-- `AGGREGATE_QUERY`
-- `COUNT_QUERY`
-- `GET_CURSOR`
-- `GET_QUERY_LOCATOR`
-- `QUERY`
+- `AGGREGATE_QUERY`: Represents `Database.query` operations w/aggregations.
+- `COUNT_QUERY`: Represents `Database.countQuery` operations.
+- `GET_CURSOR`: Represents `Database.getCursor` operations.
+- `GET_QUERY_LOCATOR`: Represents `Database.getQueryLocator` operations.
+- `QUERY`: Represents `Database.query` operations w/o aggregations.
