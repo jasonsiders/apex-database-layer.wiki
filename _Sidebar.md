@@ -57,7 +57,7 @@
   - [Soql.ParentField](./The-Soql.ParentField-Class)
   - [Soql.PreAndPostProcessor](./The-Soql.PreAndPostProcessor-Interface)
   - [Soql.QueryLocator](./The-Soql.QueryLocator-Class)
-  - :warning: [Soql.Request](./The-Soql.Request-Class)
+  - [Soql.Request](./The-Soql.Request-Class)
   - [Soql.Scope](./The-Soql.Scope-Enum)
   - [Soql.Selectable](./The-Soql.Selectable-Interface)
   - [Soql.SortDirection](./The-Soql.SortDirection-Enum)
