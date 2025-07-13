@@ -33,7 +33,7 @@ Next, create a _Database Layer Setting_/`DatabaseLayerSetting__mdt` custom metad
 
 Finally, list your apex class from the previous step in the `SOQL: Pre & Post Processor` field, as shown below:
 
-<img width="1174" height="413" alt="image" src="https://github.com/user-attachments/assets/4f4907a4-8024-4b9e-b41d-80f36185407c" />
+<img width="1191" height="443" alt="image" src="https://github.com/user-attachments/assets/d7d0aac9-b78b-43d9-aa68-8544b91d9443" />
 
 ---
 
