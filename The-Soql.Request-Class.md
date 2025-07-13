@@ -39,6 +39,7 @@ For logging purposes, you can safely JSON-serialize the `Dml.Request`, though So
 
 ```json
 {
+    "queryString": "SELECT Id FROM Account",
     "query": {
         "whereCriteria": {
             "logicType": "ALL_CONDITIONS",
