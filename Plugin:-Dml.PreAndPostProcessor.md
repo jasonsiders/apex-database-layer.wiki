@@ -36,7 +36,7 @@ Next, create a _Database Layer Setting_/`DatabaseLayerSetting__mdt` custom metad
 
 Finally, list your apex class from the previous step in the `DML: Pre & Post Processor` field, as shown below:
 
-<img width="1189" alt="image" src="https://github.com/user-attachments/assets/a6cc3550-fd6b-4c1e-9aa6-09ca14c0b213" />
+<img width="1182" height="437" alt="image" src="https://github.com/user-attachments/assets/3aeda326-ae2e-4df7-8565-929dcff4025b" />
 
 ---
 
