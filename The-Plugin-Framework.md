@@ -10,11 +10,12 @@ The framework includes a custom metadata type, _Database Layer Setting_ / `Datab
 
 To leverage the plugin framework, create a `DatabaseLayerSetting__mdt` record. There can only be one such record, and it must be called "Default":
 
-<img width="1190" alt="image" src="https://github.com/user-attachments/assets/3c0f768b-9bad-4297-acd4-39c75ef0468a" />
+<img width="1182" height="437" alt="image" src="https://github.com/user-attachments/assets/7595376c-afb0-4498-8c2e-5a7e1f0df3cb" />
 
 Each plugin looks at field(s) in the _Plugins_ section on the custom metadata record. For example, [Dml.PreAndPostProcessor](./Plugin:-Dml.PreAndPostProcessor) uses an apex class named in the _DML: Pre & Post Processor_ field to perform its logic.
 
 ## Currently Supported Plugins
 
 - [Dml.PreAndPostProcessor](./Plugin:-Dml.PreAndPostProcessor): Defines logic to be run immediately before and/or immediately after a DML operation. Use this plugin for specialized logic, like logging, for example.
-- ⏳ More coming soon!
+
+- [Soql.PreAndPostProcessor](./Plugin:-Soql.PreAndPostProcessor): Defines logic to be run immediately before and/or immediately after a SOQL operation. Use this plugin for specialized logic, like logging, for example.
