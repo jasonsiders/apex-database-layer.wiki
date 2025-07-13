@@ -28,7 +28,12 @@ All properties are read-only, and optional unless otherwise otherwise stated:
     <tr>
       <td>query</td>
       <td>Soql</td>
-      <td>The query object being processed.</td>
+      <td>The query object to be processed.</td>
+    </tr>
+    <tr>
+      <td>queryString</td>
+      <td>String</td>
+      <td>The text of the query to be processed.</td>
     </tr>
   </tbody>
 </table>
