@@ -30,7 +30,6 @@
   - [MockDml.ConditionalFailure](./The-MockDml.ConditionalFailure-Interface)
   - [MockDml.Database](./The-MockDml.Database-Class)
   - [MockDml.History](./The-MockDml.History-Class)
-  - [MockDml.Operation](./The-MockDml.Operation-Enum)
   - [MockDml.SavepointHistory](./The-MockDml.SavepointHistory-Class)
   - [MockDml.Savepoint](./The-MockDml.Savepoint-Class)
 - [**MockRecord**](./The-MockRecord-Class)

@@ -64,7 +64,7 @@ DatabaseLayer.Dml.doUpdate(account);
 
 ```apex
 public class FailOnUpdate implements MockDml.ConditionalFailure {
-  public Exception checkFailure(MockDml.Operation operation, SObject record) {
+  public Exception checkFailure(Dml.Operation operation, SObject record) {
     if (operation == MockDml.DO_UPDATE) {
       // The operation should fail:
       return new System.DmlException();
