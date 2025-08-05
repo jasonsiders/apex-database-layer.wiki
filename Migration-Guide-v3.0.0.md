@@ -91,7 +91,7 @@ public class MyImplementation implements MockDml.ConditionalFailure {
 }
 ```
 
-In `v3.0.0`, the `MockDml.ConditionalFailure` interface references the _new_ enum. The _old_ enum is removed in `v3.0.1`. 
+In `v3.0.0`, the `MockDml.ConditionalFailure` interface references the _new_ enum. The _old_ enum is removed in `v3.0.1` and later versions.
 
 Therefore, you will need to (temporarily) create a duplicate method in your implementation, that is identical to the existing method, aside from the enum type that is used:
 
