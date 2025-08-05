@@ -1,5 +1,3 @@
-:warning: **IMPORTANT**: Starting in version 3.0.0, the `MockDml.Operation` enum will be replaced with the `Dml.Operation` enum. These enums have the same values. To prepare for the transition, add a _duplicate_ method to your classes that include `Dml.Operation`. Then in a subsequent release, the `MockDml.Operation` enum will be removed entirely.
-
 Evaluates a given SObject record and DML operation, and returns an `Exception` object if the operation should fail for that record.
 
 ---
@@ -8,7 +6,7 @@ Evaluates a given SObject record and DML operation, and returns an `Exception` o
 
 #### `checkFailure`
 
-- `checkFailure(MockDml.Operation operation, SObject record)`
+- `checkFailure(Dml.Operation operation, SObject record)`
 
 The only required method to be implemented by the interface. This method is called once per DML operation, per record submitted for processing.
 
@@ -21,7 +19,7 @@ Example:
 
 ```apex
 public class ExampleFailure implements MockDml.ConditionalFailure {
-  public Exception checkFailure(MockDml.Operation operation, SObject record) {
+  public Exception checkFailure(Dml.Operation operation, SObject record) {
     // Fail any operations that manipulate Account records
     if (record?.getSObjectType() == Account.SObjectType) {
       return new System.DmlException();
