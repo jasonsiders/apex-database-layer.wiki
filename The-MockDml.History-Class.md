@@ -4,13 +4,11 @@ This class stores records that were submitted for a particular DML operation whi
 
 ### Methods
 
-#### `eraseHistory`
+#### `eraseAllHistories`
 
-> :warning: **Important**: This method is deprecated, and will soon be removed in a future release. Replace all instances of this method with `MockDml.eraseAllHistories()`.
+Clears all `MockDml.History` objects in the current [mock Database](./The-MockDml.Database-Class.md).
 
-Clears the current History object.
-
-- `MockDml.History eraseHistory()`
+- `static void eraseAllHistories()`
 
 ```apex
 DatabaseLayer.useMocks();
