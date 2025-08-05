@@ -65,4 +65,4 @@
   - [Soql.Usage](./The-Soql.Usage-Enum)
 
 ## Migration Gudes
-- [v3.0.0](./Migration-Guide-v3.0.0.md)
+- [v3.0.0](./Migration-Guide-v3.0.0)
