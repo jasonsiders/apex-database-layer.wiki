@@ -14,9 +14,10 @@
   - [Performing SOQL Queries](./Performing-SOQL-Queries)
   - [Mocking SOQL Queries](./Mocking-SOQL-Queries)
 - **Plugins**
-  - [The Plugin Framework](./The-Plugin-Framework)
-  - [Plugin: Dml.PreAndPostProcessor](./Plugin:-Dml.PreAndPostProcessor)
-  - [Plugin: Soql.PreAndPostProcessor](./Plugin:-Soql.PreAndPostProcessor)
+  - [About The Plugin Framework](./The-Plugin-Framework)
+  - [About Dml.PreAndPostProcessor Plugins](./Plugin:-Dml.PreAndPostProcessor)
+  - [About Soql.PreAndPostProcessor Plugins](./Plugin:-Soql.PreAndPostProcessor)
+  - [Plugin: Nebula Logger](./Plugin:-Nebula-Logger)
 
 ## Reference Guide
 
