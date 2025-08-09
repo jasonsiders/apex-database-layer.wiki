@@ -1,4 +1,4 @@
-This plugin leverages the [Plugin Framework] to automatically logs details about your DML and SOQL operations, via _Nebula Logger_.
+This plugin leverages the [Plugin Framework](./The-Plugin-Framework) to automatically logs details about your DML and SOQL operations, via _Nebula Logger_.
 
 [Nebula Logger](https://github.com/jongpie/NebulaLogger/tree/main) is a popular logging framework for Salesforce. Like Apex Database Layer, it's free, and open-source. 
 
