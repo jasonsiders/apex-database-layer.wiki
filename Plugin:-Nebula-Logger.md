@@ -36,6 +36,8 @@ Set the Custom Metadata record's _DML: Pre & Post Processor_ and _SOQL: Pre & Po
 
 ## Usage
 
+Whenever a DML or SOQL operation runs, the plugin will log the details of those operations to Nebula Logger. This results in log entries with the `apex-database-layer` _Log Entry Tag_. 
+
 ### DML Logging
 Just before a DML operation is processed, the plugin will issue a `FINEST` log entry summarizing the action that's about to take place. 
 - The [`Dml.Request`](./The-Dml.Request-Class) is serialized and shown in the message body
@@ -53,7 +55,7 @@ After a DML operation is processed, the plugin issues another `FINEST` log entry
 <img width="1400" alt="image" src="https://github.com/user-attachments/assets/f4f18658-2021-4d14-941d-30394a984ba3" />
 <img width="1402" alt="image" src="https://github.com/user-attachments/assets/975e8713-9300-41f3-be4d-0b8b276f2e89" />
 
-In the event of an uncaught exception that is thrown during a DML operation, an `ERROR` log entry is issued:
+If an exception is thrown during a DML operation, an `ERROR` log entry is issued:
 
 - The `Exception` message is shown in the message body
 - The [`Dml.Request`](./The-Dml.Request-Class) is serialized and shown in the message body
@@ -63,4 +65,24 @@ In the event of an uncaught exception that is thrown during a DML operation, an 
 
 ### SOQL Logging
 
-## Considerations
+Just before a SOQL operation is processed, the plugin issues a `FINEST` log entry summarizing the query about to take place:
+
+- The text of the query is available in the message body
+
+<img width="1429" alt="image" src="https://github.com/user-attachments/assets/fa66b1a5-3aea-41e3-b27d-abe183694548" />
+
+After a SOQL operation is processed, the plugin issues another `FINEST` log entry summarizing the query and its results:
+
+- The text of the query is available in the message body
+- The resulting SObject records are available in the `Related Records` tab
+  - Note: Other query operations (ex., `getCursor`, `countQuery`) that do _not_ output SObjects will be printed in the message body instead
+
+<img width="1431" alt="image" src="https://github.com/user-attachments/assets/51b574ed-ef2f-42ef-b97d-96f965290982" />
+<img width="1406" alt="image" src="https://github.com/user-attachments/assets/e37a5a19-72b0-4701-aa17-06c16343b034" />
+
+If an exception is thrown during a SOQL operation, an `ERROR` log entry is issued:
+
+- The text of the query is available in the message body
+- The `Exception` message is shown in the message body
+
+<img width="1402" alt="image" src="https://github.com/user-attachments/assets/2e879830-1a85-4e7f-881b-dc8f154aeb0b" />
