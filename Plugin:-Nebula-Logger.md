@@ -28,7 +28,7 @@ Once installed, navigate to `Setup > Custom Metadata > Database Layer Settings`.
 
 Set the Custom Metadata record's _DML: Pre & Post Processor_ and _SOQL: Pre & Post Processor_ fields to be the name of the Apex class: `DatabaseLayerNebulaLoggerAdapter`:
 
-<img width="1178" height="439" alt="image" src="https://github.com/user-attachments/assets/db8a5ed1-453f-4c91-bf88-d4c911579669" />
+<img width="1178" alt="image" src="https://github.com/user-attachments/assets/db8a5ed1-453f-4c91-bf88-d4c911579669" />
 
 **Note:** Once configured, this custom metadata record won't be altered by upgrading the _Apex Database Layer_ package, or the plugin package itself. 
 
@@ -41,8 +41,8 @@ Just before a DML operation is processed, the plugin will issue a `FINEST` log e
 - The [`Dml.Request`](./The-Dml.Request-Class) is serialized and shown in the message body
 - The records being operated on are shown in the `Related Records` tab
 
-<img width="1400" height="612" alt="image" src="https://github.com/user-attachments/assets/d9e8cfd1-5f87-4a0e-ad60-abe0593902fe" />
-<img width="1400" height="609" alt="image" src="https://github.com/user-attachments/assets/04beeed6-ddbf-476e-84ee-2aaf3a029a9a" />
+<img width="1400" alt="image" src="https://github.com/user-attachments/assets/d9e8cfd1-5f87-4a0e-ad60-abe0593902fe" />
+<img width="1400" alt="image" src="https://github.com/user-attachments/assets/04beeed6-ddbf-476e-84ee-2aaf3a029a9a" />
 
 After a DML operation is processed, the plugin issues another `FINEST` log entry summarizing the action that took place. 
 
@@ -50,8 +50,8 @@ After a DML operation is processed, the plugin issues another `FINEST` log entry
 - The records that were operated on are shown in the `Related Records` tab
 - The relevant database result objects (ex., `Database.SaveResult`) are shown in the `Related Records` tab
 
-<img width="1400" height="606" alt="image" src="https://github.com/user-attachments/assets/f4f18658-2021-4d14-941d-30394a984ba3" />
-<img width="1402" height="705" alt="image" src="https://github.com/user-attachments/assets/975e8713-9300-41f3-be4d-0b8b276f2e89" />
+<img width="1400" alt="image" src="https://github.com/user-attachments/assets/f4f18658-2021-4d14-941d-30394a984ba3" />
+<img width="1402" alt="image" src="https://github.com/user-attachments/assets/975e8713-9300-41f3-be4d-0b8b276f2e89" />
 
 In the event of an uncaught exception that is thrown during a DML operation, an `ERROR` log entry is issued:
 
@@ -59,7 +59,7 @@ In the event of an uncaught exception that is thrown during a DML operation, an 
 - The [`Dml.Request`](./The-Dml.Request-Class) is serialized and shown in the message body
 - The records that were operated on are shown in the `Related Records` tab
 
-<img width="1403" height="534" alt="image" src="https://github.com/user-attachments/assets/9c3ff70f-e955-4b5c-bd49-b8cabdf3a5dd" />
+<img width="1403" alt="image" src="https://github.com/user-attachments/assets/9c3ff70f-e955-4b5c-bd49-b8cabdf3a5dd" />
 
 ### SOQL Logging
 
