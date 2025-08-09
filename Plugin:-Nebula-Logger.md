@@ -86,3 +86,10 @@ If an exception is thrown during a SOQL operation, an `ERROR` log entry is issue
 - The `Exception` message is shown in the message body
 
 <img width="1402" alt="image" src="https://github.com/user-attachments/assets/2e879830-1a85-4e7f-881b-dc8f154aeb0b" />
+
+### Considerations
+
+#### `MockSoql`: Additional query logs for non-standard SOQL operations
+Many `MockSoql` query operations use the `query` method as the basis for building mock results. This may result in additional logs being issued. 
+
+For example, `MockSoql.getQueryLocator` calls `MockSoql.query` to generate the list of records to be returned, and then wraps the results in a `Soql.QueryLocator`. In this scenario, the plugin issues 4 `FINEST` logs: one before/after `MockSoql.getQueryLocator`, and one before/after `MockSoql.query`. 
