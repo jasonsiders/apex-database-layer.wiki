@@ -9,7 +9,7 @@ To use this plugin, you must have the most recent version of [Apex Database Laye
 
 ### Installation
 
-If you're using both the latest & unmanaged versions of [Apex Database Layer](https://github.com/jasonsiders/apex-database-layer) and [Nebula Logger](https://github.com/jongpie/NebulaLogger/tree/main) installed, you may install this plugin as an unlocked package.
+If you're using both the latest & unmanaged versions of _Apex Database Layer_ and _Nebula Logger_ installed, you may install this plugin as an unlocked package.
 
 First, locate the latest version of the plugin package, called `nebula-logger-plugin@latest` in [`sfdx-project.json`](https://github.com/jasonsiders/apex-database-layer/blob/main/sfdx-project.json):
 
