@@ -12,13 +12,13 @@ static void testRepositoryOperations() {
 
     // Fluent method chaining for setup
     MockCmdt.mock(MySetting__mdt.SObjectType)
-        .clear()
-        .add(setting1)
-        .add(new List<MySetting__mdt>{ setting2 });
+        ?.clear()
+        ?.add(setting1)
+        ?.add(new List<MySetting__mdt>{ setting2 });
 
     List<MySetting__mdt> allSettings = (List<MySetting__mdt>) DatabaseLayer.Cmdt
-        .ofType(MySetting__mdt.SObjectType)
-        .getAll();
+        ?.ofType(MySetting__mdt.SObjectType)
+        ?.getAll();
 
     Assert.areEqual(2, allSettings.size(), 'Should have 2 records');
 
@@ -26,8 +26,8 @@ static void testRepositoryOperations() {
     MockCmdt.mock(MySetting__mdt.SObjectType).remove(setting1);
 
     allSettings = (List<MySetting__mdt>) DatabaseLayer.Cmdt
-        .ofType(MySetting__mdt.SObjectType)
-        .getAll();
+        ?.ofType(MySetting__mdt.SObjectType)
+        ?.getAll();
 
     Assert.areEqual(1, allSettings.size(), 'Should have 1 record after removal');
 }

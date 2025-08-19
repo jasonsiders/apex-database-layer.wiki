@@ -7,8 +7,6 @@ When `DatabaseLayer.useMocks()` is called, the `Cmdt` class automatically uses `
 ```apex
 @IsTest
 static void testCustomMetadataRetrieval() {
-    DatabaseLayer.useMocks();
-
     // Create mock records
     MySetting__mdt mockSetting1 = new MySetting__mdt(
         DeveloperName = 'Setting_One',
@@ -17,13 +15,12 @@ static void testCustomMetadataRetrieval() {
     );
 
     // Set up the mock repository and add records
-    MockCmdt.mock(MySetting__mdt.SObjectType)
-        .add(mockSetting1);
+    MockCmdt.mock(MySetting__mdt.SObjectType)?.add(mockSetting1);
 
     // Test the functionality
     MySetting__mdt specificSetting = (MySetting__mdt) DatabaseLayer.Cmdt
-        .ofType(MySetting__mdt.SObjectType)
-        .getInstance('Setting_One');
+        ?.ofType(MySetting__mdt.SObjectType)
+        ?.getInstance('Setting_One');
 
     Assert.areEqual('Test Value 1', specificSetting.Value__c, 'Should return correct mock record');
 }
@@ -37,17 +34,18 @@ static void testMultipleCmdtTypes() {
     DatabaseLayer.useMocks();
 
     // Mock different CMDT types independently
-    MockCmdt.mock(MySetting__mdt.SObjectType)
-        .add(new MySetting__mdt(DeveloperName = 'Test_Setting'));
+    MySetting__mdt testSetting = new MySetting__mdt(DeveloperName = 'Test_Setting');
+    MockCmdt.mock(MySetting__mdt.SObjectType)?.add(testSetting);
 
-    MockCmdt.mock(Another_Setting__mdt.SObjectType)
-        .clear(); // No records
+    MockCmdt.mock(AnotherSetting__mdt.SObjectType)?.clear(); // No records
 
     // Each type behaves according to its own mock configuration
     List<MySetting__mdt> settings = (List<MySetting__mdt>) DatabaseLayer.Cmdt
-        .ofType(MySetting__mdt.SObjectType).getAll();
-    List<Another_Setting__mdt> otherSettings = (List<Another_Setting__mdt>) DatabaseLayer.Cmdt
-        .ofType(Another_Setting__mdt.SObjectType).getAll();
+        ?.ofType(MySetting__mdt.SObjectType)
+        ?.getAll();
+    List<AnotherSetting__mdt> otherSettings = (List<AnotherSetting__mdt>) DatabaseLayer.Cmdt
+        ?.ofType(AnotherSetting__mdt.SObjectType)
+        ?.getAll();
 
     Assert.areEqual(1, settings.size(), 'Should return 1 mock record');
     Assert.areEqual(0, otherSettings.size(), 'Should return no records');
@@ -68,6 +66,6 @@ Creates and configures a [MockCmdt.Repository](./The-MockCmdt.Repository-Class) 
 
 ### `reset`
 
-Removes an SObjectType from the list of repositories. The `ofType` method will re-run the retrieval logic for that object type.
+Removes an SObjectType from the list of repositories. Subsuquent calls to the `ofType` method will re-run the retrieval logic for that object type.
 
 - `static void reset(SObjectType objectType)`
