@@ -1,11 +1,12 @@
 Starting in `v3.0.0`, several deprecated methods and objects will be removed. These breaking changes will require planning and forethought to implement, if these deprecated artifacts are used in your codebase.
 
 ### Migration Steps
+
 Follow these steps to succesfully migrate your package to `v3.0.0`:
 
 #### 1. Install `v2.5.1`
 
-This is the latest version of the package before `v3.0.0`. It contains _both_ the deprecated artifacts, and their replacements, making it suitable for migration. 
+This is the latest version of the package before `v3.0.0`. It contains _both_ the deprecated artifacts, and their replacements, making it suitable for migration.
 
 You can find instructions to install this package [**here**](https://github.com/jasonsiders/apex-database-layer/releases/tag/version-2.5.1).
 
@@ -79,7 +80,8 @@ You can find instructions to install this package [**here**](https://github.com/
 </table>
 
 #### 3. Add `Dml.Operation` Method to `MockDml.ConditionalFailure`:
-The [Dml.Operation](./The-Dml.Operation-Enum) enum replaces the `MockDml.Operation`. These enums have identical values. 
+
+The [Dml.Operation](./The-Dml.Operation-Enum) enum replaces the `MockDml.Operation`. These enums have identical values.
 
 Prior to `v3.0.0`, the `MockDml.ConditionalFailure`'s interface method references the _old_ enum:
 
@@ -100,7 +102,7 @@ public class MyImplementation implements MockDml.ConditionalFailure {
     public Exception checkFailure(MockDml.Operation operation, SObject record) {
         // Old implementation, can be unchanged (for now)
     }
-    
+
     public Exception checkFailure(Dml.Operation operation, SObject record) {
         // Duplicate the old implementation, `operation` type aside:
     }

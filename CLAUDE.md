@@ -15,10 +15,11 @@ Since this is a wiki repository, the primary tasks involve:
 - **Updating cross-references**: Ensure links between wiki pages remain accurate when content is moved or renamed
 
 ### Specific Documentation Standards
-- Ensure all *global* classes, and their *global* properties and methods are documented. Private classes/properties/methods do not need to be documented.
-- Link to other files in the repository where possible, and exclude the `.md` file extension in the link. [For Example.](./The-Dml-Class) 
-- Use backticks or `<code>` tags where appropriate. 
-- Use examples from the repository's test classes where appropriate, to demonstrate functionality. 
+
+- Ensure all _global_ classes, and their _global_ properties and methods are documented. Private classes/properties/methods do not need to be documented.
+- Link to other files in the repository where possible, and exclude the `.md` file extension in the link. [For Example.](./The-Dml-Class)
+- Use backticks or `<code>` tags where appropriate.
+- Use examples from the repository's test classes where appropriate, to demonstrate functionality.
 
 ## Architecture Overview
 
@@ -27,7 +28,7 @@ Since this is a wiki repository, the primary tasks involve:
 The wiki is organized around these main architectural components:
 
 1. **DatabaseLayer Class**: Central access point providing `DatabaseLayer.Dml` and `DatabaseLayer.Soql` properties
-2. **DML Operations**: 
+2. **DML Operations**:
    - `Dml` class for real database operations
    - `MockDml` class for testing without database interaction
    - `Dml.Request`, `Dml.Operation` enum, and other supporting classes

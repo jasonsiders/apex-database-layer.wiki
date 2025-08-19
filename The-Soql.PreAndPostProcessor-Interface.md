@@ -30,21 +30,22 @@ public class SomeApexClass implements Soql.PreAndPostProcessor {
 ## Methods
 
 ### `processSoqlError`
-Defines logic to run when an exception is thrown during a Soql operation. 
 
-Once this method runs, the framework will re-throw the Exception. If this is not desired, wrap your SOQL operation in a `try/catch` block. You cannot do this from within the interface itself. 
+Defines logic to run when an exception is thrown during a Soql operation.
+
+Once this method runs, the framework will re-throw the Exception. If this is not desired, wrap your SOQL operation in a `try/catch` block. You cannot do this from within the interface itself.
 
 - `void processSoqlError(Soql.Request request, Exception error)`
 
 ### `processPreSoql`
 
-Defines logic to be run immediately before a SOQL operation. 
+Defines logic to be run immediately before a SOQL operation.
 
 - `void processPreSoql(Soql.Request request)`
 
 ### `processPostSoql`
 
-Defines logic to be run immediately before a SOQL operation. 
+Defines logic to be run immediately before a SOQL operation.
 
 Note: This method is not called if the SOQL operation yields a thrown exception. You can use the [`processSoqlError`](./The-Soql.PreAndPostProcessor-Interface#processdmlerror) method to handle these errors instead.
 

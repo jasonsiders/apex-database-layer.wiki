@@ -46,6 +46,6 @@ Once set up, the framework will do the following:
 
 - Call your class's [`processPreDml`](./The-Dml.PreAndPostProcessor-Interface#processPreDml) method immediately _before_ processing a DML operation
 - Call your class's [`processPostDml`](./The-Dml.PreAndPostProcessor-Interface#processPostDml) method immediately _after_ processing a DML operation
-- Call your class's [`processDmlError`](./The-Dml.PreAndPostProcessor-Interface#processdmlerror) method if an exception is thrown during a DML operation. After the interface method runs, the exception will be re-thrown. 
+- Call your class's [`processDmlError`](./The-Dml.PreAndPostProcessor-Interface#processdmlerror) method if an exception is thrown during a DML operation. After the interface method runs, the exception will be re-thrown.
 
-⚠️ Note: If the DML operation results in an thrown exception (ie., if a failure occurs and `allOrNone=true`), then the `processPostDml` method will _**not**_ be called. 
+⚠️ Note: If the DML operation results in an thrown exception (ie., if a failure occurs and `allOrNone=true`), then the `processPostDml` method will _**not**_ be called.

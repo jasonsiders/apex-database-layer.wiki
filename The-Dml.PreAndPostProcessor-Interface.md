@@ -33,23 +33,24 @@ public class MyPlugin implements Dml.PreAndPostProcessor {
 ## Methods
 
 ### `processDmlError`
-Defines logic to run when an exception is thrown during a Dml operation. 
 
-Once this method runs, the framework will re-throw the Exception. If this is not desired, wrap your DML operation in a `try/catch` block. You cannot do this from within the interface itself. 
+Defines logic to run when an exception is thrown during a Dml operation.
 
-Note: This message does not handle _partial success_ DML operations, since failures here do not yield an Exception. To handle these operations, use the `processPostDml` method and the `isSuccess()` method on the database result objects. 
+Once this method runs, the framework will re-throw the Exception. If this is not desired, wrap your DML operation in a `try/catch` block. You cannot do this from within the interface itself.
+
+Note: This message does not handle _partial success_ DML operations, since failures here do not yield an Exception. To handle these operations, use the `processPostDml` method and the `isSuccess()` method on the database result objects.
 
 - `void processDmlError(Dml.Request request, Exception error)`
 
 ### `processPreDml`
 
-Defines logic to be run immediately before a DML operation. 
+Defines logic to be run immediately before a DML operation.
 
 - `void processPreDml(Dml.Request request)`
 
 ### `processPostDml`
 
-Defines logic to be run immediately before a DML operation. 
+Defines logic to be run immediately before a DML operation.
 
 Also includes a `List<Object>`, which represents the Database results (ie., `Database.SaveResult`, `Database.DeleteResult`, `Database.UpsertResult`, etc) produced by the DML operation. Since these objects do not share a common interface, the return type must be a generic `List<Object>`.
 

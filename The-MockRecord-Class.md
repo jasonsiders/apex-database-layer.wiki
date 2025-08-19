@@ -41,6 +41,7 @@ To create a new `MockRecord`, supply an existing `SObject` record as a starting 
 ---
 
 ## Properties
+
 <table>
   <thead>
     <tr>
@@ -125,7 +126,7 @@ Sets a related list of child records on the record, by the lookup field on the c
 
 ### `toSObject`
 
-Builds the current record instance to an actual `SObject` value. 
+Builds the current record instance to an actual `SObject` value.
 
 To maximize performance, avoid calling this method until your record is fully built. Calling this method will cause any related parent/child `MockRecord` instances to be converted to an `SObject` as well.
 

@@ -1,6 +1,6 @@
 The `DatabaseLayer` class serves as a centralized access point for all DML and SOQL operations within the application. It simplifies and standardizes how database interactions are performed and tested.
 
-It abstracts direct access to the Salesforce database by exposing the static properties `DatabaseLayer.Dml` and `DatabaseLayer.Soql`. Callers can use these properties to perform operations without tightly coupling their logic to platform-specific implementations.
+It abstracts direct access to the Salesforce database by exposing the static properties `DatabaseLayer.Dml`, `DatabaseLayer.Soql`, and `DatabaseLayer.Cmdt`. Callers can use these properties to perform operations without tightly coupling their logic to platform-specific implementations.
 
 Acting as a pseudo-namespace, the class organizes all database-related logic under a single, consistent API, promoting separation of concerns and reducing duplication across the codebase.
 
@@ -58,6 +58,11 @@ Assert.areEqual(0, Limits.getDmlStatements(), 'Used real DML');
       <td>Soql</td>
       <td>Soql</td>
       <td>Provisions a new <code>Soql</code> object of the correct type. For normal database operations, this is a <a href="./The-Soql-Class">Soql</a> object. For mock database operations, this is a <a href="./The-MockSoql-Class">MockSoql</a> object.</td>
+    </tr>
+    <tr>
+      <td>Cmdt</td>
+      <td>Cmdt</td>
+      <td>Provides access to Custom Metadata Type records through repository-based access. Returns a <a href="./The-Cmdt-Class">Cmdt</a> object that can be used to retrieve CMDT records with intelligent caching and mock support.</td>
     </tr>
   </tbody>
 </table>

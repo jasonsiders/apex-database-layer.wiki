@@ -43,4 +43,4 @@ Once set up, the framework will do the following:
 
 - Call your class's [`processPreSoql`](./The-Soql.PreAndPostProcessor-Interface#processPreSoql) method immediately _before_ processing a SOQL operation
 - Call your class's [`processPostSoql`](./The-Soql.PreAndPostProcessor-Interface#processPostSoql) method immediately _after_ processing a SOQL operation
-- Call your class's [`processSoqlError`](./The-Soql.PreAndPostProcessor-Interface#processSoqlError) method if an exception is thrown during a SOQL operation. After the interface method runs, the exception will be re-thrown. 
+- Call your class's [`processSoqlError`](./The-Soql.PreAndPostProcessor-Interface#processSoqlError) method if an exception is thrown during a SOQL operation. After the interface method runs, the exception will be re-thrown.

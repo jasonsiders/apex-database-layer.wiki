@@ -13,6 +13,8 @@
 - **Soql**
   - [Performing SOQL Queries](./Performing-SOQL-Queries)
   - [Mocking SOQL Queries](./Mocking-SOQL-Queries)
+- **Cmdt**
+  - [Mocking Custom Metadata Records](./Mocking-Custom-Metadata-Records)
 - **Plugins**
   - [About The Plugin Framework](./The-Plugin-Framework)
   - [About Dml.PreAndPostProcessor Plugins](./Plugin:-Dml.PreAndPostProcessor)
@@ -34,6 +36,12 @@
   - [MockDml.SavepointHistory](./The-MockDml.SavepointHistory-Class)
   - [MockDml.Savepoint](./The-MockDml.Savepoint-Class)
 - [**MockRecord**](./The-MockRecord-Class)
+- [**Cmdt**](./The-Cmdt-Class)
+  - [Cmdt.Repository](./The-Cmdt.Repository-Interface)
+  - [Cmdt.CacheBasedRepository](./The-Cmdt.CacheBasedRepository-Class)
+  - [Cmdt.QueryBasedRepository](./The-Cmdt.QueryBasedRepository-Class)
+- [**MockCmdt**](./The-MockCmdt-Class)
+  - [MockCmdt.Repository](./The-MockCmdt.Repository-Class)
 - [**MockSoql**](./The-MockSoql-Class)
   - [MockSoql.AggregateResult](./The-MockSoql.AggregateResult-Class)
   - [MockSoql.Simulator](./The-MockSoql.Simulator-Interface)
@@ -66,4 +74,5 @@
   - [Soql.Usage](./The-Soql.Usage-Enum)
 
 ## Migration Gudes
+
 - [v3.0.0](./Migration-Guide-v3.0.0)
