@@ -35,31 +35,10 @@ This caching strategy ensures optimal performance while avoiding potential memor
 
 ---
 
-## Properties
-
-<table>
-  <thead>
-    <tr>
-      <th>Property</th>
-      <th>Data Type</th>
-      <th>Details</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ofType</td>
-      <td><a href="./The-Cmdt.Repository-Interface">Cmdt.Repository</a></td>
-      <td>Static method that returns a repository instance for the specified Custom Metadata Type. The repository provides access to all records of that type.</td>
-    </tr>
-  </tbody>
-</table>
-
----
-
 ## Methods
 
 ### `ofType`
 
 Lazily generates a repository of custom metadata objects for the specified SObjectType. The repository provides methods to retrieve all records or specific records by developer name.
 
-- `static` [`Cmdt.Repository`](./The-Cmdt.Repository-Interface) `ofType(SObjectType cmdtType)`
+- `Cmdt.Repository ofType(SObjectType cmdtType)`

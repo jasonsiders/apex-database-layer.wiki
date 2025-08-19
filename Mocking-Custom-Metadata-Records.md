@@ -104,25 +104,28 @@ Each Custom Metadata Type can be mocked independently. This allows for complex t
 @IsTest
 static void testMultipleCustomMetadataTypes() {
     // Configure different CMDT types with different data
-    MockCmdt.mock(API_Setting__mdt.SObjectType)
-        .add(new API_Setting__mdt(DeveloperName = 'Production_API'));
+    ApiSetting__mdt apiSetting = new ApiSetting__mdt(DeveloperName = 'Production_API');
+    MockCmdt.mock(ApiSetting__mdt.SObjectType)?.add(apiSetting);
 
-    MockCmdt.mock(Feature_Flag__mdt.SObjectType)
-        .add(new List<Feature_Flag__mdt>{
-            new Feature_Flag__mdt(DeveloperName = 'Feature_A', Enabled__c = true),
-            new Feature_Flag__mdt(DeveloperName = 'Feature_B', Enabled__c = false)
-        });
+    MockCmdt.mock(FeatureFlag__mdt.SObjectType)?.add(
+        new List<FeatureFlag__mdt>{
+            new FeatureFlag__mdt(DeveloperName = 'Feature_A', Enabled__c = true),
+            new FeatureFlag__mdt(DeveloperName = 'Feature_B', Enabled__c = false)
+        }
+    );
 
-    MockCmdt.mock(Notification_Setting__mdt.SObjectType)
-        .clear(); // No notification settings
+    MockCmdt.mock(NotificationSetting__mdt.SObjectType)?.clear(); // No notification settings
 
     // Each type behaves according to its own mock configuration
-    List<API_Setting__mdt> apiSettings = (List<API_Setting__mdt>) DatabaseLayer.Cmdt
-        .ofType(API_Setting__mdt.SObjectType).getAll();
-    List<Feature_Flag__mdt> features = (List<Feature_Flag__mdt>) DatabaseLayer.Cmdt
-        .ofType(Feature_Flag__mdt.SObjectType).getAll();
-    List<Notification_Setting__mdt> notifications = (List<Notification_Setting__mdt>) DatabaseLayer.Cmdt
-        .ofType(Notification_Setting__mdt.SObjectType).getAll();
+    List<ApiSetting__mdt> apiSettings = (List<ApiSetting__mdt>) DatabaseLayer.Cmdt
+        ?.ofType(ApiSetting__mdt.SObjectType)
+        ?.getAll();
+    List<FeatureFlag__mdt> features = (List<FeatureFlag__mdt>) DatabaseLayer.Cmdt
+        ?.ofType(FeatureFlag__mdt.SObjectType)
+        ?.getAll();
+    List<NotificationSetting__mdt> notifications = (List<NotificationSetting__mdt>) DatabaseLayer.Cmdt
+        ?.ofType(NotificationSetting__mdt.SObjectType)
+        ?.getAll();
 
     Assert.areEqual(1, apiSettings.size(), 'Should have 1 API setting');
     Assert.areEqual(2, features.size(), 'Should have 2 feature flags');
