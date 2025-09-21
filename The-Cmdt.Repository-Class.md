@@ -37,21 +37,14 @@ public class CustomRepository extends Cmdt.Repository {
     }
 
     protected override List<SObject> queryAll() {
-        // Custom query that includes long-text fields
-        // Note: This will count against SOQL governor limits
-        return [
-            SELECT DeveloperName, NamespacePrefix, MyTextField__c, MyLongTextField__c
-            FROM MySetting__mdt
-            WITH SYSTEM_MODE
-        ];
+        // Custom implementation that includes long-text fields
+        return Database.query('SELECT Id, DeveloperName, LongTextField__c FROM MySetting__mdt');
     }
 }
 
-// Usage
-Cmdt.Repository customRepo = DatabaseLayer.Cmdt.ofType(MySetting__mdt.SObjectType)
+// Register the custom repository
+DatabaseLayer.Cmdt.ofType(MySetting__mdt.SObjectType)
     .withRepository(new CustomRepository());
-
-MySetting__mdt setting = (MySetting__mdt) customRepo.getInstance('Default');
 ```
 
 ---
@@ -69,9 +62,3 @@ Returns all records of the Custom Metadata Type managed by this repository.
 Returns a specific Custom Metadata Type record by its developer name. Returns `null` if no record with the specified developer name exists.
 
 - `SObject getInstance(String key)`
-
-### `withRepository`
-
-Injects a custom repository object to handle CMDT retrieval instead of the current instance. This allows for custom repository implementations while maintaining the same interface.
-
-- `Cmdt.Repository withRepository(Cmdt.Repository repository)`
